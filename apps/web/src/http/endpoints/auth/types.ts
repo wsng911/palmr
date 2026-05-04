@@ -2,8 +2,8 @@ import type { AxiosResponse } from "axios";
 
 export interface BaseUser {
   id: string;
-  firstName: string;
-  lastName: string;
+  first名称: string;
+  last名称: string;
   username: string;
   email: string;
   isAdmin: boolean;
@@ -16,7 +16,7 @@ export interface User extends BaseUser {
   image: string | null;
 }
 
-export type LoginUser = BaseUser;
+export type 登录User = BaseUser;
 
 export interface ApiResponse<T> {
   success: boolean;
@@ -36,8 +36,8 @@ export interface GetCurrentUser200 {
   user: User;
 }
 
-export interface Login200 {
-  user: LoginUser;
+export interface 登录200 {
+  user: 登录User;
 }
 
 export interface OidcConfig200 {
@@ -47,17 +47,17 @@ export interface OidcConfig200 {
   scopes?: string[];
 }
 
-export interface LoginBody {
-  emailOrUsername: string;
+export interface 登录Body {
+  emailOr用户名: string;
   password: string;
 }
 
-export interface RequestPasswordResetBody {
+export interface Request密码ResetBody {
   email: string;
   origin: string;
 }
 
-export interface ResetPasswordBody {
+export interface Reset密码Body {
   token: string;
   password: string;
 }
@@ -65,7 +65,7 @@ export interface ResetPasswordBody {
 export interface AuthProvider {
   id: string;
   name: string;
-  displayName: string;
+  display名称: string;
   type: string;
   icon?: string;
   enabled: boolean;
@@ -74,7 +74,7 @@ export interface AuthProvider {
   clientSecret?: string;
   scope?: string;
   autoRegister: boolean;
-  adminEmailDomains?: string;
+  admin邮箱Domains?: string;
   sortOrder: number;
   isOfficial?: boolean;
   authorizationEndpoint?: string;
@@ -85,7 +85,7 @@ export interface AuthProvider {
 export interface EnabledAuthProvider {
   id: string;
   name: string;
-  displayName: string;
+  display名称: string;
   type: string;
   icon?: string;
   authUrl?: string;
@@ -93,7 +93,7 @@ export interface EnabledAuthProvider {
 
 export interface NewProvider {
   name: string;
-  displayName: string;
+  display名称: string;
   type: "oidc" | "oauth2";
   icon: string;
   clientId: string;
@@ -117,19 +117,19 @@ export type EnabledProvidersResponse = ApiResponse<EnabledAuthProvider[]>;
 export type AuthProviderResponse = ApiResponse<AuthProvider>;
 export type AuthProviderOrderResponse = ApiMessageResponse;
 export type Logout200 = SimpleMessageResponse;
-export type RequestPasswordReset200 = SimpleMessageResponse;
-export type ResetPassword200 = SimpleMessageResponse;
+export type Request密码Reset200 = SimpleMessageResponse;
+export type Reset密码200 = SimpleMessageResponse;
 
 export type GetEnabledProvidersResult = AxiosResponse<EnabledProvidersResponse>;
 export type GetAllProvidersResult = AxiosResponse<AuthProvidersResponse>;
-export type CreateProviderResult = AxiosResponse<AuthProviderResponse>;
+export type 创建ProviderResult = AxiosResponse<AuthProviderResponse>;
 export type UpdateProviderResult = AxiosResponse<AuthProviderResponse>;
-export type DeleteProviderResult = AxiosResponse<ApiMessageResponse>;
+export type 删除ProviderResult = AxiosResponse<ApiMessageResponse>;
 export type UpdateProvidersOrderResult = AxiosResponse<AuthProviderOrderResponse>;
-export type LoginResult = AxiosResponse<Login200>;
+export type 登录Result = AxiosResponse<登录200>;
 export type LogoutResult = AxiosResponse<Logout200>;
-export type RequestPasswordResetResult = AxiosResponse<RequestPasswordReset200>;
-export type ResetPasswordResult = AxiosResponse<ResetPassword200>;
+export type Request密码ResetResult = AxiosResponse<Request密码Reset200>;
+export type Reset密码Result = AxiosResponse<Reset密码200>;
 export type GetCurrentUserResult = AxiosResponse<GetCurrentUser200>;
 export type OIDCConfigResult = AxiosResponse<OidcConfig200>;
 export type OIDCConfigData = OidcConfig200;

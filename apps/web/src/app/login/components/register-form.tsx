@@ -13,7 +13,7 @@ import { Input } from "@/components/ui/input";
 import { useAppInfo } from "@/contexts/app-info-context";
 import { registerUser, updateConfig } from "@/http/endpoints";
 import { MultiProviderButtons } from "./multi-provider-buttons";
-import { PasswordVisibilityToggle } from "./password-visibility-toggle";
+import { 密码VisibilityToggle } from "./password-visibility-toggle";
 
 interface RegisterFormProps {
   isVisible: boolean;
@@ -26,25 +26,25 @@ export function RegisterForm({ isVisible, onToggleVisibility }: RegisterFormProp
   const [error, setError] = useState<string | null>(null);
 
   const registerSchema = z.object({
-    firstName: z.string().min(1, t("register.validation.firstNameRequired")),
-    lastName: z.string().min(1, t("register.validation.lastNameRequired")),
+    first名称: z.string().min(1, t("register.validation.first名称Required")),
+    last名称: z.string().min(1, t("register.validation.last名称Required")),
     username: z.string().min(3, t("register.validation.usernameMinLength")),
-    email: z.string().email(t("register.validation.invalidEmail")),
+    email: z.string().email(t("register.validation.invalid邮箱")),
     password: z.string().min(8, t("register.validation.passwordMinLength")),
   });
 
   const form = useForm<z.infer<typeof registerSchema>>({
     resolver: zodResolver(registerSchema),
     defaultValues: {
-      firstName: "",
-      lastName: "",
+      first名称: "",
+      last名称: "",
       username: "",
       email: "",
       password: "",
     },
   });
 
-  const onSubmit = async (data: z.infer<typeof registerSchema>) => {
+  const on提交 = async (data: z.infer<typeof registerSchema>) => {
     setError(null);
     try {
       await registerUser({
@@ -64,24 +64,24 @@ export function RegisterForm({ isVisible, onToggleVisibility }: RegisterFormProp
   };
 
   const renderErrorMessage = () => (
-    <p className="text-destructive text-sm text-center bg-destructive/10 p-2 rounded-md">{error}</p>
+    <p class名称="text-destructive text-sm text-center bg-destructive/10 p-2 rounded-md">{error}</p>
   );
 
   const renderForm = () => (
     <Form {...form}>
-      <form onSubmit={form.handleSubmit(onSubmit)} className="flex flex-col gap-4">
+      <form on提交={form.handle提交(on提交)} class名称="flex flex-col gap-4">
         <FormField
           control={form.control}
-          name="firstName"
+          name="first名称"
           render={({ field }) => (
             <FormItem>
-              <FormLabel>{t("register.labels.firstName")}</FormLabel>
-              <FormControl className="-mb-1">
+              <FormLabel>{t("register.labels.first名称")}</FormLabel>
+              <FormControl class名称="-mb-1">
                 <Input
                   {...field}
-                  placeholder={t("register.labels.firstName")}
-                  disabled={form.formState.isSubmitting}
-                  className="bg-transparent backdrop-blur-md"
+                  placeholder={t("register.labels.first名称")}
+                  disabled={form.formState.is提交ting}
+                  class名称="bg-transparent backdrop-blur-md"
                 />
               </FormControl>
               <FormMessage />
@@ -91,16 +91,16 @@ export function RegisterForm({ isVisible, onToggleVisibility }: RegisterFormProp
 
         <FormField
           control={form.control}
-          name="lastName"
+          name="last名称"
           render={({ field }) => (
             <FormItem>
-              <FormLabel>{t("register.labels.lastName")}</FormLabel>
-              <FormControl className="-mb-1">
+              <FormLabel>{t("register.labels.last名称")}</FormLabel>
+              <FormControl class名称="-mb-1">
                 <Input
                   {...field}
-                  placeholder={t("register.labels.lastName")}
-                  disabled={form.formState.isSubmitting}
-                  className="bg-transparent backdrop-blur-md"
+                  placeholder={t("register.labels.last名称")}
+                  disabled={form.formState.is提交ting}
+                  class名称="bg-transparent backdrop-blur-md"
                 />
               </FormControl>
               <FormMessage />
@@ -114,12 +114,12 @@ export function RegisterForm({ isVisible, onToggleVisibility }: RegisterFormProp
           render={({ field }) => (
             <FormItem>
               <FormLabel>{t("register.labels.username")}</FormLabel>
-              <FormControl className="-mb-1">
+              <FormControl class名称="-mb-1">
                 <Input
                   {...field}
                   placeholder={t("register.labels.username")}
-                  disabled={form.formState.isSubmitting}
-                  className="bg-transparent backdrop-blur-md"
+                  disabled={form.formState.is提交ting}
+                  class名称="bg-transparent backdrop-blur-md"
                 />
               </FormControl>
               <FormMessage />
@@ -133,13 +133,13 @@ export function RegisterForm({ isVisible, onToggleVisibility }: RegisterFormProp
           render={({ field }) => (
             <FormItem>
               <FormLabel>{t("register.labels.email")}</FormLabel>
-              <FormControl className="-mb-1">
+              <FormControl class名称="-mb-1">
                 <Input
                   {...field}
                   type="email"
                   placeholder={t("register.labels.email")}
-                  disabled={form.formState.isSubmitting}
-                  className="bg-transparent backdrop-blur-md"
+                  disabled={form.formState.is提交ting}
+                  class名称="bg-transparent backdrop-blur-md"
                 />
               </FormControl>
               <FormMessage />
@@ -154,15 +154,15 @@ export function RegisterForm({ isVisible, onToggleVisibility }: RegisterFormProp
             <FormItem>
               <FormLabel>{t("register.labels.password")}</FormLabel>
               <FormControl>
-                <div className="relative">
+                <div class名称="relative">
                   <Input
                     {...field}
                     type={isVisible ? "text" : "password"}
                     placeholder={t("register.labels.password")}
-                    disabled={form.formState.isSubmitting}
-                    className="bg-transparent backdrop-blur-md pr-10"
+                    disabled={form.formState.is提交ting}
+                    class名称="bg-transparent backdrop-blur-md pr-10"
                   />
-                  <PasswordVisibilityToggle isVisible={isVisible} onToggle={onToggleVisibility} />
+                  <密码VisibilityToggle isVisible={isVisible} onToggle={onToggleVisibility} />
                 </div>
               </FormControl>
               <FormMessage />
@@ -170,8 +170,8 @@ export function RegisterForm({ isVisible, onToggleVisibility }: RegisterFormProp
           )}
         />
 
-        <Button className="w-full mt-4 cursor-pointer" variant="default" size="lg" type="submit">
-          {form.formState.isSubmitting ? t("register.buttons.creating") : t("register.buttons.createAdmin")}
+        <Button class名称="w-full mt-4 cursor-pointer" variant="default" size="lg" type="submit">
+          {form.formState.is提交ting ? t("register.buttons.creating") : t("register.buttons.createAdmin")}
         </Button>
       </form>
     </Form>

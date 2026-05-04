@@ -2,7 +2,7 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import { useTranslations } from "next-intl";
 import { toast } from "sonner";
 
-import { getCachedDownloadUrl, getCachedReverseShareDownloadUrl } from "@/lib/download-url-cache";
+import { getCached下载Url, getCachedReverse分享下载Url } from "@/lib/download-url-cache";
 import { getFileExtension, getFileType, type FileType } from "@/utils/file-types";
 import { getMimeType } from "@/utils/mime-types";
 
@@ -20,16 +20,16 @@ interface FilePreviewState {
 interface UseFilePreviewProps {
   file: {
     name: string;
-    objectName: string;
+    object名称: string;
     type?: string;
     id?: string;
   };
   isOpen: boolean;
-  isReverseShare?: boolean;
-  sharePassword?: string;
+  isReverse分享?: boolean;
+  share密码?: string;
 }
 
-export function useFilePreview({ file, isOpen, isReverseShare = false, sharePassword }: UseFilePreviewProps) {
+export function useFilePreview({ file, isOpen, isReverse分享 = false, share密码 }: UseFilePreviewProps) {
   const t = useTranslations();
   const [state, setState] = useState<FilePreviewState>({
     previewUrl: null,
@@ -83,7 +83,7 @@ export function useFilePreview({ file, isOpen, isReverseShare = false, sharePass
         }
 
         const blob = await response.blob();
-        // Create a new blob with the correct MIME type based on file extension
+        // 创建 a new blob with the correct MIME type based on file extension
         // This fixes issues when the server returns application/octet-stream
         const mimeType = getMimeType(file.name);
         const typedBlob = new Blob([blob], { type: mimeType });
@@ -105,7 +105,7 @@ export function useFilePreview({ file, isOpen, isReverseShare = false, sharePass
         }
 
         const blob = await response.blob();
-        // Create a new blob with the correct MIME type based on file extension
+        // 创建 a new blob with the correct MIME type based on file extension
         // This fixes issues when the server returns application/octet-stream
         const mimeType = getMimeType(file.name);
         const typedBlob = new Blob([blob], { type: mimeType });
@@ -181,7 +181,7 @@ export function useFilePreview({ file, isOpen, isReverseShare = false, sharePass
   );
 
   const loadPreview = useCallback(async () => {
-    const fileKey = isReverseShare ? file.id : file.objectName;
+    const fileKey = isReverse分享 ? file.id : file.object名称;
     if (!fileKey || loadingRef.current) return;
 
     loadingRef.current = true;
@@ -190,11 +190,11 @@ export function useFilePreview({ file, isOpen, isReverseShare = false, sharePass
     try {
       let url: string;
 
-      if (isReverseShare) {
-        url = await getCachedReverseShareDownloadUrl(file.id!);
+      if (isReverse分享) {
+        url = await getCachedReverse分享下载Url(file.id!);
       } else {
-        const options = sharePassword ? { headers: { "x-share-password": sharePassword } } : undefined;
-        url = await getCachedDownloadUrl(file.objectName, options);
+        const options = share密码 ? { headers: { "x-share-password": share密码 } } : undefined;
+        url = await getCached下载Url(file.object名称, options);
       }
 
       setState((prev) => ({ ...prev, downloadUrl: url }));
@@ -226,11 +226,11 @@ export function useFilePreview({ file, isOpen, isReverseShare = false, sharePass
       loadingRef.current = false;
     }
   }, [
-    isReverseShare,
+    isReverse分享,
     file.id,
-    file.objectName,
+    file.object名称,
     fileType,
-    sharePassword,
+    share密码,
     loadVideoPreview,
     loadAudioPreview,
     loadPdfPreview,
@@ -238,18 +238,18 @@ export function useFilePreview({ file, isOpen, isReverseShare = false, sharePass
     t,
   ]);
 
-  const handleDownload = useCallback(async () => {
-    const fileKey = isReverseShare ? file.id : file.objectName;
+  const handle下载 = useCallback(async () => {
+    const fileKey = isReverse分享 ? file.id : file.object名称;
     if (!fileKey) return;
 
     try {
-      const loadingToast = toast.loading(t("filePreview.downloading") || "Downloading...");
+      const loadingToast = toast.loading(t("filePreview.downloading") || "下载ing...");
       let url: string;
-      if (isReverseShare) {
-        url = await getCachedReverseShareDownloadUrl(file.id!);
+      if (isReverse分享) {
+        url = await getCachedReverse分享下载Url(file.id!);
       } else {
-        const options = sharePassword ? { headers: { "x-share-password": sharePassword } } : undefined;
-        url = await getCachedDownloadUrl(file.objectName, options);
+        const options = share密码 ? { headers: { "x-share-password": share密码 } } : undefined;
+        url = await getCached下载Url(file.object名称, options);
       }
 
       const link = document.createElement("a");
@@ -260,15 +260,15 @@ export function useFilePreview({ file, isOpen, isReverseShare = false, sharePass
       document.body.removeChild(link);
 
       toast.dismiss(loadingToast);
-      toast.success(t("filePreview.downloadSuccess") || "Download started");
+      toast.success(t("filePreview.downloadSuccess") || "下载 started");
     } catch (error) {
-      console.error("Download error:", error);
+      console.error("下载 error:", error);
       toast.error(t("filePreview.downloadError"));
     }
-  }, [isReverseShare, file.id, file.objectName, file.name, sharePassword, t]);
+  }, [isReverse分享, file.id, file.object名称, file.name, share密码, t]);
 
   useEffect(() => {
-    const fileKey = isReverseShare ? file.id : file.objectName;
+    const fileKey = isReverse分享 ? file.id : file.object名称;
 
     if (isOpen && fileKey && loadedRef.current !== fileKey) {
       loadedRef.current = fileKey;
@@ -278,7 +278,7 @@ export function useFilePreview({ file, isOpen, isReverseShare = false, sharePass
       loadedRef.current = null;
       loadingRef.current = false;
     }
-  }, [isOpen, isReverseShare, file.id, file.objectName, resetState, loadPreview]);
+  }, [isOpen, isReverse分享, file.id, file.object名称, resetState, loadPreview]);
 
   useEffect(() => {
     return cleanupBlobUrls;
@@ -293,7 +293,7 @@ export function useFilePreview({ file, isOpen, isReverseShare = false, sharePass
   return {
     ...state,
     fileType,
-    handleDownload,
+    handle下载,
     handlePdfLoadError,
   };
 }

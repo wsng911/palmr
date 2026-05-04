@@ -19,11 +19,11 @@ export function ConfigurationMethodSelector({ provider, onUpdate, onUrlUpdate }:
   const isManualMode = !!(provider.authorizationEndpoint || provider.tokenEndpoint || provider.userInfoEndpoint);
 
   return (
-    <div className="space-y-4">
-      <div className="bg-gray-50 dark:bg-gray-900/50 border border-gray-200 dark:border-gray-800 rounded-lg p-4">
-        <h4 className="text-sm font-medium mb-3">{t("authProviders.form.configurationMethod")}</h4>
-        <div className="space-y-3">
-          <div className="flex items-center space-x-2">
+    <div class名称="space-y-4">
+      <div class名称="bg-gray-50 dark:bg-gray-900/50 border border-gray-200 dark:border-gray-800 rounded-lg p-4">
+        <h4 class名称="text-sm font-medium mb-3">{t("authProviders.form.configurationMethod")}</h4>
+        <div class名称="space-y-3">
+          <div class名称="flex items-center space-x-2">
             <input
               type="radio"
               id="add-auto-discovery"
@@ -36,14 +36,14 @@ export function ConfigurationMethodSelector({ provider, onUpdate, onUrlUpdate }:
                   userInfoEndpoint: "",
                 })
               }
-              className="w-4 h-4"
+              class名称="w-4 h-4"
             />
-            <label htmlFor="add-auto-discovery" className="text-sm">
-              <span className="font-medium">{t("authProviders.form.autoDiscovery")}</span>
-              <span className="text-muted-foreground ml-2">({t("authProviders.form.autoDiscoveryDescription")})</span>
+            <label htmlFor="add-auto-discovery" class名称="text-sm">
+              <span class名称="font-medium">{t("authProviders.form.autoDiscovery")}</span>
+              <span class名称="text-muted-foreground ml-2">({t("authProviders.form.autoDiscovery描述")})</span>
             </label>
           </div>
-          <div className="flex items-center space-x-2">
+          <div class名称="flex items-center space-x-2">
             <input
               type="radio"
               id="add-manual-endpoints"
@@ -59,11 +59,11 @@ export function ConfigurationMethodSelector({ provider, onUpdate, onUrlUpdate }:
                   });
                 }
               }}
-              className="w-4 h-4"
+              class名称="w-4 h-4"
             />
-            <label htmlFor="add-manual-endpoints" className="text-sm">
-              <span className="font-medium">{t("authProviders.form.manualEndpoints")}</span>
-              <span className="text-muted-foreground ml-2">({t("authProviders.form.manualEndpointsDescription")})</span>
+            <label htmlFor="add-manual-endpoints" class名称="text-sm">
+              <span class名称="font-medium">{t("authProviders.form.manualEndpoints")}</span>
+              <span class名称="text-muted-foreground ml-2">({t("authProviders.form.manualEndpoints描述")})</span>
             </label>
           </div>
         </div>
@@ -71,31 +71,31 @@ export function ConfigurationMethodSelector({ provider, onUpdate, onUrlUpdate }:
 
       {!isManualMode && (
         <div>
-          <Label className="mb-2 block">{t("authProviders.form.providerUrl")} *</Label>
+          <Label class名称="mb-2 block">{t("authProviders.form.providerUrl")} *</Label>
           <Input
             placeholder={t("authProviders.form.providerUrlAutoPlaceholder")}
             value={provider.issuerUrl}
             onChange={(e) => onUpdate({ issuerUrl: e.target.value })}
             onBlur={(e) => onUrlUpdate(e.target.value)}
           />
-          <p className="text-xs text-muted-foreground mt-1">{t("authProviders.form.autoDiscoveryHelp")}</p>
+          <p class名称="text-xs text-muted-foreground mt-1">{t("authProviders.form.autoDiscoveryHelp")}</p>
         </div>
       )}
 
       {isManualMode && (
-        <div className="space-y-4">
+        <div class名称="space-y-4">
           <div>
-            <Label className="mb-2 block">{t("authProviders.form.providerUrl")} *</Label>
+            <Label class名称="mb-2 block">{t("authProviders.form.providerUrl")} *</Label>
             <Input
               placeholder={t("authProviders.form.providerUrlManualPlaceholder")}
               value={provider.issuerUrl}
               onChange={(e) => onUpdate({ issuerUrl: e.target.value })}
               onBlur={(e) => onUrlUpdate(e.target.value)}
             />
-            <p className="text-xs text-muted-foreground mt-1">{t("authProviders.form.manualConfigurationHelp")}</p>
+            <p class名称="text-xs text-muted-foreground mt-1">{t("authProviders.form.manualConfigurationHelp")}</p>
           </div>
           <div>
-            <Label className="mb-2 block">{t("authProviders.form.authorizationEndpoint")} *</Label>
+            <Label class名称="mb-2 block">{t("authProviders.form.authorizationEndpoint")} *</Label>
             <Input
               placeholder={t("authProviders.form.authorizationEndpointPlaceholder")}
               value={provider.authorizationEndpoint}
@@ -103,7 +103,7 @@ export function ConfigurationMethodSelector({ provider, onUpdate, onUrlUpdate }:
             />
           </div>
           <div>
-            <Label className="mb-2 block">{t("authProviders.form.tokenEndpoint")} *</Label>
+            <Label class名称="mb-2 block">{t("authProviders.form.tokenEndpoint")} *</Label>
             <Input
               placeholder={t("authProviders.form.tokenEndpointPlaceholder")}
               value={provider.tokenEndpoint}
@@ -111,19 +111,19 @@ export function ConfigurationMethodSelector({ provider, onUpdate, onUrlUpdate }:
             />
           </div>
           <div>
-            <Label className="mb-2 block">{t("authProviders.form.userInfoEndpoint")} *</Label>
+            <Label class名称="mb-2 block">{t("authProviders.form.userInfoEndpoint")} *</Label>
             <Input
               placeholder={t("authProviders.form.userInfoEndpointPlaceholder")}
               value={provider.userInfoEndpoint}
               onChange={(e) => onUpdate({ userInfoEndpoint: e.target.value })}
             />
           </div>
-          <div className="bg-blue-50 dark:bg-blue-950/50 border border-blue-200 dark:border-blue-800 rounded-lg p-3">
-            <div className="flex items-start gap-2 text-blue-700 dark:text-blue-300">
-              <IconInfoCircle className="h-4 w-4 mt-0.5 flex-shrink-0" />
-              <div className="text-xs">
-                <p className="font-medium">{t("authProviders.info.manualConfigTitle")}</p>
-                <p className="mt-1">{t("authProviders.info.manualConfigDescription")}</p>
+          <div class名称="bg-blue-50 dark:bg-blue-950/50 border border-blue-200 dark:border-blue-800 rounded-lg p-3">
+            <div class名称="flex items-start gap-2 text-blue-700 dark:text-blue-300">
+              <IconInfoCircle class名称="h-4 w-4 mt-0.5 flex-shrink-0" />
+              <div class名称="text-xs">
+                <p class名称="font-medium">{t("authProviders.info.manualConfigTitle")}</p>
+                <p class名称="mt-1">{t("authProviders.info.manualConfig描述")}</p>
               </div>
             </div>
           </div>

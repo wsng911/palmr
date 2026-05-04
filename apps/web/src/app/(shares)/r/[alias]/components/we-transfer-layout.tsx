@@ -8,21 +8,21 @@ import { LanguageSwitcher } from "@/components/general/language-switcher";
 import { ModeToggle } from "@/components/general/mode-toggle";
 import { BACKGROUND_IMAGES, MESSAGE_TYPES } from "../constants";
 import { WeTransferLayoutProps } from "../types";
-import { FileUploadSection } from "./file-upload-section";
-import { WeTransferStatusMessage } from "./shared/status-message";
+import { File上传Section } from "./file-upload-section";
+import { WeTransfer状态Message } from "./shared/status-message";
 import { TransparentFooter } from "./transparent-footer";
 
-const getRandomBackgroundImage = (): string => {
+const getRandom返回groundImage = (): string => {
   const randomIndex = Math.floor(Math.random() * BACKGROUND_IMAGES.length);
   return BACKGROUND_IMAGES[randomIndex];
 };
 
-const useBackgroundImage = () => {
+const use返回groundImage = () => {
   const [selectedImage, setSelectedImage] = useState<string>("");
   const [imageLoaded, setImageLoaded] = useState(false);
 
   useEffect(() => {
-    setSelectedImage(getRandomBackgroundImage());
+    setSelectedImage(getRandom返回groundImage());
   }, []);
 
   useEffect(() => {
@@ -41,22 +41,22 @@ const useBackgroundImage = () => {
 };
 
 const HeaderControls = () => (
-  <div className="absolute top-4 right-4 md:top-6 md:right-6 z-40 flex items-center gap-2">
-    <div className="bg-white/10 dark:bg-black/20 backdrop-blur-xs border border-white/20 dark:border-white/10 rounded-lg p-1">
+  <div class名称="absolute top-4 right-4 md:top-6 md:right-6 z-40 flex items-center gap-2">
+    <div class名称="bg-white/10 dark:bg-black/20 backdrop-blur-xs border border-white/20 dark:border-white/10 rounded-lg p-1">
       <LanguageSwitcher />
     </div>
-    <div className="bg-white/10 dark:bg-black/20 backdrop-blur-xs border border-white/20 dark:border-white/10 rounded-lg p-1">
+    <div class名称="bg-white/10 dark:bg-black/20 backdrop-blur-xs border border-white/20 dark:border-white/10 rounded-lg p-1">
       <ModeToggle />
     </div>
   </div>
 );
 
-const BackgroundLayer = ({ selectedImage, imageLoaded }: { selectedImage: string; imageLoaded: boolean }) => (
+const 返回groundLayer = ({ selectedImage, imageLoaded }: { selectedImage: string; imageLoaded: boolean }) => (
   <>
-    <div className="absolute inset-0 z-0 bg-background" />
+    <div class名称="absolute inset-0 z-0 bg-background" />
     {imageLoaded && selectedImage && (
       <div
-        className="absolute inset-0 z-10"
+        class名称="absolute inset-0 z-10"
         style={{
           backgroundImage: `url(${selectedImage})`,
           backgroundSize: "cover",
@@ -65,66 +65,66 @@ const BackgroundLayer = ({ selectedImage, imageLoaded }: { selectedImage: string
         }}
       />
     )}
-    <div className="absolute inset-0 bg-black/40 z-20" />
+    <div class名称="absolute inset-0 bg-black/40 z-20" />
   </>
 );
 
 export function WeTransferLayout({
-  reverseShare,
+  reverse分享,
   password,
   alias,
   isMaxFilesReached,
-  hasUploadedSuccessfully,
-  onUploadSuccess,
+  has上传edSuccessfully,
+  on上传Success,
   isLinkInactive,
   isLinkNotFound,
   isLinkExpired,
 }: WeTransferLayoutProps) {
-  const { selectedImage, imageLoaded } = useBackgroundImage();
+  const { selectedImage, imageLoaded } = use返回groundImage();
   const t = useTranslations();
 
-  const getUploadSectionContent = () => {
-    if (hasUploadedSuccessfully) {
+  const get上传SectionContent = () => {
+    if (has上传edSuccessfully) {
       return (
-        <WeTransferStatusMessage
+        <WeTransfer状态Message
           type={MESSAGE_TYPES.SUCCESS}
           icon={IconCheck}
-          titleKey="reverseShares.upload.success.title"
-          descriptionKey="reverseShares.upload.success.description"
+          titleKey="reverse分享s.upload.success.title"
+          descriptionKey="reverse分享s.upload.success.description"
         />
       );
     }
 
     if (isLinkInactive) {
       return (
-        <WeTransferStatusMessage
+        <WeTransfer状态Message
           type={MESSAGE_TYPES.INACTIVE}
           icon={IconAlertTriangle}
-          titleKey="reverseShares.upload.linkInactive.title"
-          descriptionKey="reverseShares.upload.linkInactive.description"
+          titleKey="reverse分享s.upload.linkInactive.title"
+          descriptionKey="reverse分享s.upload.linkInactive.description"
           showContactOwner
         />
       );
     }
 
-    if (isLinkNotFound || !reverseShare) {
+    if (isLinkNotFound || !reverse分享) {
       return (
-        <WeTransferStatusMessage
+        <WeTransfer状态Message
           type={MESSAGE_TYPES.NOT_FOUND}
           icon={IconAlertTriangle}
-          titleKey="reverseShares.upload.linkNotFound.title"
-          descriptionKey="reverseShares.upload.linkNotFound.description"
+          titleKey="reverse分享s.upload.linkNotFound.title"
+          descriptionKey="reverse分享s.upload.linkNotFound.description"
         />
       );
     }
 
     if (isLinkExpired) {
       return (
-        <WeTransferStatusMessage
+        <WeTransfer状态Message
           type={MESSAGE_TYPES.EXPIRED}
           icon={IconClock}
-          titleKey="reverseShares.upload.linkExpired.title"
-          descriptionKey="reverseShares.upload.linkExpired.description"
+          titleKey="reverse分享s.upload.linkExpired.title"
+          descriptionKey="reverse分享s.upload.linkExpired.description"
           showContactOwner
         />
       );
@@ -132,51 +132,51 @@ export function WeTransferLayout({
 
     if (isMaxFilesReached) {
       return (
-        <WeTransferStatusMessage
+        <WeTransfer状态Message
           type={MESSAGE_TYPES.MAX_FILES}
           icon={IconInfoCircle}
-          titleKey="reverseShares.upload.maxFilesReached.title"
-          descriptionKey="reverseShares.upload.maxFilesReached.description"
+          titleKey="reverse分享s.upload.maxFilesReached.title"
+          descriptionKey="reverse分享s.upload.maxFilesReached.description"
           showContactOwner
-          reverseShare={reverseShare}
+          reverse分享={reverse分享}
         />
       );
     }
 
     return (
-      <FileUploadSection
-        reverseShare={reverseShare}
+      <File上传Section
+        reverse分享={reverse分享}
         password={password}
         alias={alias}
-        onUploadSuccess={onUploadSuccess}
+        on上传Success={on上传Success}
       />
     );
   };
 
   return (
-    <div className="min-h-screen relative overflow-hidden">
-      <BackgroundLayer selectedImage={selectedImage} imageLoaded={imageLoaded} />
+    <div class名称="min-h-screen relative overflow-hidden">
+      <返回groundLayer selectedImage={selectedImage} imageLoaded={imageLoaded} />
       <HeaderControls />
 
       {!imageLoaded && (
-        <div className="absolute inset-0 z-30 flex items-center justify-center">
-          <div className="animate-pulse text-white/70 text-sm">{t("reverseShares.upload.layout.loading")}</div>
+        <div class名称="absolute inset-0 z-30 flex items-center justify-center">
+          <div class名称="animate-pulse text-white/70 text-sm">{t("reverse分享s.upload.layout.loading")}</div>
         </div>
       )}
 
-      <div className="relative z-30 min-h-screen flex items-center justify-start p-4 md:p-8 lg:p-12 xl:p-16">
-        <div className="w-full max-w-md lg:max-w-lg xl:max-w-xl">
-          <div className="bg-white dark:bg-black rounded-2xl shadow-2xl p-6 md:p-8 backdrop-blur-sm border border-white/20">
-            <div className="text-left mb-6 md:mb-8">
-              <h1 className="text-xl md:text-2xl lg:text-3xl font-bold text-gray-900 dark:text-white mb-2">
-                {reverseShare?.name || t("reverseShares.upload.layout.defaultTitle")}
+      <div class名称="relative z-30 min-h-screen flex items-center justify-start p-4 md:p-8 lg:p-12 xl:p-16">
+        <div class名称="w-full max-w-md lg:max-w-lg xl:max-w-xl">
+          <div class名称="bg-white dark:bg-black rounded-2xl shadow-2xl p-6 md:p-8 backdrop-blur-sm border border-white/20">
+            <div class名称="text-left mb-6 md:mb-8">
+              <h1 class名称="text-xl md:text-2xl lg:text-3xl font-bold text-gray-900 dark:text-white mb-2">
+                {reverse分享?.name || t("reverse分享s.upload.layout.defaultTitle")}
               </h1>
-              {reverseShare?.description && (
-                <p className="text-gray-600 dark:text-gray-300 text-sm md:text-base">{reverseShare.description}</p>
+              {reverse分享?.description && (
+                <p class名称="text-gray-600 dark:text-gray-300 text-sm md:text-base">{reverse分享.description}</p>
               )}
             </div>
 
-            {getUploadSectionContent()}
+            {get上传SectionContent()}
           </div>
         </div>
       </div>

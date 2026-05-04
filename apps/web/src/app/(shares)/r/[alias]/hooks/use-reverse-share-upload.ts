@@ -5,30 +5,30 @@ import { useRouter } from "next/navigation";
 import { useTranslations } from "next-intl";
 import { toast } from "sonner";
 
-import { getReverseShareForUploadByAlias } from "@/http/endpoints";
+import { getReverse分享For上传ByAlias } from "@/http/endpoints";
 import { ERROR_MESSAGES, HTTP_STATUS, type ErrorType } from "../constants";
-import type { ReverseShareInfo } from "../types";
+import type { Reverse分享Info } from "../types";
 
-interface UseReverseShareUploadProps {
+interface UseReverse分享上传Props {
   alias: string;
 }
 
-export function useReverseShareUpload({ alias }: UseReverseShareUploadProps) {
+export function useReverse分享上传({ alias }: UseReverse分享上传Props) {
   const router = useRouter();
   const t = useTranslations();
 
-  const [reverseShare, setReverseShare] = useState<ReverseShareInfo | null>(null);
+  const [reverse分享, setReverse分享] = useState<Reverse分享Info | null>(null);
   const [isLoading, setIsLoading] = useState(true);
-  const [isPasswordModalOpen, setIsPasswordModalOpen] = useState(false);
-  const [currentPassword, setCurrentPassword] = useState("");
-  const [hasUploadedSuccessfully, setHasUploadedSuccessfully] = useState(false);
+  const [is密码ModalOpen, setIs密码ModalOpen] = useState(false);
+  const [current密码, setCurrent密码] = useState("");
+  const [has上传edSuccessfully, setHas上传edSuccessfully] = useState(false);
   const [error, setError] = useState<{ type: ErrorType }>({ type: null });
 
   const redirectToHome = () => router.push("/");
 
-  const checkIfMaxFilesReached = (reverseShareData: ReverseShareInfo): boolean => {
-    if (!reverseShareData.maxFiles) return false;
-    return reverseShareData.currentFileCount >= reverseShareData.maxFiles;
+  const checkIfMaxFilesReached = (reverse分享Data: Reverse分享Info): boolean => {
+    if (!reverse分享Data.maxFiles) return false;
+    return reverse分享Data.currentFileCount >= reverse分享Data.maxFiles;
   };
 
   const handleErrorResponse = useCallback(
@@ -39,10 +39,10 @@ export function useReverseShareUpload({ alias }: UseReverseShareUploadProps) {
       switch (status) {
         case HTTP_STATUS.UNAUTHORIZED:
           if (errorMessage === ERROR_MESSAGES.PASSWORD_REQUIRED) {
-            setIsPasswordModalOpen(true);
+            setIs密码ModalOpen(true);
           } else if (errorMessage === ERROR_MESSAGES.INVALID_PASSWORD) {
-            setIsPasswordModalOpen(true);
-            toast.error(t("reverseShares.upload.errors.passwordIncorrect"));
+            setIs密码ModalOpen(true);
+            toast.error(t("reverse分享s.upload.errors.passwordIncorrect"));
           }
           break;
 
@@ -60,27 +60,27 @@ export function useReverseShareUpload({ alias }: UseReverseShareUploadProps) {
 
         default:
           setError({ type: "generic" });
-          toast.error(t("reverseShares.upload.errors.loadFailed"));
+          toast.error(t("reverse分享s.upload.errors.loadFailed"));
           break;
       }
     },
     [t]
   );
 
-  const loadReverseShare = useCallback(
+  const loadReverse分享 = useCallback(
     async (passwordAttempt?: string) => {
       try {
         setIsLoading(true);
         setError({ type: null });
 
-        const response = await getReverseShareForUploadByAlias(
+        const response = await getReverse分享For上传ByAlias(
           alias,
           passwordAttempt ? { password: passwordAttempt } : undefined
         );
 
-        setReverseShare(response.data.reverseShare);
-        setIsPasswordModalOpen(false);
-        setCurrentPassword(passwordAttempt || "");
+        setReverse分享(response.data.reverse分享);
+        setIs密码ModalOpen(false);
+        setCurrent密码(passwordAttempt || "");
       } catch (responseError: any) {
         console.error("Failed to load reverse share:", responseError);
         handleErrorResponse(responseError);
@@ -91,44 +91,44 @@ export function useReverseShareUpload({ alias }: UseReverseShareUploadProps) {
     [alias, handleErrorResponse]
   );
 
-  const handlePasswordSubmit = (passwordValue: string) => {
-    loadReverseShare(passwordValue);
+  const handle密码提交 = (passwordValue: string) => {
+    loadReverse分享(passwordValue);
   };
 
-  const handlePasswordModalClose = () => {
+  const handle密码Modal关闭 = () => {
     redirectToHome();
   };
 
-  const handleUploadSuccess = () => {
-    setHasUploadedSuccessfully(true);
+  const handle上传Success = () => {
+    setHas上传edSuccessfully(true);
   };
 
-  const resetUploadSuccess = () => {
-    setHasUploadedSuccessfully(false);
+  const reset上传Success = () => {
+    setHas上传edSuccessfully(false);
   };
 
   useEffect(() => {
     if (alias) {
-      loadReverseShare();
+      loadReverse分享();
     }
-  }, [alias, loadReverseShare]);
+  }, [alias, loadReverse分享]);
 
-  const isMaxFilesReached = reverseShare ? checkIfMaxFilesReached(reverseShare) : false;
-  const isWeTransferLayout = reverseShare?.pageLayout === "WETRANSFER";
-  const hasError = error.type !== null || (!reverseShare && !isLoading && !isPasswordModalOpen);
+  const isMaxFilesReached = reverse分享 ? checkIfMaxFilesReached(reverse分享) : false;
+  const isWeTransferLayout = reverse分享?.pageLayout === "WETRANSFER";
+  const hasError = error.type !== null || (!reverse分享 && !isLoading && !is密码ModalOpen);
 
   const isLinkInactive = error.type === "inactive";
-  const isLinkNotFound = error.type === "notFound" || (!reverseShare && !isLoading && !isPasswordModalOpen);
+  const isLinkNotFound = error.type === "notFound" || (!reverse分享 && !isLoading && !is密码ModalOpen);
   const isLinkExpired = error.type === "expired";
 
   return {
-    reverseShare,
-    currentPassword,
+    reverse分享,
+    current密码,
     alias,
 
     isLoading,
-    isPasswordModalOpen,
-    hasUploadedSuccessfully,
+    is密码ModalOpen,
+    has上传edSuccessfully,
     error: error.type,
     isMaxFilesReached,
     isWeTransferLayout,
@@ -138,11 +138,11 @@ export function useReverseShareUpload({ alias }: UseReverseShareUploadProps) {
     isLinkNotFound,
     isLinkExpired,
 
-    handlePasswordSubmit,
-    handlePasswordModalClose,
-    handleUploadSuccess,
-    resetUploadSuccess,
-    loadReverseShare,
+    handle密码提交,
+    handle密码Modal关闭,
+    handle上传Success,
+    reset上传Success,
+    loadReverse分享,
     redirectToHome,
   };
 }

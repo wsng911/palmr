@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { useRouter, useSearchParams } from "next/navigation";
+import { useRouter, use搜索Params } from "next/navigation";
 import { zodResolver } from "@hookform/resolvers/zod";
 import axios from "axios";
 import { useTranslations } from "next-intl";
@@ -9,48 +9,48 @@ import { useForm } from "react-hook-form";
 import { toast } from "sonner";
 import { z } from "zod";
 
-import { resetPassword } from "@/http/endpoints";
+import { reset密码 } from "@/http/endpoints";
 
 const createSchema = (t: (key: string) => string) =>
   z
     .object({
       password: z.string().min(8, t("validation.passwordLength")),
-      confirmPassword: z.string().min(8, t("validation.passwordLength")),
+      confirm密码: z.string().min(8, t("validation.passwordLength")),
     })
-    .refine((data) => data.password === data.confirmPassword, {
+    .refine((data) => data.password === data.confirm密码, {
       message: t("validation.passwordsMatch"),
-      path: ["confirmPassword"],
+      path: ["confirm密码"],
     });
 
-export type ResetPasswordFormData = z.infer<ReturnType<typeof createSchema>>;
+export type Reset密码FormData = z.infer<ReturnType<typeof createSchema>>;
 
-export function useResetPassword() {
+export function useReset密码() {
   const t = useTranslations();
   const schema = createSchema(t);
   const router = useRouter();
-  const searchParams = useSearchParams();
+  const searchParams = use搜索Params();
   const token = searchParams.get("token");
-  const [isPasswordVisible, setIsPasswordVisible] = useState(false);
-  const [isConfirmPasswordVisible, setIsConfirmPasswordVisible] = useState(false);
+  const [is密码Visible, setIs密码Visible] = useState(false);
+  const [is确认密码Visible, setIs确认密码Visible] = useState(false);
 
-  const form = useForm<ResetPasswordFormData>({
+  const form = useForm<Reset密码FormData>({
     resolver: zodResolver(schema),
   });
 
-  const onSubmit = async (data: ResetPasswordFormData) => {
+  const on提交 = async (data: Reset密码FormData) => {
     if (!token) return;
 
     try {
-      await resetPassword({
+      await reset密码({
         token,
         password: data.password,
       });
 
-      toast.success(t("resetPassword.messages.success"));
+      toast.success(t("reset密码.messages.success"));
       router.push("/login");
     } catch (err) {
       if (axios.isAxiosError(err) && err.response?.data?.error) {
-        toast.error(t("resetPassword.errors.serverError"));
+        toast.error(t("reset密码.errors.serverError"));
       } else {
         toast.error(t("common.unexpectedError"));
       }
@@ -60,10 +60,10 @@ export function useResetPassword() {
   return {
     token,
     form,
-    isPasswordVisible,
-    isConfirmPasswordVisible,
-    setIsPasswordVisible,
-    setIsConfirmPasswordVisible,
-    onSubmit,
+    is密码Visible,
+    is确认密码Visible,
+    setIs密码Visible,
+    setIs确认密码Visible,
+    on提交,
   };
 }

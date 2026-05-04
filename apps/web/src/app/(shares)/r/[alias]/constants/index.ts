@@ -6,7 +6,7 @@ export const HTTP_STATUS = {
 } as const;
 
 export const ERROR_MESSAGES = {
-  PASSWORD_REQUIRED: "Password required",
+  PASSWORD_REQUIRED: "密码 required",
   INVALID_PASSWORD: "Invalid password",
 } as const;
 

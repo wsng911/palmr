@@ -3,67 +3,67 @@
 import { useTranslations } from "next-intl";
 
 import { MESSAGE_TYPES, STATUS_VARIANTS } from "../../constants";
-import type { ReverseShareInfo } from "../../types";
+import type { Reverse分享Info } from "../../types";
 
-interface StatusMessageProps {
+interface 状态MessageProps {
   variant: "success" | "warning" | "error" | "info" | "neutral";
-  icon: React.ComponentType<{ className?: string }>;
+  icon: React.ComponentType<{ class名称?: string }>;
   title: string;
   description: string;
   additionalText?: string;
   size?: "default" | "compact";
 }
 
-interface WeTransferStatusMessageProps {
+interface WeTransfer状态MessageProps {
   type: keyof typeof MESSAGE_TYPES;
-  icon: React.ComponentType<{ className?: string }>;
+  icon: React.ComponentType<{ class名称?: string }>;
   titleKey: string;
   descriptionKey: string;
   showContactOwner?: boolean;
-  reverseShare?: ReverseShareInfo | null;
+  reverse分享?: Reverse分享Info | null;
 }
 
-export function StatusMessage({
+export function 状态Message({
   icon: Icon,
   title,
   description,
   additionalText,
   variant,
   size = "default",
-}: StatusMessageProps) {
+}: 状态MessageProps) {
   const styles = STATUS_VARIANTS[variant];
   const isCompact = size === "compact";
 
   return (
-    <div className={`text-center space-y-4 ${isCompact ? "py-6" : "py-8"}`}>
-      <div className="flex justify-center">
-        <div className={`${styles.iconBg} p-3 rounded-full`}>
-          <Icon className={`${isCompact ? "h-6 w-6" : "h-8 w-8"} ${styles.iconColor}`} />
+    <div class名称={`text-center space-y-4 ${isCompact ? "py-6" : "py-8"}`}>
+      <div class名称="flex justify-center">
+        <div class名称={`${styles.iconBg} p-3 rounded-full`}>
+          <Icon class名称={`${isCompact ? "h-6 w-6" : "h-8 w-8"} ${styles.iconColor}`} />
         </div>
       </div>
-      <div className="space-y-2">
-        <h3 className={`${isCompact ? "text-lg" : "text-xl"} font-semibold ${styles.titleColor}`}>{title}</h3>
+      <div class名称="space-y-2">
+        <h3 class名称={`${isCompact ? "text-lg" : "text-xl"} font-semibold ${styles.titleColor}`}>{title}</h3>
         <p
-          className={`${styles.descriptionColor} ${isCompact ? "text-sm" : ""} ${isCompact ? "" : "max-w-md mx-auto"}`}
+          class名称={`${styles.descriptionColor} ${isCompact ? "text-sm" : ""} ${isCompact ? "" : "max-w-md mx-auto"}`}
         >
           {description}
         </p>
         {additionalText && (
-          <p className={`${isCompact ? "text-xs" : "text-sm"} text-muted-foreground`}>{additionalText}</p>
+          <p class名称={`${isCompact ? "text-xs" : "text-sm"} text-muted-foreground`}>{additionalText}</p>
         )}
       </div>
     </div>
   );
 }
 
-export function WeTransferStatusMessage({
+export function WeTransfer状态Message({
   type,
   icon: Icon,
   titleKey,
   descriptionKey,
   showContactOwner = false,
-  reverseShare,
-}: WeTransferStatusMessageProps) {
+  reverse分享,
+}: WeTransfer状态MessageProps) {
   const t = useTranslations();
 
   const getVariant = (): "success" | "warning" | "error" | "info" | "neutral" => {
@@ -83,12 +83,12 @@ export function WeTransferStatusMessage({
   };
 
   const description =
-    type === MESSAGE_TYPES.MAX_FILES ? t(descriptionKey, { maxFiles: reverseShare?.maxFiles || 0 }) : t(descriptionKey);
+    type === MESSAGE_TYPES.MAX_FILES ? t(descriptionKey, { maxFiles: reverse分享?.maxFiles || 0 }) : t(descriptionKey);
 
-  const additionalText = showContactOwner ? t("reverseShares.upload.maxFilesReached.contactOwner") : undefined;
+  const additionalText = showContactOwner ? t("reverse分享s.upload.maxFilesReached.contactOwner") : undefined;
 
   return (
-    <StatusMessage
+    <状态Message
       variant={getVariant()}
       icon={Icon}
       title={t(titleKey)}

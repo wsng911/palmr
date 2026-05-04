@@ -36,8 +36,8 @@ export const RedirectUriInput = forwardRef<HTMLInputElement, RedirectUriInputPro
     };
 
     return (
-      <div className="space-y-2">
-        <div className="relative">
+      <div class名称="space-y-2">
+        <div class名称="relative">
           <Input
             ref={ref}
             value={baseUrl}
@@ -45,19 +45,19 @@ export const RedirectUriInput = forwardRef<HTMLInputElement, RedirectUriInputPro
             placeholder={placeholder || t("settings.redirectUri.placeholder")}
             disabled={disabled}
             aria-invalid={!!error}
-            className="pr-32"
+            class名称="pr-32"
           />
-          <div className="absolute inset-y-0 right-0 flex items-center pr-3">
-            <span className="text-xs text-muted-foreground font-mono bg-muted px-2 py-1 rounded border">
+          <div class名称="absolute inset-y-0 right-0 flex items-center pr-3">
+            <span class名称="text-xs text-muted-foreground font-mono bg-muted px-2 py-1 rounded border">
               {CALLBACK_PATH}
             </span>
           </div>
         </div>
 
         {baseUrl && (
-          <div className="text-xs text-muted-foreground bg-muted/30 border border-muted rounded-md p-3">
-            <div className="font-medium mb-1 text-foreground">{t("settings.redirectUri.previewLabel")}</div>
-            <code className="text-foreground break-all font-mono">{buildFullUrl(baseUrl)}</code>
+          <div class名称="text-xs text-muted-foreground bg-muted/30 border border-muted rounded-md p-3">
+            <div class名称="font-medium mb-1 text-foreground">{t("settings.redirectUri.previewLabel")}</div>
+            <code class名称="text-foreground break-all font-mono">{buildFullUrl(baseUrl)}</code>
           </div>
         )}
       </div>
@@ -65,4 +65,4 @@ export const RedirectUriInput = forwardRef<HTMLInputElement, RedirectUriInputPro
   }
 );
 
-RedirectUriInput.displayName = "RedirectUriInput";
+RedirectUriInput.display名称 = "RedirectUriInput";

@@ -1,96 +1,96 @@
-import { IconEdit, IconTrash } from "@tabler/icons-react";
+import { Icon编辑, IconTrash } from "@tabler/icons-react";
 import { useTranslations } from "next-intl";
 
 import { Button } from "@/components/ui/button";
 import {
   Dialog,
   DialogContent,
-  DialogDescription,
+  Dialog描述,
   DialogFooter,
   DialogHeader,
   DialogTitle,
 } from "@/components/ui/dialog";
 import { Input } from "@/components/ui/input";
 
-interface FileActionsModalsProps {
+interface File操作ModalsProps {
   fileToRename: { id: string; name: string; description?: string } | null;
-  fileToDelete: { id: string; name: string } | null;
-  onRename: (fileId: string, newName: string, description?: string) => Promise<void>;
-  onDelete: (fileId: string) => Promise<void>;
-  onCloseRename: () => void;
-  onCloseDelete: () => void;
+  fileTo删除: { id: string; name: string } | null;
+  onRename: (fileId: string, new名称: string, description?: string) => Promise<void>;
+  on删除: (fileId: string) => Promise<void>;
+  on关闭Rename: () => void;
+  on关闭删除: () => void;
 }
 
-export function FileActionsModals({
+export function File操作Modals({
   fileToRename,
-  fileToDelete,
+  fileTo删除,
   onRename,
-  onDelete,
-  onCloseRename,
-  onCloseDelete,
-}: FileActionsModalsProps) {
+  on删除,
+  on关闭Rename,
+  on关闭删除,
+}: File操作ModalsProps) {
   const t = useTranslations();
 
-  const splitFileName = (fullName: string) => {
-    const lastDotIndex = fullName.lastIndexOf(".");
+  const splitFile名称 = (full名称: string) => {
+    const lastDotIndex = full名称.lastIndexOf(".");
 
     return lastDotIndex === -1
-      ? { name: fullName, extension: "" }
+      ? { name: full名称, extension: "" }
       : {
-          name: fullName.substring(0, lastDotIndex),
-          extension: fullName.substring(lastDotIndex),
+          name: full名称.substring(0, lastDotIndex),
+          extension: full名称.substring(lastDotIndex),
         };
   };
 
   return (
     <>
-      <Dialog open={!!fileToRename} onOpenChange={() => onCloseRename()}>
-        <DialogContent className="sm:max-w-md">
+      <Dialog open={!!fileToRename} onOpenChange={() => on关闭Rename()}>
+        <DialogContent class名称="sm:max-w-md">
           <DialogHeader>
-            <DialogTitle className="flex items-center gap-2">
-              <IconEdit size={20} />
-              {t("fileActions.editFile")}
+            <DialogTitle class名称="flex items-center gap-2">
+              <Icon编辑 size={20} />
+              {t("file操作.editFile")}
             </DialogTitle>
           </DialogHeader>
           {fileToRename && (
-            <div className="flex flex-col gap-4">
-              <div className="flex flex-col gap-2">
+            <div class名称="flex flex-col gap-4">
+              <div class名称="flex flex-col gap-2">
                 <Input
-                  defaultValue={splitFileName(fileToRename.name).name}
-                  placeholder={t("fileActions.namePlaceholder")}
+                  defaultValue={splitFile名称(fileToRename.name).name}
+                  placeholder={t("file操作.namePlaceholder")}
                   onKeyUp={(e) => {
                     if (e.key === "Enter" && fileToRename) {
-                      const newName = e.currentTarget.value + splitFileName(fileToRename.name).extension;
-                      onRename(fileToRename.id, newName);
+                      const new名称 = e.currentTarget.value + splitFile名称(fileToRename.name).extension;
+                      onRename(fileToRename.id, new名称);
                     }
                   }}
                 />
-                <p className="text-sm text-muted-foreground">
-                  {t("fileActions.extension")}: {splitFileName(fileToRename.name).extension}
+                <p class名称="text-sm text-muted-foreground">
+                  {t("file操作.extension")}: {splitFile名称(fileToRename.name).extension}
                 </p>
               </div>
               <Input
                 defaultValue={fileToRename.description || ""}
-                placeholder={t("fileActions.descriptionPlaceholder")}
+                placeholder={t("file操作.descriptionPlaceholder")}
               />
             </div>
           )}
           <DialogFooter>
-            <Button variant="outline" onClick={onCloseRename}>
+            <Button variant="outline" onClick={on关闭Rename}>
               {t("common.cancel")}
             </Button>
             <Button
               onClick={() => {
                 const nameInput = document.querySelector(
-                  `input[placeholder="${t("fileActions.namePlaceholder")}"]`
+                  `input[placeholder="${t("file操作.namePlaceholder")}"]`
                 ) as HTMLInputElement;
                 const descInput = document.querySelector(
-                  `input[placeholder="${t("fileActions.descriptionPlaceholder")}"]`
+                  `input[placeholder="${t("file操作.descriptionPlaceholder")}"]`
                 ) as HTMLInputElement;
 
                 if (fileToRename && nameInput && descInput) {
-                  const newName = nameInput.value + splitFileName(fileToRename.name).extension;
-                  onRename(fileToRename.id, newName, descInput.value);
+                  const new名称 = nameInput.value + splitFile名称(fileToRename.name).extension;
+                  onRename(fileToRename.id, new名称, descInput.value);
                 }
               }}
             >
@@ -100,28 +100,28 @@ export function FileActionsModals({
         </DialogContent>
       </Dialog>
 
-      <Dialog open={!!fileToDelete} onOpenChange={() => onCloseDelete()}>
-        <DialogContent className="sm:max-w-md">
+      <Dialog open={!!fileTo删除} onOpenChange={() => on关闭删除()}>
+        <DialogContent class名称="sm:max-w-md">
           <DialogHeader>
-            <DialogTitle className="flex items-center gap-2">
+            <DialogTitle class名称="flex items-center gap-2">
               <IconTrash size={20} />
-              {t("fileActions.deleteFile")}
+              {t("file操作.deleteFile")}
             </DialogTitle>
           </DialogHeader>
-          <DialogDescription>
-            <p className="text-base font-semibold mb-2 text-foreground">{t("fileActions.deleteConfirmation")}</p>
+          <Dialog描述>
+            <p class名称="text-base font-semibold mb-2 text-foreground">{t("file操作.delete确认ation")}</p>
             <p>
-              {(fileToDelete?.name &&
-                (fileToDelete.name.length > 50 ? fileToDelete.name.substring(0, 50) + "..." : fileToDelete.name)) ||
+              {(fileTo删除?.name &&
+                (fileTo删除.name.length > 50 ? fileTo删除.name.substring(0, 50) + "..." : fileTo删除.name)) ||
                 ""}
             </p>
-            <p className="text-sm  mt-2 text-amber-500">{t("fileActions.deleteWarning")}</p>
-          </DialogDescription>
+            <p class名称="text-sm  mt-2 text-amber-500">{t("file操作.deleteWarning")}</p>
+          </Dialog描述>
           <DialogFooter>
-            <Button variant="outline" onClick={onCloseDelete}>
+            <Button variant="outline" onClick={on关闭删除}>
               {t("common.cancel")}
             </Button>
-            <Button variant="destructive" onClick={() => fileToDelete && onDelete(fileToDelete.id)}>
+            <Button variant="destructive" onClick={() => fileTo删除 && on删除(fileTo删除.id)}>
               {t("common.delete")}
             </Button>
           </DialogFooter>

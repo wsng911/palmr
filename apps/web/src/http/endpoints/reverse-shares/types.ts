@@ -3,28 +3,28 @@ import type { AxiosResponse } from "axios";
 export type FieldRequirement = "HIDDEN" | "OPTIONAL" | "REQUIRED";
 export type PageLayout = "WETRANSFER" | "DEFAULT";
 
-export interface ReverseShareFile {
+export interface Reverse分享File {
   id: string;
   name: string;
   description: string | null;
   extension: string;
   size: string;
-  objectName: string;
-  uploaderEmail: string | null;
-  uploaderName: string | null;
+  object名称: string;
+  uploader邮箱: string | null;
+  uploader名称: string | null;
   createdAt: string;
   updatedAt: string;
 }
 
-export interface ReverseShareAlias {
+export interface Reverse分享Alias {
   id: string;
   alias: string;
-  reverseShareId: string;
+  reverse分享Id: string;
   createdAt: string;
   updatedAt: string;
 }
 
-export interface BaseReverseShare {
+export interface BaseReverse分享 {
   id: string;
   name: string | null;
   description: string | null;
@@ -34,20 +34,20 @@ export interface BaseReverseShare {
   allowedFileTypes: string | null;
   pageLayout: string;
   isActive: boolean;
-  hasPassword: boolean;
+  has密码: boolean;
   nameFieldRequired: string;
   emailFieldRequired: string;
   createdAt: string;
   updatedAt: string;
   creatorId: string;
-  files: ReverseShareFile[];
+  files: Reverse分享File[];
 }
 
-export interface ReverseShareWithAlias extends BaseReverseShare {
-  alias?: ReverseShareAlias | null;
+export interface Reverse分享WithAlias extends BaseReverse分享 {
+  alias?: Reverse分享Alias | null;
 }
 
-export interface ReverseShareForUpload {
+export interface Reverse分享For上传 {
   id: string;
   name: string | null;
   description: string | null;
@@ -55,38 +55,38 @@ export interface ReverseShareForUpload {
   maxFileSize: number | null;
   allowedFileTypes: string | null;
   pageLayout: string;
-  hasPassword: boolean;
+  has密码: boolean;
   currentFileCount: number;
   nameFieldRequired: string;
   emailFieldRequired: string;
 }
 
-export interface CreateReverseShare201 {
-  reverseShare: BaseReverseShare;
+export interface 创建Reverse分享201 {
+  reverse分享: BaseReverse分享;
 }
 
-export interface UpdateReverseShare200 {
-  reverseShare: BaseReverseShare;
+export interface UpdateReverse分享200 {
+  reverse分享: BaseReverse分享;
 }
 
-export interface ListUserReverseShares200 {
-  reverseShares: ReverseShareWithAlias[];
+export interface ListUserReverse分享s200 {
+  reverse分享s: Reverse分享WithAlias[];
 }
 
-export interface GetReverseShare200 {
-  reverseShare: ReverseShareWithAlias;
+export interface GetReverse分享200 {
+  reverse分享: Reverse分享WithAlias;
 }
 
-export interface DeleteReverseShare200 {
-  reverseShare: BaseReverseShare;
+export interface 删除Reverse分享200 {
+  reverse分享: BaseReverse分享;
 }
 
-export interface GetReverseShareForUpload200 {
-  reverseShare: ReverseShareForUpload;
+export interface GetReverse分享For上传200 {
+  reverse分享: Reverse分享For上传;
 }
 
-export interface UpdateReverseSharePassword200 {
-  reverseShare: BaseReverseShare;
+export interface UpdateReverse分享密码200 {
+  reverse分享: BaseReverse分享;
 }
 
 export interface GetPresignedUrl200 {
@@ -94,36 +94,36 @@ export interface GetPresignedUrl200 {
   expiresIn: number;
 }
 
-export interface RegisterFileUpload201 {
-  file: ReverseShareFile;
+export interface RegisterFile上传201 {
+  file: Reverse分享File;
 }
 
-export interface CheckReverseSharePassword200 {
+export interface CheckReverse分享密码200 {
   valid: boolean;
 }
 
-export interface DownloadReverseShareFile200 {
+export interface 下载Reverse分享File200 {
   url: string;
   expiresIn: number;
 }
 
-export interface DeleteReverseShareFile200 {
-  file: ReverseShareFile;
+export interface 删除Reverse分享File200 {
+  file: Reverse分享File;
 }
 
-export interface ActivateReverseShare200 {
-  reverseShare: BaseReverseShare;
+export interface ActivateReverse分享200 {
+  reverse分享: BaseReverse分享;
 }
 
-export interface DeactivateReverseShare200 {
-  reverseShare: BaseReverseShare;
+export interface DeactivateReverse分享200 {
+  reverse分享: BaseReverse分享;
 }
 
-export interface UpdateReverseShareFile200 {
-  file: ReverseShareFile;
+export interface UpdateReverse分享File200 {
+  file: Reverse分享File;
 }
 
-export interface CreateReverseShareBody {
+export interface 创建Reverse分享Body {
   name?: string;
   description?: string;
   expiration?: string;
@@ -136,7 +136,7 @@ export interface CreateReverseShareBody {
   emailFieldRequired?: FieldRequirement;
 }
 
-export interface UpdateReverseShareBody {
+export interface UpdateReverse分享Body {
   id: string;
   name?: string;
   description?: string;
@@ -151,53 +151,53 @@ export interface UpdateReverseShareBody {
   emailFieldRequired?: FieldRequirement;
 }
 
-export interface UpdateReverseSharePasswordBody {
+export interface UpdateReverse分享密码Body {
   password: string | null;
 }
 
 export interface GetPresignedUrlBody {
-  objectName: string;
+  object名称: string;
 }
 
-export interface RegisterFileUploadBody {
+export interface RegisterFile上传Body {
   name: string;
   description?: string;
   extension: string;
   size: number;
-  objectName: string;
-  uploaderEmail?: string;
-  uploaderName?: string;
+  object名称: string;
+  uploader邮箱?: string;
+  uploader名称?: string;
 }
 
-export interface CheckReverseSharePasswordBody {
+export interface CheckReverse分享密码Body {
   password: string;
 }
 
-export interface UpdateReverseShareFileBody {
+export interface UpdateReverse分享FileBody {
   name?: string;
   description?: string | null;
 }
 
-export interface GetReverseShareForUploadParams {
+export interface GetReverse分享For上传Params {
   password?: string;
 }
 
-export interface RegisterFileUploadParams {
+export interface RegisterFile上传Params {
   password?: string;
 }
 
-export type CreateReverseShareResult = AxiosResponse<CreateReverseShare201>;
-export type UpdateReverseShareResult = AxiosResponse<UpdateReverseShare200>;
-export type ListUserReverseSharesResult = AxiosResponse<ListUserReverseShares200>;
-export type GetReverseShareResult = AxiosResponse<GetReverseShare200>;
-export type DeleteReverseShareResult = AxiosResponse<DeleteReverseShare200>;
-export type GetReverseShareForUploadResult = AxiosResponse<GetReverseShareForUpload200>;
-export type UpdateReverseSharePasswordResult = AxiosResponse<UpdateReverseSharePassword200>;
+export type 创建Reverse分享Result = AxiosResponse<创建Reverse分享201>;
+export type UpdateReverse分享Result = AxiosResponse<UpdateReverse分享200>;
+export type ListUserReverse分享sResult = AxiosResponse<ListUserReverse分享s200>;
+export type GetReverse分享Result = AxiosResponse<GetReverse分享200>;
+export type 删除Reverse分享Result = AxiosResponse<删除Reverse分享200>;
+export type GetReverse分享For上传Result = AxiosResponse<GetReverse分享For上传200>;
+export type UpdateReverse分享密码Result = AxiosResponse<UpdateReverse分享密码200>;
 export type GetPresignedUrlResult = AxiosResponse<GetPresignedUrl200>;
-export type RegisterFileUploadResult = AxiosResponse<RegisterFileUpload201>;
-export type CheckReverseSharePasswordResult = AxiosResponse<CheckReverseSharePassword200>;
-export type DownloadReverseShareFileResult = AxiosResponse<DownloadReverseShareFile200>;
-export type DeleteReverseShareFileResult = AxiosResponse<DeleteReverseShareFile200>;
-export type ActivateReverseShareResult = AxiosResponse<ActivateReverseShare200>;
-export type DeactivateReverseShareResult = AxiosResponse<DeactivateReverseShare200>;
-export type UpdateReverseShareFileResult = AxiosResponse<UpdateReverseShareFile200>;
+export type RegisterFile上传Result = AxiosResponse<RegisterFile上传201>;
+export type CheckReverse分享密码Result = AxiosResponse<CheckReverse分享密码200>;
+export type 下载Reverse分享FileResult = AxiosResponse<下载Reverse分享File200>;
+export type 删除Reverse分享FileResult = AxiosResponse<删除Reverse分享File200>;
+export type ActivateReverse分享Result = AxiosResponse<ActivateReverse分享200>;
+export type DeactivateReverse分享Result = AxiosResponse<DeactivateReverse分享200>;
+export type UpdateReverse分享FileResult = AxiosResponse<UpdateReverse分享File200>;

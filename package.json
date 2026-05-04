@@ -1,7 +1,7 @@
 {
   "name": "palmr-monorepo",
   "version": "3.3.2-beta",
-  "description": "Palmr monorepo with Husky configuration",
+  "description": "自托管文件分享平台",
   "private": true,
   "packageManager": "pnpm@10.6.0",
   "scripts": {

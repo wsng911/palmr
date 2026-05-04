@@ -21,11 +21,11 @@ export default function AdminAreaPage() {
     selectedUser,
     deleteModalUser,
     statusModalUser,
-    handleCreateUser,
-    handleEditUser,
-    handleDeleteUser,
-    handleToggleUserStatus,
-    onSubmit,
+    handle创建User,
+    handle编辑User,
+    handle删除User,
+    handleToggleUser状态,
+    on提交,
     formMethods,
   } = useUserManagement();
 
@@ -37,23 +37,23 @@ export default function AdminAreaPage() {
 
   return (
     <ProtectedRoute requireAdmin>
-      <div className="w-full h-screen flex flex-col">
+      <div class名称="w-full h-screen flex flex-col">
         <Navbar />
-        <div className="flex-1 max-w-7xl mx-auto w-full py-8 px-6">
-          <div className="flex flex-col gap-8">
-            <UsersHeader onCreateUser={handleCreateUser} onGenerateInvite={() => setIsInviteModalOpen(true)} />
+        <div class名称="flex-1 max-w-7xl mx-auto w-full py-8 px-6">
+          <div class名称="flex flex-col gap-8">
+            <UsersHeader on创建User={handle创建User} onGenerateInvite={() => setIsInviteModalOpen(true)} />
 
             <UsersTable
               currentUser={currentUser}
               users={users}
-              onDelete={(user) => {
-                modals.setDeleteModalUser(user);
-                modals.onDeleteModalOpen();
+              on删除={(user) => {
+                modals.set删除ModalUser(user);
+                modals.on删除ModalOpen();
               }}
-              onEdit={handleEditUser}
-              onToggleStatus={(user) => {
-                modals.setStatusModalUser(user);
-                modals.onStatusModalOpen();
+              on编辑={handle编辑User}
+              onToggle状态={(user) => {
+                modals.set状态ModalUser(user);
+                modals.on状态ModalOpen();
               }}
             />
           </div>
@@ -66,12 +66,12 @@ export default function AdminAreaPage() {
           modals={modals}
           selectedUser={selectedUser}
           statusModalUser={statusModalUser}
-          onDelete={handleDeleteUser}
-          onSubmit={onSubmit}
-          onToggleStatus={handleToggleUserStatus}
+          on删除={handle删除User}
+          on提交={on提交}
+          onToggle状态={handleToggleUser状态}
         />
 
-        <GenerateInviteLinkModal isOpen={isInviteModalOpen} onClose={() => setIsInviteModalOpen(false)} />
+        <GenerateInviteLinkModal isOpen={isInviteModalOpen} on关闭={() => setIsInviteModalOpen(false)} />
       </div>
     </ProtectedRoute>
   );

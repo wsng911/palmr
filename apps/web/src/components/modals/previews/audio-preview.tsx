@@ -6,7 +6,7 @@ interface AudioPreviewProps {
 
 export function AudioPreview({ src }: AudioPreviewProps) {
   return (
-    <div className="flex flex-col items-center justify-center gap-6 py-4">
+    <div class名称="flex flex-col items-center justify-center gap-6 py-4">
       <CustomAudioPlayer src={src} />
     </div>
   );

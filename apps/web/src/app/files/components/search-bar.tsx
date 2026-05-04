@@ -1,35 +1,35 @@
-import { IconSearch } from "@tabler/icons-react";
+import { Icon搜索 } from "@tabler/icons-react";
 import { useTranslations } from "next-intl";
 
 import { Input } from "@/components/ui/input";
-import type { SearchBarProps } from "../types";
+import type { 搜索BarProps } from "../types";
 
-export function SearchBar({
+export function 搜索Bar({
   searchQuery,
-  onSearch,
+  on搜索,
   totalFiles,
   totalFolders = 0,
   filteredCount,
   filteredFolders = 0,
-}: SearchBarProps) {
+}: 搜索BarProps) {
   const t = useTranslations();
 
   const totalItems = totalFiles + totalFolders;
   const filteredItems = filteredCount + filteredFolders;
 
   return (
-    <div className="flex items-center gap-2">
-      <div className="relative max-w-xs">
-        <IconSearch className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
+    <div class名称="flex items-center gap-2">
+      <div class名称="relative max-w-xs">
+        <Icon搜索 class名称="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
         <Input
-          className="pl-9"
+          class名称="pl-9"
           placeholder={t("searchBar.placeholder")}
           value={searchQuery}
-          onChange={(e) => onSearch(e.target.value)}
+          onChange={(e) => on搜索(e.target.value)}
         />
       </div>
       {searchQuery && (
-        <span className="text-sm text-muted-foreground">
+        <span class名称="text-sm text-muted-foreground">
           {t("searchBar.results", { filtered: filteredItems, total: totalItems })}
         </span>
       )}

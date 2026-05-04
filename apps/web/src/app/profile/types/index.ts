@@ -1,26 +1,26 @@
 import { UseFormReturn } from "react-hook-form";
 
-import { PasswordFormData, ProfileFormData } from "../hooks/use-profile";
+import { 密码FormData, ProfileFormData } from "../hooks/use-profile";
 
-export interface PasswordFormProps {
-  form: UseFormReturn<PasswordFormData>;
-  isNewPasswordVisible: boolean;
-  isConfirmPasswordVisible: boolean;
-  onToggleNewPassword: () => void;
-  onToggleConfirmPassword: () => void;
-  onSubmit: (data: PasswordFormData) => Promise<void>;
+export interface 密码FormProps {
+  form: UseFormReturn<密码FormData>;
+  isNew密码Visible: boolean;
+  is确认密码Visible: boolean;
+  onToggleNew密码: () => void;
+  onToggle确认密码: () => void;
+  on提交: (data: 密码FormData) => Promise<void>;
 }
 
 export interface ProfileFormProps {
   form: UseFormReturn<ProfileFormData>;
-  onSubmit: (data: ProfileFormData) => Promise<void>;
+  on提交: (data: ProfileFormData) => Promise<void>;
 }
 
 export interface ProfilePictureProps {
   userData: {
-    firstName: string;
+    first名称: string;
     image?: string;
   };
   onImageChange: (file: File) => Promise<void>;
-  onImageRemove: () => Promise<void>;
+  onImage移除: () => Promise<void>;
 }

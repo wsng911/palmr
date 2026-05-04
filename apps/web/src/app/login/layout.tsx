@@ -13,6 +13,6 @@ export async function generateMetadata(): Promise<Metadata> {
   };
 }
 
-export default function LoginLayout({ children }: LayoutProps) {
+export default function 登录Layout({ children }: LayoutProps) {
   return <>{children}</>;
 }

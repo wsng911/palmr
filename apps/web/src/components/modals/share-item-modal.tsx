@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { IconCalendar, IconCopy, IconDownload, IconEye, IconLink, IconLock, IconShare } from "@tabler/icons-react";
+import { IconCalendar, Icon复制, Icon下载, IconEye, IconLink, IconLock, Icon分享 } from "@tabler/icons-react";
 import { useTranslations } from "next-intl";
 import QRCode from "react-qr-code";
 import { toast } from "sonner";
@@ -11,7 +11,7 @@ import { Dialog, DialogContent, DialogFooter, DialogHeader, DialogTitle } from "
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Switch } from "@/components/ui/switch";
-import { createShare, createShareAlias, listFiles, listFolders } from "@/http/endpoints";
+import { create分享, create分享Alias, listFiles, listFolders } from "@/http/endpoints";
 import { customNanoid } from "@/lib/utils";
 
 interface File {
@@ -19,7 +19,7 @@ interface File {
   name: string;
   description?: string;
   size: number;
-  objectName: string;
+  object名称: string;
   createdAt: string;
   updatedAt: string;
 }
@@ -28,33 +28,33 @@ interface Folder {
   id: string;
   name: string;
   description?: string;
-  objectName: string;
+  object名称: string;
   parentId?: string;
   userId: string;
   createdAt: string;
   updatedAt: string;
 }
 
-interface ShareItemModalProps {
+interface 分享ItemModalProps {
   isOpen: boolean;
   file?: File | null;
   folder?: Folder | null;
-  onClose: () => void;
+  on关闭: () => void;
   onSuccess: () => void;
 }
 
 const generateCustomId = () => customNanoid(10, "0123456789abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ");
 
-export function ShareItemModal({ isOpen, file, folder, onClose, onSuccess }: ShareItemModalProps) {
+export function 分享ItemModal({ isOpen, file, folder, on关闭, onSuccess }: 分享ItemModalProps) {
   const t = useTranslations();
   const [step, setStep] = useState<"create" | "link">("create");
-  const [shareId, setShareId] = useState<string | null>(null);
+  const [shareId, set分享Id] = useState<string | null>(null);
   const [formData, setFormData] = useState({
     name: "",
     description: "",
     password: "",
     expiresAt: "",
-    isPasswordProtected: false,
+    is密码Protected: false,
     maxViews: "",
   });
   const [alias, setAlias] = useState(() => generateCustomId());
@@ -66,18 +66,18 @@ export function ShareItemModal({ isOpen, file, folder, onClose, onSuccess }: Sha
 
   useEffect(() => {
     if (isOpen && item) {
-      const baseName = file ? file.name.split(".")[0] : folder!.name;
+      const base名称 = file ? file.name.split(".")[0] : folder!.name;
       setFormData({
-        name: baseName,
+        name: base名称,
         description: "",
         password: "",
         expiresAt: "",
-        isPasswordProtected: false,
+        is密码Protected: false,
         maxViews: "",
       });
       setAlias(generateCustomId());
       setStep("create");
-      setShareId(null);
+      set分享Id(null);
       setGeneratedLink("");
     }
   }, [isOpen, item, file, folder]);
@@ -114,40 +114,40 @@ export function ShareItemModal({ isOpen, file, folder, onClose, onSuccess }: Sha
     }
   };
 
-  const handleCreateShare = async () => {
+  const handle创建分享 = async () => {
     if (!item) return;
 
     try {
       setIsLoading(true);
 
-      let filesToShare: string[] = [];
-      let foldersToShare: string[] = [];
+      let filesTo分享: string[] = [];
+      let foldersTo分享: string[] = [];
 
       if (file) {
-        filesToShare = [file.id];
+        filesTo分享 = [file.id];
       } else if (folder) {
         const folderContents = await getAllFolderContents(folder.id);
-        filesToShare = folderContents.files;
-        foldersToShare = [folder.id, ...folderContents.folders];
+        filesTo分享 = folderContents.files;
+        foldersTo分享 = [folder.id, ...folderContents.folders];
       }
 
-      const shareResponse = await createShare({
+      const shareResponse = await create分享({
         name: formData.name,
         description: formData.description || undefined,
-        password: formData.isPasswordProtected ? formData.password : undefined,
+        password: formData.is密码Protected ? formData.password : undefined,
         expiration: formData.expiresAt ? new Date(formData.expiresAt).toISOString() : undefined,
         maxViews: formData.maxViews ? parseInt(formData.maxViews) : undefined,
-        files: filesToShare,
-        folders: foldersToShare,
+        files: filesTo分享,
+        folders: foldersTo分享,
       });
 
-      const newShareId = shareResponse.data.share.id;
-      setShareId(newShareId);
+      const new分享Id = shareResponse.data.share.id;
+      set分享Id(new分享Id);
 
-      toast.success(t("createShare.success"));
+      toast.success(t("create分享.success"));
       setStep("link");
     } catch {
-      toast.error(t("createShare.error"));
+      toast.error(t("create分享.error"));
     } finally {
       setIsLoading(false);
     }
@@ -157,7 +157,7 @@ export function ShareItemModal({ isOpen, file, folder, onClose, onSuccess }: Sha
       description: "",
       password: "",
       expiresAt: "",
-      isPasswordProtected: false,
+      is密码Protected: false,
       maxViews: "",
     });
   };
@@ -167,20 +167,20 @@ export function ShareItemModal({ isOpen, file, folder, onClose, onSuccess }: Sha
 
     try {
       setIsLoading(true);
-      await createShareAlias(shareId, { alias });
+      await create分享Alias(shareId, { alias });
       const link = `${window.location.origin}/s/${alias}`;
       setGeneratedLink(link);
-      toast.success(t("generateShareLink.success"));
+      toast.success(t("generate分享Link.success"));
     } catch {
-      toast.error(t("generateShareLink.error"));
+      toast.error(t("generate分享Link.error"));
     } finally {
       setIsLoading(false);
     }
   };
 
-  const handleCopyLink = () => {
+  const handle复制Link = () => {
     navigator.clipboard.writeText(generatedLink);
-    toast.success(t("generateShareLink.copied"));
+    toast.success(t("generate分享Link.copied"));
   };
 
   const downloadQRCode = () => {
@@ -195,18 +195,18 @@ export function ShareItemModal({ isOpen, file, folder, onClose, onSuccess }: Sha
     }
   };
 
-  const handleClose = () => {
-    onClose();
+  const handle关闭 = () => {
+    on关闭();
     setTimeout(() => {
       setStep("create");
-      setShareId(null);
+      set分享Id(null);
       setGeneratedLink("");
       setFormData({
         name: "",
         description: "",
         password: "",
         expiresAt: "",
-        isPasswordProtected: false,
+        is密码Protected: false,
         maxViews: "",
       });
     }, 300);
@@ -214,101 +214,101 @@ export function ShareItemModal({ isOpen, file, folder, onClose, onSuccess }: Sha
 
   const handleSuccess = () => {
     onSuccess();
-    handleClose();
+    handle关闭();
   };
 
   return (
-    <Dialog open={isOpen} onOpenChange={handleClose}>
-      <DialogContent className="max-w-md">
+    <Dialog open={isOpen} onOpenChange={handle关闭}>
+      <DialogContent class名称="max-w-md">
         <DialogHeader>
-          <DialogTitle className="flex items-center gap-2">
+          <DialogTitle class名称="flex items-center gap-2">
             {step === "create" ? (
               <>
-                <IconShare size={20} />
-                {itemType === "file" ? t("shareActions.fileTitle") : t("shareActions.folderTitle")}
+                <Icon分享 size={20} />
+                {itemType === "file" ? t("share操作.fileTitle") : t("share操作.folderTitle")}
               </>
             ) : (
               <>
                 <IconLink size={20} />
-                {t("shareActions.linkTitle")}
+                {t("share操作.linkTitle")}
               </>
             )}
           </DialogTitle>
         </DialogHeader>
 
         {step === "create" && (
-          <div className="flex flex-col gap-4">
-            <div className="space-y-2">
-              <Label>{t("createShare.nameLabel")}</Label>
+          <div class名称="flex flex-col gap-4">
+            <div class名称="space-y-2">
+              <Label>{t("create分享.nameLabel")}</Label>
               <Input
                 value={formData.name}
                 onChange={(e) => setFormData({ ...formData, name: e.target.value })}
-                placeholder={t("createShare.namePlaceholder")}
+                placeholder={t("create分享.namePlaceholder")}
               />
             </div>
 
-            <div className="space-y-2">
-              <Label>{t("createShare.descriptionLabel")}</Label>
+            <div class名称="space-y-2">
+              <Label>{t("create分享.descriptionLabel")}</Label>
               <Input
                 value={formData.description}
                 onChange={(e) => setFormData({ ...formData, description: e.target.value })}
-                placeholder={t("createShare.descriptionPlaceholder")}
+                placeholder={t("create分享.descriptionPlaceholder")}
               />
             </div>
 
-            <div className="space-y-2">
-              <Label className="flex items-center gap-2">
+            <div class名称="space-y-2">
+              <Label class名称="flex items-center gap-2">
                 <IconCalendar size={16} />
-                {t("createShare.expirationLabel")}
+                {t("create分享.expirationLabel")}
               </Label>
               <Input
-                placeholder={t("createShare.expirationPlaceholder")}
+                placeholder={t("create分享.expirationPlaceholder")}
                 type="datetime-local"
                 value={formData.expiresAt}
                 onChange={(e) => setFormData({ ...formData, expiresAt: e.target.value })}
               />
             </div>
 
-            <div className="space-y-2">
-              <Label className="flex items-center gap-2">
+            <div class名称="space-y-2">
+              <Label class名称="flex items-center gap-2">
                 <IconEye size={16} />
-                {t("createShare.maxViewsLabel")}
+                {t("create分享.maxViewsLabel")}
               </Label>
               <Input
                 min="1"
-                placeholder={t("createShare.maxViewsPlaceholder")}
+                placeholder={t("create分享.maxViewsPlaceholder")}
                 type="number"
                 value={formData.maxViews}
                 onChange={(e) => setFormData({ ...formData, maxViews: e.target.value })}
               />
             </div>
 
-            <div className="flex items-center gap-2">
+            <div class名称="flex items-center gap-2">
               <Switch
-                checked={formData.isPasswordProtected}
+                checked={formData.is密码Protected}
                 onCheckedChange={(checked) =>
                   setFormData({
                     ...formData,
-                    isPasswordProtected: checked,
+                    is密码Protected: checked,
                     password: "",
                   })
                 }
                 id="password-protection"
               />
-              <Label htmlFor="password-protection" className="flex items-center gap-2">
+              <Label htmlFor="password-protection" class名称="flex items-center gap-2">
                 <IconLock size={16} />
-                {t("createShare.passwordProtection")}
+                {t("create分享.passwordProtection")}
               </Label>
             </div>
 
-            {formData.isPasswordProtected && (
-              <div className="space-y-2">
-                <Label>{t("createShare.passwordLabel")}</Label>
+            {formData.is密码Protected && (
+              <div class名称="space-y-2">
+                <Label>{t("create分享.passwordLabel")}</Label>
                 <Input
                   type="password"
                   value={formData.password}
                   onChange={(e) => setFormData({ ...formData, password: e.target.value })}
-                  placeholder={t("createShare.passwordLabel")}
+                  placeholder={t("create分享.passwordLabel")}
                 />
               </div>
             )}
@@ -316,18 +316,18 @@ export function ShareItemModal({ isOpen, file, folder, onClose, onSuccess }: Sha
         )}
 
         {step === "link" && (
-          <div className="space-y-4">
+          <div class名称="space-y-4">
             {!generatedLink ? (
               <>
-                <p className="text-sm text-muted-foreground">
+                <p class名称="text-sm text-muted-foreground">
                   {itemType === "file"
-                    ? t("shareActions.linkDescriptionFile")
-                    : t("shareActions.linkDescriptionFolder")}
+                    ? t("share操作.link描述File")
+                    : t("share操作.link描述Folder")}
                 </p>
-                <div className="space-y-2">
-                  <Label>{t("shareActions.aliasLabel")}</Label>
+                <div class名称="space-y-2">
+                  <Label>{t("share操作.aliasLabel")}</Label>
                   <Input
-                    placeholder={t("shareActions.aliasPlaceholder")}
+                    placeholder={t("share操作.aliasPlaceholder")}
                     value={alias}
                     onChange={(e) => setAlias(e.target.value)}
                   />
@@ -335,8 +335,8 @@ export function ShareItemModal({ isOpen, file, folder, onClose, onSuccess }: Sha
               </>
             ) : (
               <>
-                <div className="flex flex-col items-center justify-center">
-                  <div className="p-4 bg-white rounded-lg">
+                <div class名称="flex flex-col items-center justify-center">
+                  <div class名称="p-4 bg-white rounded-lg">
                     <svg style={{ display: "none" }} /> {/* For SSR safety */}
                     <QRCode
                       id="share-item-qr-code"
@@ -348,11 +348,11 @@ export function ShareItemModal({ isOpen, file, folder, onClose, onSuccess }: Sha
                     />
                   </div>
                 </div>
-                <p className="text-sm text-muted-foreground">{t("shareActions.linkReady")}</p>
-                <div className="flex gap-2">
-                  <Input readOnly value={generatedLink} className="flex-1" />
-                  <Button size="icon" variant="outline" onClick={handleCopyLink} title={t("shareActions.copyLink")}>
-                    <IconCopy className="h-4 w-4" />
+                <p class名称="text-sm text-muted-foreground">{t("share操作.linkReady")}</p>
+                <div class名称="flex gap-2">
+                  <Input readOnly value={generatedLink} class名称="flex-1" />
+                  <Button size="icon" variant="outline" onClick={handle复制Link} title={t("share操作.copyLink")}>
+                    <Icon复制 class名称="h-4 w-4" />
                   </Button>
                 </div>
               </>
@@ -363,11 +363,11 @@ export function ShareItemModal({ isOpen, file, folder, onClose, onSuccess }: Sha
         <DialogFooter>
           {step === "create" && (
             <>
-              <Button variant="outline" onClick={handleClose}>
+              <Button variant="outline" onClick={handle关闭}>
                 {t("common.cancel")}
               </Button>
-              <Button disabled={isLoading || !formData.name.trim()} onClick={handleCreateShare}>
-                {isLoading ? <div className="animate-spin">⠋</div> : t("createShare.create")}
+              <Button disabled={isLoading || !formData.name.trim()} onClick={handle创建分享}>
+                {isLoading ? <div class名称="animate-spin">⠋</div> : t("create分享.create")}
               </Button>
             </>
           )}
@@ -378,7 +378,7 @@ export function ShareItemModal({ isOpen, file, folder, onClose, onSuccess }: Sha
                 {t("common.back")}
               </Button>
               <Button disabled={!alias || isLoading} onClick={handleGenerateLink}>
-                {isLoading ? <div className="animate-spin">⠋</div> : t("shareActions.generateLink")}
+                {isLoading ? <div class名称="animate-spin">⠋</div> : t("share操作.generateLink")}
               </Button>
             </>
           )}
@@ -389,7 +389,7 @@ export function ShareItemModal({ isOpen, file, folder, onClose, onSuccess }: Sha
                 {t("common.close")}
               </Button>
               <Button onClick={downloadQRCode}>
-                <IconDownload className="h-4 w-4" />
+                <Icon下载 class名称="h-4 w-4" />
                 {t("qrCodeModal.download")}
               </Button>
             </>

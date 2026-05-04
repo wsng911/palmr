@@ -33,7 +33,7 @@ const buttonVariants = cva(
 );
 
 function Button({
-  className,
+  class名称,
   variant,
   size,
   asChild = false,
@@ -44,7 +44,7 @@ function Button({
   }) {
   const Comp = asChild ? Slot : "button";
 
-  return <Comp data-slot="button" className={cn(buttonVariants({ variant, size, className }))} {...props} />;
+  return <Comp data-slot="button" class名称={cn(buttonVariants({ variant, size, class名称 }))} {...props} />;
 }
 
 export { Button, buttonVariants };

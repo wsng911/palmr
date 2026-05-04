@@ -2,16 +2,16 @@ import type { AxiosRequestConfig } from "axios";
 
 import apiInstance from "@/config/api";
 import type {
-  AbortMultipartUploadBody,
-  AbortMultipartUploadResult,
+  AbortMultipart上传Body,
+  AbortMultipart上传Result,
   CheckFileBody,
   CheckFileResult,
-  CompleteMultipartUploadBody,
-  CompleteMultipartUploadResult,
-  CreateMultipartUploadBody,
-  CreateMultipartUploadResult,
-  DeleteFileResult,
-  GetDownloadUrlResult,
+  CompleteMultipart上传Body,
+  CompleteMultipart上传Result,
+  创建Multipart上传Body,
+  创建Multipart上传Result,
+  删除FileResult,
+  Get下载UrlResult,
   GetMultipartPartUrlParams,
   GetMultipartPartUrlResult,
   GetPresignedUrlParams,
@@ -82,21 +82,21 @@ export const listFiles = <TData = ListFilesResult>(
 
 /**
  * Generates a pre-signed URL for downloading a private file
- * @summary Get Download URL
+ * @summary Get 下载 URL
  */
-export const getDownloadUrl = <TData = GetDownloadUrlResult>(
-  objectName: string,
+export const get下载Url = <TData = Get下载UrlResult>(
+  object名称: string,
   options?: AxiosRequestConfig
 ): Promise<TData> => {
-  const encodedObjectName = encodeURIComponent(objectName);
-  return apiInstance.get(`/api/files/download-url?objectName=${encodedObjectName}`, options);
+  const encodedObject名称 = encodeURIComponent(object名称);
+  return apiInstance.get(`/api/files/download-url?object名称=${encodedObject名称}`, options);
 };
 
 /**
- * Deletes a user file
- * @summary Delete File
+ * 删除s a user file
+ * @summary 删除 File
  */
-export const deleteFile = <TData = DeleteFileResult>(id: string, options?: AxiosRequestConfig): Promise<TData> => {
+export const deleteFile = <TData = 删除FileResult>(id: string, options?: AxiosRequestConfig): Promise<TData> => {
   return apiInstance.delete(`/api/files/${id}`, options);
 };
 
@@ -125,14 +125,14 @@ export const moveFile = <TData = MoveFileResult>(
 };
 
 /**
- * Creates a multipart upload session
- * @summary Create Multipart Upload
+ * 创建s a multipart upload session
+ * @summary 创建 Multipart 上传
  */
-export const createMultipartUpload = <TData = CreateMultipartUploadResult>(
-  createMultipartUploadBody: CreateMultipartUploadBody,
+export const createMultipart上传 = <TData = 创建Multipart上传Result>(
+  createMultipart上传Body: 创建Multipart上传Body,
   options?: AxiosRequestConfig
 ): Promise<TData> => {
-  return apiInstance.post(`/api/files/multipart/create`, createMultipartUploadBody, options);
+  return apiInstance.post(`/api/files/multipart/create`, createMultipart上传Body, options);
 };
 
 /**
@@ -151,22 +151,22 @@ export const getMultipartPartUrl = <TData = GetMultipartPartUrlResult>(
 
 /**
  * Completes a multipart upload
- * @summary Complete Multipart Upload
+ * @summary Complete Multipart 上传
  */
-export const completeMultipartUpload = <TData = CompleteMultipartUploadResult>(
-  completeMultipartUploadBody: CompleteMultipartUploadBody,
+export const completeMultipart上传 = <TData = CompleteMultipart上传Result>(
+  completeMultipart上传Body: CompleteMultipart上传Body,
   options?: AxiosRequestConfig
 ): Promise<TData> => {
-  return apiInstance.post(`/api/files/multipart/complete`, completeMultipartUploadBody, options);
+  return apiInstance.post(`/api/files/multipart/complete`, completeMultipart上传Body, options);
 };
 
 /**
  * Aborts a multipart upload
- * @summary Abort Multipart Upload
+ * @summary Abort Multipart 上传
  */
-export const abortMultipartUpload = <TData = AbortMultipartUploadResult>(
-  abortMultipartUploadBody: AbortMultipartUploadBody,
+export const abortMultipart上传 = <TData = AbortMultipart上传Result>(
+  abortMultipart上传Body: AbortMultipart上传Body,
   options?: AxiosRequestConfig
 ): Promise<TData> => {
-  return apiInstance.post(`/api/files/multipart/abort`, abortMultipartUploadBody, options);
+  return apiInstance.post(`/api/files/multipart/abort`, abortMultipart上传Body, options);
 };

@@ -6,56 +6,56 @@ interface File {
   description?: string;
   extension: string;
   size: number;
-  objectName: string;
+  object名称: string;
   userId: string;
   folderId?: string;
   createdAt: string;
   updatedAt: string;
 }
 
-interface DashboardFilesViewProps {
+interface 仪表盘FilesViewProps {
   files: File[];
   onPreview: (file: File) => void;
   onRename: (file: File) => void;
-  onUpdateName: (fileId: string, newName: string) => void;
-  onUpdateDescription: (fileId: string, newDescription: string) => void;
-  onDownload: (objectName: string, fileName: string) => void;
-  onShare: (file: File) => void;
-  onDelete: (file: File) => void;
-  onBulkDelete?: (files: File[]) => void;
-  onBulkShare?: (files: File[]) => void;
-  onBulkDownload?: (files: File[]) => void;
+  onUpdate名称: (fileId: string, new名称: string) => void;
+  onUpdate描述: (fileId: string, new描述: string) => void;
+  on下载: (object名称: string, file名称: string) => void;
+  on分享: (file: File) => void;
+  on删除: (file: File) => void;
+  onBulk删除?: (files: File[]) => void;
+  onBulk分享?: (files: File[]) => void;
+  onBulk下载?: (files: File[]) => void;
   setClearSelectionCallback?: (callback: () => void) => void;
 }
 
-export function DashboardFilesView({
+export function 仪表盘FilesView({
   files,
   onPreview,
   onRename,
-  onUpdateName,
-  onUpdateDescription,
-  onDownload,
-  onShare,
-  onDelete,
-  onBulkDelete,
-  onBulkShare,
-  onBulkDownload,
+  onUpdate名称,
+  onUpdate描述,
+  on下载,
+  on分享,
+  on删除,
+  onBulk删除,
+  onBulk分享,
+  onBulk下载,
   setClearSelectionCallback,
-}: DashboardFilesViewProps) {
+}: 仪表盘FilesViewProps) {
   return (
     <FilesTable
       files={files}
       folders={[]}
       onPreview={onPreview}
       onRename={onRename}
-      onUpdateName={onUpdateName}
-      onUpdateDescription={onUpdateDescription}
-      onDownload={onDownload}
-      onShare={onShare}
-      onDelete={onDelete}
-      onBulkDelete={onBulkDelete ? (files) => onBulkDelete(files) : undefined}
-      onBulkShare={onBulkShare ? (files) => onBulkShare(files) : undefined}
-      onBulkDownload={onBulkDownload ? (files) => onBulkDownload(files) : undefined}
+      onUpdate名称={onUpdate名称}
+      onUpdate描述={onUpdate描述}
+      on下载={on下载}
+      on分享={on分享}
+      on删除={on删除}
+      onBulk删除={onBulk删除 ? (files) => onBulk删除(files) : undefined}
+      onBulk分享={onBulk分享 ? (files) => onBulk分享(files) : undefined}
+      onBulk下载={onBulk下载 ? (files) => onBulk下载(files) : undefined}
       setClearSelectionCallback={setClearSelectionCallback}
     />
   );

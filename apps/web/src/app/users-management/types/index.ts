@@ -3,65 +3,65 @@ import { UseFormReturn } from "react-hook-form";
 import { User } from "@/http/endpoints/auth/types";
 import { UserFormData } from "../hooks/use-user-management";
 
-export interface UserActionsDropdownProps {
+export interface User操作DropdownProps {
   user: User;
   isCurrentUser: boolean;
-  onEdit: (user: User) => void;
-  onDelete: (user: User) => void;
-  onToggleStatus: (user: User) => void;
+  on编辑: (user: User) => void;
+  on删除: (user: User) => void;
+  onToggle状态: (user: User) => void;
 }
 
-export interface UserDeleteModalProps {
+export interface User删除ModalProps {
   isOpen: boolean;
-  onClose: () => void;
+  on关闭: () => void;
   user: User | null;
-  onConfirm: () => Promise<void>;
+  on确认: () => Promise<void>;
 }
 
 export interface UserFormModalProps {
   isOpen: boolean;
-  onClose: () => void;
+  on关闭: () => void;
   modalMode: "create" | "edit";
   selectedUser: User | null;
   formMethods: UseFormReturn<UserFormData>;
-  onSubmit: (data: UserFormData) => Promise<void>;
+  on提交: (data: UserFormData) => Promise<void>;
 }
 
 export interface UserManagementModalsProps {
   modals: {
     isOpen: boolean;
-    onClose: () => void;
+    on关闭: () => void;
     modalMode: "create" | "edit";
-    isDeleteModalOpen: boolean;
-    onDeleteModalClose: () => void;
-    isStatusModalOpen: boolean;
-    onStatusModalClose: () => void;
+    is删除ModalOpen: boolean;
+    on删除Modal关闭: () => void;
+    is状态ModalOpen: boolean;
+    on状态Modal关闭: () => void;
   };
   selectedUser: User | null;
   deleteModalUser: User | null;
   statusModalUser: User | null;
-  onSubmit: (data: UserFormData) => Promise<void>;
-  onDelete: () => Promise<void>;
-  onToggleStatus: () => Promise<void>;
+  on提交: (data: UserFormData) => Promise<void>;
+  on删除: () => Promise<void>;
+  onToggle状态: () => Promise<void>;
   formMethods: UseFormReturn<UserFormData>;
 }
 
-export interface UserStatusModalProps {
+export interface User状态ModalProps {
   isOpen: boolean;
-  onClose: () => void;
+  on关闭: () => void;
   user: User | null;
-  onConfirm: () => Promise<void>;
+  on确认: () => Promise<void>;
 }
 
 export interface UsersHeaderProps {
-  onCreateUser: () => void;
+  on创建User: () => void;
   onGenerateInvite: () => void;
 }
 
 export interface AuthUser {
   id: string;
-  firstName: string;
-  lastName: string;
+  first名称: string;
+  last名称: string;
   username: string;
   email: string;
   image: string | null;
@@ -70,7 +70,7 @@ export interface AuthUser {
 export interface UsersTableProps {
   users: User[];
   currentUser: AuthUser | null;
-  onEdit: (user: User) => void;
-  onDelete: (user: User) => void;
-  onToggleStatus: (user: User) => void;
+  on编辑: (user: User) => void;
+  on删除: (user: User) => void;
+  onToggle状态: (user: User) => void;
 }

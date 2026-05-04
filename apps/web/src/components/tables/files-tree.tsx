@@ -35,7 +35,7 @@ export interface FileTreeProps {
   onSelectionChange: (selectedIds: string[]) => void;
   showFiles?: boolean;
   showFolders?: boolean;
-  className?: string;
+  class名称?: string;
   maxHeight?: string;
   singleSelection?: boolean;
   useRadioButtons?: boolean;
@@ -101,16 +101,16 @@ function TreeNodeComponent({
   return (
     <div>
       <div
-        className={cn(
+        class名称={cn(
           "flex items-center gap-2 py-1 px-2 hover:bg-muted/50 rounded-sm w-full min-w-0",
           isSelected && "bg-muted"
         )}
         style={{ paddingLeft }}
       >
-        <div className="w-4 h-4 flex items-center justify-center flex-shrink-0">
+        <div class名称="w-4 h-4 flex items-center justify-center flex-shrink-0">
           {isFolder && hasChildren && (
-            <Button variant="ghost" size="sm" className="h-4 w-4 p-0" onClick={() => onToggleExpand(item.id)}>
-              {isExpanded ? <IconChevronDown className="h-3 w-3" /> : <IconChevronRight className="h-3 w-3" />}
+            <Button variant="ghost" size="sm" class名称="h-4 w-4 p-0" onClick={() => onToggleExpand(item.id)}>
+              {isExpanded ? <IconChevronDown class名称="h-3 w-3" /> : <IconChevronRight class名称="h-3 w-3" />}
             </Button>
           )}
         </div>
@@ -121,7 +121,7 @@ function TreeNodeComponent({
             name="tree-selection"
             checked={isSelected}
             onChange={() => onToggleSelect(item.id)}
-            className="flex-shrink-0"
+            class名称="flex-shrink-0"
           />
         ) : (
           <Checkbox
@@ -135,32 +135,32 @@ function TreeNodeComponent({
               }
             }}
             onCheckedChange={() => onToggleSelect(item.id)}
-            className="flex-shrink-0"
+            class名称="flex-shrink-0"
           />
         )}
 
-        <div className="flex items-center gap-2 flex-1 min-w-0 overflow-hidden">
+        <div class名称="flex items-center gap-2 flex-1 min-w-0 overflow-hidden">
           {isFolder ? (
             isExpanded ? (
-              <IconFolderOpen className="h-4 w-4 flex-shrink-0 text-primary" />
+              <IconFolderOpen class名称="h-4 w-4 flex-shrink-0 text-primary" />
             ) : (
-              <IconFolder className="h-4 w-4 flex-shrink-0 text-primary" />
+              <IconFolder class名称="h-4 w-4 flex-shrink-0 text-primary" />
             )
           ) : (
             (() => {
               const { icon: FileIcon, color } = getFileIcon(item.name);
-              return <FileIcon className={`h-4 w-4 flex-shrink-0 ${color}`} />;
+              return <FileIcon class名称={`h-4 w-4 flex-shrink-0 ${color}`} />;
             })()
           )}
 
-          <span className="truncate text-sm">{item.name}</span>
+          <span class名称="truncate text-sm">{item.name}</span>
 
           {!isFolder && item.size && (
-            <span className="text-xs text-muted-foreground flex-shrink-0">({formatFileSize(item.size)})</span>
+            <span class名称="text-xs text-muted-foreground flex-shrink-0">({formatFileSize(item.size)})</span>
           )}
 
           {isFolder && (item as TreeFolder).totalSize && (
-            <span className="text-xs text-muted-foreground flex-shrink-0">
+            <span class名称="text-xs text-muted-foreground flex-shrink-0">
               ({formatFileSize(Number((item as TreeFolder).totalSize!))})
             </span>
           )}
@@ -200,7 +200,7 @@ export function FileTree({
   onSelectionChange,
   showFiles = true,
   showFolders = true,
-  className,
+  class名称,
   maxHeight = "400px",
   singleSelection = false,
   useRadioButtons = false,
@@ -480,15 +480,15 @@ export function FileTree({
 
   if (tree.length === 0) {
     return (
-      <div className={cn("flex items-center justify-center py-8 text-muted-foreground", className)}>
+      <div class名称={cn("flex items-center justify-center py-8 text-muted-foreground", class名称)}>
         <p>No items to display</p>
       </div>
     );
   }
 
   return (
-    <div className={cn("border rounded-md w-full", className)}>
-      <div className="overflow-auto p-2 w-full" style={{ maxHeight }}>
+    <div class名称={cn("border rounded-md w-full", class名称)}>
+      <div class名称="overflow-auto p-2 w-full" style={{ maxHeight }}>
         {tree.map((node) => (
           <TreeNodeComponent
             key={node.item.id}

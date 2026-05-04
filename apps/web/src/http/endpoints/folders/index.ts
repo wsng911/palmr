@@ -4,7 +4,7 @@ import apiInstance from "@/config/api";
 import type {
   CheckFolderBody,
   CheckFolderResult,
-  DeleteFolderResult,
+  删除FolderResult,
   ListFoldersResult,
   MoveFolderBody,
   MoveFolderResult,
@@ -69,9 +69,9 @@ export const moveFolder = <TData = MoveFolderResult>(
 };
 
 /**
- * Deletes a folder
- * @summary Delete Folder
+ * 删除s a folder
+ * @summary 删除 Folder
  */
-export const deleteFolder = <TData = DeleteFolderResult>(id: string, options?: AxiosRequestConfig): Promise<TData> => {
+export const deleteFolder = <TData = 删除FolderResult>(id: string, options?: AxiosRequestConfig): Promise<TData> => {
   return apiInstance.delete(`/api/folders/${id}`, options);
 };

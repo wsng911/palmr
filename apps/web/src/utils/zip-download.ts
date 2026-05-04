@@ -1,19 +1,19 @@
 import JSZip from "jszip";
 
-interface DownloadItem {
+interface 下载Item {
   url: string;
   name: string;
 }
 
 /**
- * Downloads multiple files and creates a ZIP archive in the browser
+ * 下载s multiple files and creates a ZIP archive in the browser
  * @param items Array of items with presigned URLs and file names
- * @param zipName Name for the ZIP file
+ * @param zip名称 名称 for the ZIP file
  */
-export async function downloadFilesAsZip(items: DownloadItem[], zipName: string): Promise<void> {
+export async function downloadFilesAsZip(items: 下载Item[], zip名称: string): Promise<void> {
   const zip = new JSZip();
 
-  // Download all files and add to ZIP
+  // 下载 all files and add to ZIP
   const promises = items.map(async (item) => {
     try {
       const response = await fetch(item.url);
@@ -37,7 +37,7 @@ export async function downloadFilesAsZip(items: DownloadItem[], zipName: string)
   const url = URL.createObjectURL(zipBlob);
   const link = document.createElement("a");
   link.href = url;
-  link.download = zipName;
+  link.download = zip名称;
   document.body.appendChild(link);
   link.click();
   document.body.removeChild(link);
@@ -45,14 +45,14 @@ export async function downloadFilesAsZip(items: DownloadItem[], zipName: string)
 }
 
 /**
- * Downloads a single file directly
+ * 下载s a single file directly
  * @param url Presigned URL
- * @param fileName File name
+ * @param file名称 File name
  */
-export async function downloadFile(url: string, fileName: string): Promise<void> {
+export async function downloadFile(url: string, file名称: string): Promise<void> {
   const link = document.createElement("a");
   link.href = url;
-  link.download = fileName;
+  link.download = file名称;
   document.body.appendChild(link);
   link.click();
   document.body.removeChild(link);

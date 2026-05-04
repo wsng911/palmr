@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { useRouter, useSearchParams } from "next/navigation";
+import { useRouter, use搜索Params } from "next/navigation";
 import axios from "axios";
 import { useTranslations } from "next-intl";
 import { toast } from "sonner";
@@ -9,20 +9,20 @@ import { z } from "zod";
 
 import { useAuth } from "@/contexts/auth-context";
 import { getAuthConfig, getCurrentUser, login } from "@/http/endpoints";
-import { completeTwoFactorLogin } from "@/http/endpoints/auth/two-factor";
-import type { LoginResponse } from "@/http/endpoints/auth/two-factor/types";
-import { LoginFormValues } from "../schemas/schema";
+import { completeTwoFactor登录 } from "@/http/endpoints/auth/two-factor";
+import type { 登录Response } from "@/http/endpoints/auth/two-factor/types";
+import { 登录FormValues } from "../schemas/schema";
 
 export const loginSchema = z.object({
-  emailOrUsername: z.string(),
+  emailOr用户名: z.string(),
   password: z.string(),
 });
 
-export type LoginFormData = z.infer<typeof loginSchema>;
+export type 登录FormData = z.infer<typeof loginSchema>;
 
-export function useLogin() {
+export function use登录() {
   const router = useRouter();
-  const searchParams = useSearchParams();
+  const searchParams = use搜索Params();
   const t = useTranslations();
   const { isAuthenticated, setUser, setIsAdmin, setIsAuthenticated } = useAuth();
   const [isVisible, setIsVisible] = useState(false);
@@ -30,8 +30,8 @@ export function useLogin() {
   const [requiresTwoFactor, setRequiresTwoFactor] = useState(false);
   const [twoFactorUserId, setTwoFactorUserId] = useState<string | null>(null);
   const [twoFactorCode, setTwoFactorCode] = useState("");
-  const [isSubmitting, setIsSubmitting] = useState(false);
-  const [passwordAuthEnabled, setPasswordAuthEnabled] = useState(true);
+  const [is提交ting, setIs提交ting] = useState(false);
+  const [passwordAuthEnabled, set密码AuthEnabled] = useState(true);
   const [authConfigLoading, setAuthConfigLoading] = useState(true);
 
   useEffect(() => {
@@ -72,10 +72,10 @@ export function useLogin() {
     const fetchAuthConfig = async () => {
       try {
         const response = await getAuthConfig();
-        setPasswordAuthEnabled((response as any).data.passwordAuthEnabled);
+        set密码AuthEnabled((response as any).data.passwordAuthEnabled);
       } catch (error) {
         console.error("Failed to fetch auth config:", error);
-        setPasswordAuthEnabled(true);
+        set密码AuthEnabled(true);
       } finally {
         setAuthConfigLoading(false);
       }
@@ -86,9 +86,9 @@ export function useLogin() {
 
   const toggleVisibility = () => setIsVisible(!isVisible);
 
-  const onSubmit = async (data: LoginFormValues) => {
+  const on提交 = async (data: 登录FormValues) => {
     setError(undefined);
-    setIsSubmitting(true);
+    setIs提交ting(true);
 
     try {
       if (!passwordAuthEnabled) {
@@ -97,7 +97,7 @@ export function useLogin() {
       }
 
       const response = await login(data as any);
-      const loginData = response.data as LoginResponse;
+      const loginData = response.data as 登录Response;
 
       if (loginData.requiresTwoFactor && loginData.userId) {
         setRequiresTwoFactor(true);
@@ -136,21 +136,21 @@ export function useLogin() {
       setUser(null);
       setIsAdmin(false);
     } finally {
-      setIsSubmitting(false);
+      setIs提交ting(false);
     }
   };
 
-  const onTwoFactorSubmit = async (rememberDevice: boolean = false) => {
+  const onTwoFactor提交 = async (rememberDevice: boolean = false) => {
     if (!twoFactorUserId || !twoFactorCode) {
       setError(t("twoFactor.messages.enterVerificationCode"));
       return;
     }
 
     setError(undefined);
-    setIsSubmitting(true);
+    setIs提交ting(true);
 
     try {
-      const response = await completeTwoFactorLogin({
+      const response = await completeTwoFactor登录({
         userId: twoFactorUserId,
         token: twoFactorCode,
         rememberDevice: rememberDevice,
@@ -182,7 +182,7 @@ export function useLogin() {
         setError(t("twoFactor.errors.invalidTwoFactorCode"));
       }
     } finally {
-      setIsSubmitting(false);
+      setIs提交ting(false);
     }
   };
 
@@ -191,12 +191,12 @@ export function useLogin() {
     error,
     isVisible,
     toggleVisibility,
-    onSubmit,
+    on提交,
     requiresTwoFactor,
     twoFactorCode,
     setTwoFactorCode,
-    onTwoFactorSubmit,
-    isSubmitting,
+    onTwoFactor提交,
+    is提交ting,
     passwordAuthEnabled,
     authConfigLoading,
   };

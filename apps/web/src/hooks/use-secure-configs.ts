@@ -2,7 +2,7 @@
 
 import { useCallback, useEffect, useState } from "react";
 
-import { getAllConfigs, getPublicConfigs } from "@/http/endpoints";
+import { getAllConfigs, get公开Configs } from "@/http/endpoints";
 
 interface Config {
   key: string;
@@ -25,7 +25,7 @@ export function useSecureConfigs() {
     try {
       setIsLoading(true);
       setError(null);
-      const response = await getPublicConfigs();
+      const response = await get公开Configs();
       setConfigs(response.data.configs);
     } catch (err) {
       setError(err instanceof Error ? err.message : "Unknown error");
@@ -107,7 +107,7 @@ export function useSecureConfigValue(key: string) {
     try {
       setIsLoading(true);
       setError(null);
-      const response = await getPublicConfigs();
+      const response = await get公开Configs();
       const config = response.data.configs.find((c) => c.key === key);
       setValue(config?.value || null);
     } catch (err) {

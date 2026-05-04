@@ -20,7 +20,7 @@ import {
 import { Card, CardContent } from "@/components/ui/card";
 import { moveFile } from "@/http/endpoints/files";
 import { listFolders, moveFolder } from "@/http/endpoints/folders";
-import { getCachedDownloadUrl } from "@/lib/download-url-cache";
+import { getCached下载Url } from "@/lib/download-url-cache";
 import { FilesViewManager } from "./components/files-view-manager";
 import { Header } from "./components/header";
 import { useFileBrowser } from "./hooks/use-file-browser";
@@ -32,7 +32,7 @@ interface File {
   description?: string;
   extension: string;
   size: number;
-  objectName: string;
+  object名称: string;
   userId: string;
   folderId?: string;
   createdAt: string;
@@ -43,7 +43,7 @@ interface Folder {
   id: string;
   name: string;
   description?: string;
-  objectName: string;
+  object名称: string;
   parentId?: string;
   userId: string;
   createdAt: string;
@@ -68,7 +68,7 @@ export default function FilesPage() {
     filteredFolders,
     navigateToFolder,
     navigateToRoot,
-    handleSearch,
+    handle搜索,
     loadFiles,
     handleImmediateUpdate,
     modals,
@@ -111,12 +111,12 @@ export default function FilesPage() {
     }
   };
 
-  const handleUploadSuccess = async () => {
+  const handle上传Success = async () => {
     await loadFiles();
     // Toast is already shown by the upload modal
   };
 
-  const handleFolderDownload = async (folderId: string, folderName: string) => {
+  const handleFolder下载 = async (folderId: string, folder名称: string) => {
     try {
       // Get all files in this folder and subfolders recursively with their paths
       const getFolderFilesWithPath = (
@@ -144,7 +144,7 @@ export default function FilesPage() {
       const folderFilesWithPath = getFolderFilesWithPath(folderId);
 
       if (folderFilesWithPath.length === 0) {
-        toast.error(t("shareManager.noFilesToDownload"));
+        toast.error(t("shareManager.noFilesTo下载"));
         return;
       }
 
@@ -154,7 +154,7 @@ export default function FilesPage() {
         // Get presigned URLs for all files with their relative paths
         const downloadItems = await Promise.all(
           folderFilesWithPath.map(async ({ file, path }) => {
-            const url = await getCachedDownloadUrl(file.objectName);
+            const url = await getCached下载Url(file.object名称);
             return {
               url,
               name: path ? `${path}/${file.name}` : file.name,
@@ -162,16 +162,16 @@ export default function FilesPage() {
           })
         );
 
-        // Create ZIP with all files
+        // 创建 ZIP with all files
         const { downloadFilesAsZip } = await import("@/utils/zip-download");
-        const zipName = `${folderName}.zip`;
-        await downloadFilesAsZip(downloadItems, zipName);
+        const zip名称 = `${folder名称}.zip`;
+        await downloadFilesAsZip(downloadItems, zip名称);
 
         toast.dismiss(loadingToast);
-        toast.success(t("shareManager.zipDownloadSuccess"));
+        toast.success(t("shareManager.zip下载Success"));
       } catch (error) {
         toast.dismiss(loadingToast);
-        toast.error(t("shareManager.zipDownloadError"));
+        toast.error(t("shareManager.zip下载Error"));
         throw error;
       }
     } catch (error) {
@@ -193,27 +193,27 @@ export default function FilesPage() {
         >
           <Card>
             <CardContent>
-              <div className="flex flex-col gap-6">
+              <div class名称="flex flex-col gap-6">
                 <Header
-                  onUpload={modals.onOpenUploadModal}
-                  onCreateFolder={() => fileManager.setCreateFolderModalOpen(true)}
+                  on上传={modals.onOpen上传Modal}
+                  on创建Folder={() => fileManager.set创建FolderModalOpen(true)}
                 />
 
                 <FilesViewManager
                   files={filteredFiles}
                   folders={filteredFolders}
                   searchQuery={searchQuery}
-                  onSearch={handleSearch}
-                  onDownload={fileManager.handleDownload}
+                  on搜索={handle搜索}
+                  on下载={fileManager.handle下载}
                   isLoading={isLoading}
-                  onCreateFolder={() => fileManager.setCreateFolderModalOpen(true)}
-                  onUpload={modals.onOpenUploadModal}
+                  on创建Folder={() => fileManager.set创建FolderModalOpen(true)}
+                  on上传={modals.onOpen上传Modal}
                   breadcrumbs={
                     <Breadcrumb>
                       <BreadcrumbList>
                         <BreadcrumbItem>
                           <BreadcrumbLink
-                            className="flex items-center gap-1.5 cursor-pointer transition-colors p-0.5 rounded-md"
+                            class名称="flex items-center gap-1.5 cursor-pointer transition-colors p-0.5 rounded-md"
                             onClick={navigateToRoot}
                             onDragOver={(e) => {
                               e.preventDefault();
@@ -264,22 +264,22 @@ export default function FilesPage() {
                             }}
                           >
                             <IconFolderOpen size={16} />
-                            {t("folderActions.rootFolder")}
+                            {t("folder操作.rootFolder")}
                           </BreadcrumbLink>
                         </BreadcrumbItem>
 
                         {currentPath.map((folder, index) => (
-                          <div key={folder.id} className="contents">
+                          <div key={folder.id} class名称="contents">
                             <BreadcrumbSeparator />
                             <BreadcrumbItem>
                               {index === currentPath.length - 1 ? (
-                                <BreadcrumbPage className="flex items-center gap-1.5">
+                                <BreadcrumbPage class名称="flex items-center gap-1.5">
                                   <IconFolderOpen size={16} />
                                   {folder.name}
                                 </BreadcrumbPage>
                               ) : (
                                 <BreadcrumbLink
-                                  className="flex items-center gap-1 cursor-pointer transition-colors p-0.5 rounded-md"
+                                  class名称="flex items-center gap-1 cursor-pointer transition-colors p-0.5 rounded-md"
                                   onClick={() => navigateToFolder(folder.id)}
                                   onDragOver={(e) => {
                                     e.preventDefault();
@@ -352,8 +352,8 @@ export default function FilesPage() {
                     </Breadcrumb>
                   }
                   onNavigateToFolder={navigateToFolder}
-                  onDeleteFolder={(folder) =>
-                    fileManager.setFolderToDelete({
+                  on删除Folder={(folder) =>
+                    fileManager.setFolderTo删除({
                       id: folder.id,
                       name: folder.name,
                     })
@@ -369,54 +369,54 @@ export default function FilesPage() {
                   onMoveFile={handleMoveFile}
                   onRefresh={loadFiles}
                   onImmediateUpdate={handleImmediateUpdate}
-                  onShareFolder={fileManager.setFolderToShare}
-                  onDownloadFolder={handleFolderDownload}
+                  on分享Folder={fileManager.setFolderTo分享}
+                  on下载Folder={handleFolder下载}
                   onPreview={fileManager.setPreviewFile}
                   onRename={fileManager.setFileToRename}
-                  onShare={fileManager.setFileToShare}
-                  onDelete={fileManager.setFileToDelete}
-                  onBulkDelete={(files, folders) => {
-                    fileManager.handleBulkDelete(files, folders);
+                  on分享={fileManager.setFileTo分享}
+                  on删除={fileManager.setFileTo删除}
+                  onBulk删除={(files, folders) => {
+                    fileManager.handleBulk删除(files, folders);
                   }}
-                  onBulkShare={(files, folders) => {
+                  onBulk分享={(files, folders) => {
                     // Use enhanced bulk share that handles both files and folders
-                    fileManager.handleBulkShare(files, folders);
+                    fileManager.handleBulk分享(files, folders);
                   }}
-                  onBulkDownload={(files, folders) => {
+                  onBulk下载={(files, folders) => {
                     // Use enhanced bulk download that handles both files and folders
-                    fileManager.handleBulkDownload(files, folders);
+                    fileManager.handleBulk下载(files, folders);
                   }}
                   onBulkMove={handleBulkMove}
                   setClearSelectionCallback={fileManager.setClearSelectionCallback}
-                  onUpdateName={(fileId, newName) => {
+                  onUpdate名称={(fileId, new名称) => {
                     const file = filteredFiles.find((f) => f.id === fileId);
                     if (file) {
-                      fileManager.handleRename(fileId, newName, file.description);
+                      fileManager.handleRename(fileId, new名称, file.description);
                     }
                   }}
-                  onUpdateDescription={(fileId, newDescription) => {
+                  onUpdate描述={(fileId, new描述) => {
                     const file = filteredFiles.find((f) => f.id === fileId);
                     if (file) {
-                      fileManager.handleRename(fileId, file.name, newDescription);
+                      fileManager.handleRename(fileId, file.name, new描述);
                     }
                   }}
-                  onUpdateFolderName={(folderId, newName) => {
+                  onUpdateFolder名称={(folderId, new名称) => {
                     const folder = filteredFolders.find((f) => f.id === folderId);
                     if (folder) {
-                      fileManager.handleFolderRename(folderId, newName, folder.description);
+                      fileManager.handleFolderRename(folderId, new名称, folder.description);
                     }
                   }}
-                  onUpdateFolderDescription={(folderId, newDescription) => {
+                  onUpdateFolder描述={(folderId, new描述) => {
                     const folder = filteredFolders.find((f) => f.id === folderId);
                     if (folder) {
-                      fileManager.handleFolderRename(folderId, folder.name, newDescription);
+                      fileManager.handleFolderRename(folderId, folder.name, new描述);
                     }
                   }}
                   emptyStateComponent={() => (
-                    <div className="flex flex-col items-center justify-center py-12 text-center">
-                      <IconFolderOpen size={48} className="text-muted-foreground mb-4" />
-                      <h3 className="text-lg font-semibold mb-2">{t("files.empty.title")}</h3>
-                      <p className="text-muted-foreground mb-6">{t("files.empty.description")}</p>
+                    <div class名称="flex flex-col items-center justify-center py-12 text-center">
+                      <IconFolderOpen size={48} class名称="text-muted-foreground mb-4" />
+                      <h3 class名称="text-lg font-semibold mb-2">{t("files.empty.title")}</h3>
+                      <p class名称="text-muted-foreground mb-6">{t("files.empty.description")}</p>
                     </div>
                   )}
                 />
@@ -427,13 +427,13 @@ export default function FilesPage() {
           <FilesModals
             fileManager={fileManager}
             modals={modals}
-            onSuccess={handleUploadSuccess}
+            onSuccess={handle上传Success}
             currentFolderId={currentPath.length > 0 ? currentPath[currentPath.length - 1].id : null}
           />
 
           <MoveItemsModal
             isOpen={!!itemsToMove}
-            onClose={() => setItemsToMove(null)}
+            on关闭={() => setItemsToMove(null)}
             onMove={handleMove}
             itemsToMove={itemsToMove}
             getAllFolders={async () => {

@@ -1,60 +1,60 @@
-import { IconPlus, IconRefresh, IconSearch } from "@tabler/icons-react";
+import { IconPlus, IconRefresh, Icon搜索 } from "@tabler/icons-react";
 import { useTranslations } from "next-intl";
 
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 
-export interface ReverseSharesSearchProps {
+export interface Reverse分享s搜索Props {
   searchQuery: string;
-  onSearchChange: (value: string) => void;
-  onCreateReverseShare: () => void;
+  on搜索Change: (value: string) => void;
+  on创建Reverse分享: () => void;
   onRefresh: () => void;
   isRefreshing?: boolean;
-  totalReverseShares: number;
+  totalReverse分享s: number;
   filteredCount: number;
 }
 
-export function ReverseSharesSearch({
+export function Reverse分享s搜索({
   searchQuery,
-  onSearchChange,
-  onCreateReverseShare,
+  on搜索Change,
+  on创建Reverse分享,
   onRefresh,
   isRefreshing = false,
-  totalReverseShares,
+  totalReverse分享s,
   filteredCount,
-}: ReverseSharesSearchProps) {
+}: Reverse分享s搜索Props) {
   const t = useTranslations();
 
   return (
-    <div className="flex flex-col gap-6">
-      <div className="flex flex-col sm:flex-row justify-between sm:items-center gap-4">
-        <h2 className="text-xl font-semibold">{t("reverseShares.search.title")}</h2>
-        <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-2">
+    <div class名称="flex flex-col gap-6">
+      <div class名称="flex flex-col sm:flex-row justify-between sm:items-center gap-4">
+        <h2 class名称="text-xl font-semibold">{t("reverse分享s.search.title")}</h2>
+        <div class名称="flex flex-col sm:flex-row items-stretch sm:items-center gap-2">
           <Button variant="outline" size="icon" onClick={onRefresh} disabled={isRefreshing}>
-            <IconRefresh className={`h-4 w-4 ${isRefreshing ? "animate-spin" : ""}`} />
+            <IconRefresh class名称={`h-4 w-4 ${isRefreshing ? "animate-spin" : ""}`} />
           </Button>
-          <Button onClick={onCreateReverseShare} className="w-full sm:w-auto">
-            <IconPlus className="h-4 w-4" />
-            {t("reverseShares.search.createButton")}
+          <Button onClick={on创建Reverse分享} class名称="w-full sm:w-auto">
+            <IconPlus class名称="h-4 w-4" />
+            {t("reverse分享s.search.createButton")}
           </Button>
         </div>
       </div>
 
-      <div className="flex items-center gap-2">
-        <div className="relative max-w-md">
-          <IconSearch className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
+      <div class名称="flex items-center gap-2">
+        <div class名称="relative max-w-md">
+          <Icon搜索 class名称="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
           <Input
-            className="pl-9"
-            placeholder={t("reverseShares.search.placeholder")}
+            class名称="pl-9"
+            placeholder={t("reverse分享s.search.placeholder")}
             value={searchQuery}
-            onChange={(e) => onSearchChange(e.target.value)}
+            onChange={(e) => on搜索Change(e.target.value)}
           />
         </div>
         {searchQuery && (
-          <span className="text-sm text-muted-foreground">
-            {t("reverseShares.search.results", {
+          <span class名称="text-sm text-muted-foreground">
+            {t("reverse分享s.search.results", {
               filtered: filteredCount,
-              total: totalReverseShares,
+              total: totalReverse分享s,
             })}
           </span>
         )}

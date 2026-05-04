@@ -14,18 +14,18 @@ import type { NewProvider } from "@/http/endpoints/auth/types";
 import { CallbackUrlDisplay } from "./callback-url-display";
 import { ConfigurationMethodSelector } from "./configuration-method-selector";
 
-interface AddProviderFormProps {
-  showAddForm: boolean;
+interface 添加ProviderFormProps {
+  show添加Form: boolean;
   onToggleForm: () => void;
-  onAddProvider: (provider: NewProvider) => Promise<void>;
+  on添加Provider: (provider: NewProvider) => Promise<void>;
   saving: boolean;
 }
 
-export function AddProviderForm({ showAddForm, onToggleForm, onAddProvider, saving }: AddProviderFormProps) {
+export function 添加ProviderForm({ show添加Form, onToggleForm, on添加Provider, saving }: 添加ProviderFormProps) {
   const t = useTranslations();
   const [newProvider, setNewProvider] = useState<NewProvider>({
     name: "",
-    displayName: "",
+    display名称: "",
     type: "oidc",
     icon: "",
     clientId: "",
@@ -115,8 +115,8 @@ export function AddProviderForm({ showAddForm, onToggleForm, onAddProvider, savi
     });
   };
 
-  const handleSubmit = async () => {
-    if (!newProvider.name || !newProvider.displayName || !newProvider.clientId || !newProvider.clientSecret) {
+  const handle提交 = async () => {
+    if (!newProvider.name || !newProvider.display名称 || !newProvider.clientId || !newProvider.clientSecret) {
       toast.error(t("authProviders.messages.fillRequiredFields"));
       return;
     }
@@ -138,11 +138,11 @@ export function AddProviderForm({ showAddForm, onToggleForm, onAddProvider, savi
       return;
     }
 
-    await onAddProvider(newProvider);
+    await on添加Provider(newProvider);
 
     setNewProvider({
       name: "",
-      displayName: "",
+      display名称: "",
       type: "oidc",
       icon: "",
       clientId: "",
@@ -159,65 +159,65 @@ export function AddProviderForm({ showAddForm, onToggleForm, onAddProvider, savi
     setNewProvider((prev) => ({ ...prev, ...updates }));
   };
 
-  if (!showAddForm) {
+  if (!show添加Form) {
     return (
       <Button onClick={onToggleForm} variant="outline" size="sm">
-        <IconPlus className="h-4 w-4" />
+        <IconPlus class名称="h-4 w-4" />
         {t("authProviders.addProvider")}
       </Button>
     );
   }
 
   return (
-    <div className="border border-dashed rounded-lg p-4 space-y-4">
-      <div className="flex items-center justify-between">
-        <h3 className="font-medium text-foreground dark:text-foreground">{t("authProviders.addProviderTitle")}</h3>
+    <div class名称="border border-dashed rounded-lg p-4 space-y-4">
+      <div class名称="flex items-center justify-between">
+        <h3 class名称="font-medium text-foreground dark:text-foreground">{t("authProviders.addProviderTitle")}</h3>
       </div>
 
-      <div className="bg-blue-50 dark:bg-blue-950/50 border border-blue-200 dark:border-blue-800 rounded-lg p-3">
-        <div className="flex items-center gap-2 text-blue-700 dark:text-blue-300">
+      <div class名称="bg-blue-50 dark:bg-blue-950/50 border border-blue-200 dark:border-blue-800 rounded-lg p-3">
+        <div class名称="flex items-center gap-2 text-blue-700 dark:text-blue-300">
           <span>
-            <IconInfoCircle className="h-4 w-4" />
+            <IconInfoCircle class名称="h-4 w-4" />
           </span>
-          <span className="text-sm font-medium">{t("authProviders.info.title")}</span>
+          <span class名称="text-sm font-medium">{t("authProviders.info.title")}</span>
         </div>
-        <p className="text-xs text-muted-foreground mt-1">
+        <p class名称="text-xs text-muted-foreground mt-1">
           {t("authProviders.info.officialProvidersRecommended")}{" "}
           <a
             href="https://github.com/kyantech/Palmr/issues"
             target="_blank"
             rel="noopener noreferrer"
-            className="font-semibold"
+            class名称="font-semibold"
           >
             {t("authProviders.info.github")}.
           </a>
         </p>
       </div>
 
-      <div className="grid grid-cols-2 gap-4">
+      <div class名称="grid grid-cols-2 gap-4">
         <div>
-          <Label className="mb-2 block">{t("authProviders.form.providerName")} *</Label>
+          <Label class名称="mb-2 block">{t("authProviders.form.provider名称")} *</Label>
           <Input
-            placeholder={t("authProviders.form.providerNamePlaceholder")}
+            placeholder={t("authProviders.form.provider名称Placeholder")}
             value={newProvider.name}
             onChange={(e) => updateProvider({ name: e.target.value })}
           />
         </div>
         <div>
-          <Label className="mb-2 block">{t("authProviders.form.displayName")} *</Label>
+          <Label class名称="mb-2 block">{t("authProviders.form.display名称")} *</Label>
           <Input
-            placeholder={t("authProviders.form.displayNamePlaceholder")}
-            value={newProvider.displayName}
-            onChange={(e) => updateProvider({ displayName: e.target.value })}
+            placeholder={t("authProviders.form.display名称Placeholder")}
+            value={newProvider.display名称}
+            onChange={(e) => updateProvider({ display名称: e.target.value })}
           />
         </div>
       </div>
 
-      <div className="grid grid-cols-2 gap-4">
+      <div class名称="grid grid-cols-2 gap-4">
         <div>
-          <Label className="mb-2 block">{t("authProviders.form.type")}</Label>
+          <Label class名称="mb-2 block">{t("authProviders.form.type")}</Label>
           <select
-            className="w-full rounded-md border border-input bg-background dark:bg-background px-3 py-2 text-sm text-foreground dark:text-foreground"
+            class名称="w-full rounded-md border border-input bg-background dark:bg-background px-3 py-2 text-sm text-foreground dark:text-foreground"
             value={newProvider.type}
             onChange={(e) => updateProvider({ type: e.target.value as "oidc" | "oauth2" })}
           >
@@ -226,7 +226,7 @@ export function AddProviderForm({ showAddForm, onToggleForm, onAddProvider, savi
           </select>
         </div>
         <div>
-          <Label className="mb-2 block">{t("authProviders.form.icon")}</Label>
+          <Label class名称="mb-2 block">{t("authProviders.form.icon")}</Label>
           <IconPicker
             value={newProvider.icon}
             onChange={(icon) => updateProvider({ icon })}
@@ -237,9 +237,9 @@ export function AddProviderForm({ showAddForm, onToggleForm, onAddProvider, savi
 
       <ConfigurationMethodSelector provider={newProvider} onUpdate={updateProvider} onUrlUpdate={updateProviderUrl} />
 
-      <div className="grid grid-cols-2 gap-4">
+      <div class名称="grid grid-cols-2 gap-4">
         <div>
-          <Label className="mb-2 block">{t("authProviders.form.clientId")} *</Label>
+          <Label class名称="mb-2 block">{t("authProviders.form.clientId")} *</Label>
           <Input
             placeholder={t("authProviders.form.clientIdPlaceholder")}
             value={newProvider.clientId}
@@ -247,7 +247,7 @@ export function AddProviderForm({ showAddForm, onToggleForm, onAddProvider, savi
           />
         </div>
         <div>
-          <Label className="mb-2 block">{t("authProviders.form.clientSecret")} *</Label>
+          <Label class名称="mb-2 block">{t("authProviders.form.clientSecret")} *</Label>
           <Input
             type="password"
             placeholder={t("authProviders.form.clientSecretPlaceholder")}
@@ -258,13 +258,13 @@ export function AddProviderForm({ showAddForm, onToggleForm, onAddProvider, savi
       </div>
 
       <div>
-        <Label className="mb-2 block">{t("authProviders.form.oauthScopes")}</Label>
+        <Label class名称="mb-2 block">{t("authProviders.form.oauthScopes")}</Label>
         <TagsInput
           value={newProvider.scope ? newProvider.scope.split(/[,\s]+/).filter(Boolean) : []}
           onChange={(tags) => updateProvider({ scope: tags.join(" ") })}
           placeholder={t("authProviders.form.scopesPlaceholder")}
         />
-        <p className="text-xs text-muted-foreground mt-1">
+        <p class名称="text-xs text-muted-foreground mt-1">
           {newProvider.type === "oidc"
             ? t("authProviders.form.scopesHelpOidc")
             : t("authProviders.form.scopesHelpOauth2")}
@@ -272,16 +272,16 @@ export function AddProviderForm({ showAddForm, onToggleForm, onAddProvider, savi
       </div>
 
       {newProvider.name && (
-        <div className="pt-2">
-          <CallbackUrlDisplay providerName={newProvider.name} />
+        <div class名称="pt-2">
+          <CallbackUrlDisplay provider名称={newProvider.name} />
         </div>
       )}
 
-      <div className="flex gap-2 justify-end">
+      <div class名称="flex gap-2 justify-end">
         <Button variant="outline" onClick={onToggleForm} size="sm">
           {t("authProviders.buttons.cancel")}
         </Button>
-        <Button onClick={handleSubmit} disabled={saving} size="sm">
+        <Button onClick={handle提交} disabled={saving} size="sm">
           {saving ? t("authProviders.buttons.adding") : t("authProviders.addProvider")}
         </Button>
       </div>

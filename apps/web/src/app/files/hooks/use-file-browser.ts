@@ -1,7 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState } from "react";
-import { useRouter, useSearchParams } from "next/navigation";
+import { useRouter, use搜索Params } from "next/navigation";
 import { useTranslations } from "next-intl";
 import { toast } from "sonner";
 
@@ -57,7 +57,7 @@ const findFolderByPathSlug = (folders: any[], pathSlug: string): any | null => {
 export function useFileBrowser() {
   const t = useTranslations();
   const router = useRouter();
-  const searchParams = useSearchParams();
+  const searchParams = use搜索Params();
 
   const [files, setFiles] = useState<any[]>([]);
   const [folders, setFolders] = useState<any[]>([]);
@@ -65,8 +65,8 @@ export function useFileBrowser() {
   const [allFolders, setAllFolders] = useState<any[]>([]);
   const [currentPath, setCurrentPath] = useState<any[]>([]);
   const [isLoading, setIsLoading] = useState(true);
-  const [searchQuery, setSearchQuery] = useState("");
-  const [isUploadModalOpen, setIsUploadModalOpen] = useState(false);
+  const [searchQuery, set搜索Query] = useState("");
+  const [is上传ModalOpen, setIs上传ModalOpen] = useState(false);
   const [clearSelectionCallback, setClearSelectionCallbackState] = useState<(() => void) | undefined>();
   const [dataLoaded, setDataLoaded] = useState(false);
   const [forceUpdate] = useState(0);
@@ -150,7 +150,7 @@ export function useFileBrowser() {
         setCurrentPath([]);
       }
 
-      const params = new URLSearchParams(searchParams);
+      const params = new URL搜索Params(searchParams);
       if (targetFolderId) {
         const folderPathSlug = getFolderPathSlugFromId(targetFolderId, allFolders);
         if (folderPathSlug) {
@@ -181,7 +181,7 @@ export function useFileBrowser() {
           isNavigatingRef.current = false;
         }, 0);
       } else {
-        const params = new URLSearchParams(searchParams);
+        const params = new URL搜索Params(searchParams);
         if (folderId) {
           const folderPathSlug = getFolderPathSlugFromId(folderId, allFolders);
           if (folderPathSlug) {
@@ -250,7 +250,7 @@ export function useFileBrowser() {
       // Use requestAnimationFrame for smoother updates
       requestAnimationFrame(() => {
         // Check if this is a delete operation
-        const isDelete = newParentId === ("__DELETE__" as any);
+        const is删除 = newParentId === ("__DELETE__" as any);
 
         if (itemType === "file") {
           setFiles((prevFiles) => {
@@ -259,7 +259,7 @@ export function useFileBrowser() {
 
           // Update allFiles to keep state consistent
           setAllFiles((prevAllFiles) => {
-            if (isDelete) {
+            if (is删除) {
               return prevAllFiles.filter((file) => file.id !== itemId);
             }
             return prevAllFiles.map((file) => (file.id === itemId ? { ...file, folderId: newParentId } : file));
@@ -271,7 +271,7 @@ export function useFileBrowser() {
 
           // Update allFolders to keep state consistent
           setAllFolders((prevAllFolders) => {
-            if (isDelete) {
+            if (is删除) {
               return prevAllFolders.filter((folder) => folder.id !== itemId);
             }
             return prevAllFolders.map((folder) =>
@@ -374,9 +374,9 @@ export function useFileBrowser() {
     navigateToRoot,
 
     modals: {
-      isUploadModalOpen,
-      onOpenUploadModal: () => setIsUploadModalOpen(true),
-      onCloseUploadModal: () => setIsUploadModalOpen(false),
+      is上传ModalOpen,
+      onOpen上传Modal: () => setIs上传ModalOpen(true),
+      on关闭上传Modal: () => setIs上传ModalOpen(false),
     },
 
     fileManager: {
@@ -387,7 +387,7 @@ export function useFileBrowser() {
     filteredFiles,
     filteredFolders,
 
-    handleSearch: setSearchQuery,
+    handle搜索: set搜索Query,
     loadFiles,
     handleImmediateUpdate,
     forceUpdate,

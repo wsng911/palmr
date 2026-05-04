@@ -23,14 +23,14 @@ const badgeVariants = cva(
 );
 
 function Badge({
-  className,
+  class名称,
   variant,
   asChild = false,
   ...props
 }: React.ComponentProps<"span"> & VariantProps<typeof badgeVariants> & { asChild?: boolean }) {
   const Comp = asChild ? Slot : "span";
 
-  return <Comp data-slot="badge" className={cn(badgeVariants({ variant }), className)} {...props} />;
+  return <Comp data-slot="badge" class名称={cn(badgeVariants({ variant }), class名称)} {...props} />;
 }
 
 export { Badge, badgeVariants };

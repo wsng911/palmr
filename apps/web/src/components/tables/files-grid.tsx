@@ -2,14 +2,14 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import {
   IconArrowsMove,
   IconChevronDown,
-  IconCloudUpload,
+  IconCloud上传,
   IconDotsVertical,
-  IconDownload,
-  IconEdit,
+  Icon下载,
+  Icon编辑,
   IconEye,
   IconFolder,
   IconFolderPlus,
-  IconShare,
+  Icon分享,
   IconTrash,
 } from "@tabler/icons-react";
 import { useTranslations } from "next-intl";
@@ -24,7 +24,7 @@ import {
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
 import { useDragDrop } from "@/hooks/use-drag-drop";
-import { getCachedDownloadUrl } from "@/lib/download-url-cache";
+import { getCached下载Url } from "@/lib/download-url-cache";
 import { getFileIcon } from "@/utils/file-icons";
 import { formatFileSize } from "@/utils/format-file-size";
 
@@ -37,7 +37,7 @@ interface File {
   description?: string;
   extension: string;
   size: number;
-  objectName: string;
+  object名称: string;
   userId: string;
   folderId?: string;
   createdAt: string;
@@ -48,7 +48,7 @@ interface Folder {
   id: string;
   name: string;
   description?: string;
-  objectName: string;
+  object名称: string;
   parentId?: string;
   userId: string;
   createdAt: string;
@@ -65,27 +65,27 @@ interface FilesGridProps {
   folders?: Folder[];
   onPreview?: (file: File) => void;
   onRename?: (file: File) => void;
-  onCreateFolder?: () => void;
-  onUpload?: () => void;
-  onDownload: (objectName: string, fileName: string) => void;
-  onShare?: (file: File) => void;
-  onDelete?: (file: File) => void;
-  onBulkDelete?: (files: File[], folders: Folder[]) => void;
-  onBulkShare?: (files: File[], folders: Folder[]) => void;
-  onBulkDownload?: (files: File[], folders: Folder[]) => void;
+  on创建Folder?: () => void;
+  on上传?: () => void;
+  on下载: (object名称: string, file名称: string) => void;
+  on分享?: (file: File) => void;
+  on删除?: (file: File) => void;
+  onBulk删除?: (files: File[], folders: Folder[]) => void;
+  onBulk分享?: (files: File[], folders: Folder[]) => void;
+  onBulk下载?: (files: File[], folders: Folder[]) => void;
   onBulkMove?: (files: File[], folders: Folder[]) => void;
   setClearSelectionCallback?: (callback: () => void) => void;
   onNavigateToFolder?: (folderId: string) => void;
   onRenameFolder?: (folder: Folder) => void;
-  onDeleteFolder?: (folder: Folder) => void;
-  onShareFolder?: (folder: Folder) => void;
-  onDownloadFolder?: (folderId: string, folderName: string) => Promise<void>;
+  on删除Folder?: (folder: Folder) => void;
+  on分享Folder?: (folder: Folder) => void;
+  on下载Folder?: (folderId: string, folder名称: string) => Promise<void>;
   onMoveFolder?: (folder: Folder) => void;
   onMoveFile?: (file: File) => void;
   onRefresh?: () => Promise<void>;
   onImmediateUpdate?: (itemId: string, itemType: "file" | "folder", newParentId: string | null) => void;
-  showBulkActions?: boolean;
-  isShareMode?: boolean;
+  showBulk操作?: boolean;
+  is分享Mode?: boolean;
 }
 
 export function FilesGrid({
@@ -93,27 +93,27 @@ export function FilesGrid({
   folders = [],
   onPreview,
   onRename,
-  onCreateFolder,
-  onUpload,
-  onDownload,
-  onShare,
-  onDelete,
-  onBulkDelete,
-  onBulkShare,
-  onBulkDownload,
+  on创建Folder,
+  on上传,
+  on下载,
+  on分享,
+  on删除,
+  onBulk删除,
+  onBulk分享,
+  onBulk下载,
   onBulkMove,
   setClearSelectionCallback,
   onNavigateToFolder,
   onRenameFolder,
-  onDeleteFolder,
-  onShareFolder,
-  onDownloadFolder,
+  on删除Folder,
+  on分享Folder,
+  on下载Folder,
   onMoveFolder,
   onMoveFile,
   onRefresh,
   onImmediateUpdate,
-  showBulkActions = true,
-  isShareMode = false,
+  showBulk操作 = true,
+  is分享Mode = false,
 }: FilesGridProps) {
   const t = useTranslations();
 
@@ -167,9 +167,9 @@ export function FilesGrid({
     setSelectedFolders(new Set());
   }, [folderIds]);
 
-  const isImageFile = (fileName: string) => {
+  const isImageFile = (file名称: string) => {
     const imageExtensions = [".jpg", ".jpeg", ".png", ".gif", ".webp"];
-    return imageExtensions.some((ext) => fileName.toLowerCase().endsWith(ext));
+    return imageExtensions.some((ext) => file名称.toLowerCase().endsWith(ext));
   };
 
   useEffect(() => {
@@ -179,31 +179,31 @@ export function FilesGrid({
 
       for (const file of imageFiles) {
         if (!componentMounted.current) break;
-        if (loadingUrls.current.has(file.objectName)) {
+        if (loadingUrls.current.has(file.object名称)) {
           continue;
         }
         if (filePreviewUrls[file.id]) {
           continue;
         }
 
-        const cached = urlCache[file.objectName];
+        const cached = urlCache[file.object名称];
         if (cached && now - cached.timestamp < CACHE_DURATION) {
           setFilePreviewUrls((prev) => ({ ...prev, [file.id]: cached.url }));
           continue;
         }
 
         try {
-          loadingUrls.current.add(file.objectName);
-          const url = await getCachedDownloadUrl(file.objectName);
+          loadingUrls.current.add(file.object名称);
+          const url = await getCached下载Url(file.object名称);
 
           if (!componentMounted.current) break;
 
-          urlCache[file.objectName] = { url, timestamp: now };
+          urlCache[file.object名称] = { url, timestamp: now };
           setFilePreviewUrls((prev) => ({ ...prev, [file.id]: url }));
         } catch (error) {
           console.error(`Failed to load preview for ${file.name}:`, error);
         } finally {
-          loadingUrls.current.delete(file.objectName);
+          loadingUrls.current.delete(file.object名称);
         }
       }
     };
@@ -269,18 +269,18 @@ export function FilesGrid({
 
     switch (action) {
       case "delete":
-        if (onBulkDelete) {
-          onBulkDelete(selectedFileObjects, selectedFolderObjects);
+        if (onBulk删除) {
+          onBulk删除(selectedFileObjects, selectedFolderObjects);
         }
         break;
       case "share":
-        if (onBulkShare) {
-          onBulkShare(selectedFileObjects, selectedFolderObjects);
+        if (onBulk分享) {
+          onBulk分享(selectedFileObjects, selectedFolderObjects);
         }
         break;
       case "download":
-        if (onBulkDownload) {
-          onBulkDownload(selectedFileObjects, selectedFolderObjects);
+        if (onBulk下载) {
+          onBulk下载(selectedFileObjects, selectedFolderObjects);
         }
         break;
       case "move":
@@ -291,62 +291,62 @@ export function FilesGrid({
     }
   };
 
-  const shouldShowBulkActions =
-    showBulkActions &&
+  const shouldShowBulk操作 =
+    showBulk操作 &&
     (selectedFiles.size > 0 || selectedFolders.size > 0) &&
-    (isShareMode ? onBulkDownload : onBulkDelete || onBulkShare || onBulkDownload || onBulkMove);
+    (is分享Mode ? onBulk下载 : onBulk删除 || onBulk分享 || onBulk下载 || onBulkMove);
 
   return (
-    <div className="space-y-4">
-      {shouldShowBulkActions && (
-        <div className="flex items-center justify-between p-4 bg-muted/30 border rounded-lg">
-          <div className="flex items-center gap-3">
-            <span className="text-sm font-medium text-foreground">
-              {t("filesTable.bulkActions.selected", { count: selectedItems })}
+    <div class名称="space-y-4">
+      {shouldShowBulk操作 && (
+        <div class名称="flex items-center justify-between p-4 bg-muted/30 border rounded-lg">
+          <div class名称="flex items-center gap-3">
+            <span class名称="text-sm font-medium text-foreground">
+              {t("filesTable.bulk操作.selected", { count: selectedItems })}
             </span>
           </div>
-          <div className="flex items-center gap-2">
-            {isShareMode ? (
-              onBulkDownload && (
-                <Button variant="default" size="sm" className="gap-2" onClick={() => handleBulkAction("download")}>
-                  <IconDownload className="h-4 w-4" />
-                  {t("filesTable.bulkActions.download")}
+          <div class名称="flex items-center gap-2">
+            {is分享Mode ? (
+              onBulk下载 && (
+                <Button variant="default" size="sm" class名称="gap-2" onClick={() => handleBulkAction("download")}>
+                  <Icon下载 class名称="h-4 w-4" />
+                  {t("filesTable.bulk操作.download")}
                 </Button>
               )
             ) : (
               <DropdownMenu>
                 <DropdownMenuTrigger asChild>
-                  <Button variant="default" size="sm" className="gap-2">
-                    {t("filesTable.bulkActions.actions")}
-                    <IconChevronDown className="h-4 w-4" />
+                  <Button variant="default" size="sm" class名称="gap-2">
+                    {t("filesTable.bulk操作.actions")}
+                    <IconChevronDown class名称="h-4 w-4" />
                   </Button>
                 </DropdownMenuTrigger>
-                <DropdownMenuContent align="end" className="w-[200px]">
+                <DropdownMenuContent align="end" class名称="w-[200px]">
                   {onBulkMove && (
-                    <DropdownMenuItem className="cursor-pointer py-2" onClick={() => handleBulkAction("move")}>
-                      <IconArrowsMove className="h-4 w-4" />
+                    <DropdownMenuItem class名称="cursor-pointer py-2" onClick={() => handleBulkAction("move")}>
+                      <IconArrowsMove class名称="h-4 w-4" />
                       {t("common.move")}
                     </DropdownMenuItem>
                   )}
-                  {onBulkDownload && (
-                    <DropdownMenuItem className="cursor-pointer py-2" onClick={() => handleBulkAction("download")}>
-                      <IconDownload className="h-4 w-4" />
-                      {t("filesTable.bulkActions.download")}
+                  {onBulk下载 && (
+                    <DropdownMenuItem class名称="cursor-pointer py-2" onClick={() => handleBulkAction("download")}>
+                      <Icon下载 class名称="h-4 w-4" />
+                      {t("filesTable.bulk操作.download")}
                     </DropdownMenuItem>
                   )}
-                  {onBulkShare && (
-                    <DropdownMenuItem className="cursor-pointer py-2" onClick={() => handleBulkAction("share")}>
-                      <IconShare className="h-4 w-4" />
-                      {t("filesTable.bulkActions.share")}
+                  {onBulk分享 && (
+                    <DropdownMenuItem class名称="cursor-pointer py-2" onClick={() => handleBulkAction("share")}>
+                      <Icon分享 class名称="h-4 w-4" />
+                      {t("filesTable.bulk操作.share")}
                     </DropdownMenuItem>
                   )}
-                  {onBulkDelete && (
+                  {onBulk删除 && (
                     <DropdownMenuItem
                       onClick={() => handleBulkAction("delete")}
-                      className="cursor-pointer py-2 text-destructive focus:text-destructive"
+                      class名称="cursor-pointer py-2 text-destructive focus:text-destructive"
                     >
-                      <IconTrash className="h-4 w-4" />
-                      {t("filesTable.bulkActions.delete")}
+                      <IconTrash class名称="h-4 w-4" />
+                      {t("filesTable.bulk操作.delete")}
                     </DropdownMenuItem>
                   )}
                 </DropdownMenuContent>
@@ -366,14 +366,14 @@ export function FilesGrid({
         </div>
       )}
 
-      <div className="flex items-center gap-2 px-2">
+      <div class名称="flex items-center gap-2 px-2">
         <Checkbox checked={isAllSelected} onCheckedChange={handleSelectAll} aria-label={t("filesTable.selectAll")} />
-        <span className="text-sm text-muted-foreground">{t("filesTable.selectAll")}</span>
+        <span class名称="text-sm text-muted-foreground">{t("filesTable.selectAll")}</span>
       </div>
 
       <ContextMenu modal={false}>
         <ContextMenuTrigger asChild>
-          <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-4 ">
+          <div class名称="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-4 ">
             {/* Render folders first */}
             {folders.map((folder) => {
               const isSelected = selectedFolders.has(folder.id);
@@ -384,66 +384,66 @@ export function FilesGrid({
               const isBeingDragged = draggedItemIds.has(folder.id);
               const isAnySelectedItemDragged = isDragging && isSelected && draggedItems.length > 1;
 
-              const folderContextMenu = !isShareMode && (
-                <ContextMenuContent className="w-[200px]">
+              const folderContextMenu = !is分享Mode && (
+                <ContextMenuContent class名称="w-[200px]">
                   {onRenameFolder && (
                     <ContextMenuItem
-                      className="cursor-pointer py-2"
+                      class名称="cursor-pointer py-2"
                       onClick={(e) => {
                         e.stopPropagation();
                         onRenameFolder(folder);
                       }}
                     >
-                      <IconEdit className="h-4 w-4" />
+                      <Icon编辑 class名称="h-4 w-4" />
                       {t("filesTable.actions.edit")}
                     </ContextMenuItem>
                   )}
                   {onMoveFolder && (
                     <ContextMenuItem
-                      className="cursor-pointer py-2"
+                      class名称="cursor-pointer py-2"
                       onClick={(e) => {
                         e.stopPropagation();
                         onMoveFolder(folder);
                       }}
                     >
-                      <IconArrowsMove className="h-4 w-4" />
+                      <IconArrowsMove class名称="h-4 w-4" />
                       {t("common.move")}
                     </ContextMenuItem>
                   )}
-                  {onShareFolder && (
+                  {on分享Folder && (
                     <ContextMenuItem
-                      className="cursor-pointer py-2"
+                      class名称="cursor-pointer py-2"
                       onClick={(e) => {
                         e.stopPropagation();
-                        onShareFolder(folder);
+                        on分享Folder(folder);
                       }}
                     >
-                      <IconShare className="h-4 w-4" />
+                      <Icon分享 class名称="h-4 w-4" />
                       {t("filesTable.actions.share")}
                     </ContextMenuItem>
                   )}
-                  {onDownloadFolder && (
+                  {on下载Folder && (
                     <ContextMenuItem
-                      className="cursor-pointer py-2"
+                      class名称="cursor-pointer py-2"
                       onClick={(e) => {
                         e.stopPropagation();
-                        onDownloadFolder(folder.id, folder.name);
+                        on下载Folder(folder.id, folder.name);
                       }}
                     >
-                      <IconDownload className="h-4 w-4" />
+                      <Icon下载 class名称="h-4 w-4" />
                       {t("filesTable.actions.download")}
                     </ContextMenuItem>
                   )}
-                  {onDeleteFolder && (
+                  {on删除Folder && (
                     <ContextMenuItem
                       onClick={(e) => {
                         e.stopPropagation();
-                        onDeleteFolder(folder);
+                        on删除Folder(folder);
                       }}
-                      className="cursor-pointer py-2 text-destructive focus:text-destructive"
+                      class名称="cursor-pointer py-2 text-destructive focus:text-destructive"
                       variant="destructive"
                     >
-                      <IconTrash className="h-4 w-4" />
+                      <IconTrash class名称="h-4 w-4" />
                       {t("filesTable.actions.delete")}
                     </ContextMenuItem>
                   )}
@@ -455,7 +455,7 @@ export function FilesGrid({
                   <ContextMenuTrigger asChild>
                     <div
                       data-card="true"
-                      className={`relative group border rounded-lg p-3 hover:bg-muted/50 transition-all duration-200 cursor-pointer ${
+                      class名称={`relative group border rounded-lg p-3 hover:bg-muted/50 transition-all duration-200 cursor-pointer ${
                         isSelected ? "ring-2 ring-primary bg-muted/50" : ""
                       } ${isDragOver && !isBeingDragged ? "ring-2 ring-primary bg-primary/10 scale-105" : ""} ${
                         isDraggedOver ? "opacity-50" : ""
@@ -488,7 +488,7 @@ export function FilesGrid({
                         e.stopPropagation();
                       }}
                     >
-                      <div className="absolute top-2 left-2 z-10 checkbox-wrapper">
+                      <div class名称="absolute top-2 left-2 z-10 checkbox-wrapper">
                         <Checkbox
                           checked={isSelected}
                           onCheckedChange={(checked: boolean) => {
@@ -501,25 +501,25 @@ export function FilesGrid({
                             setSelectedFolders(newSelected);
                           }}
                           aria-label={`Select folder ${folder.name}`}
-                          className="bg-background border-2"
+                          class名称="bg-background border-2"
                           onClick={(e) => e.stopPropagation()}
                         />
                       </div>
 
-                      <div className="absolute top-2 right-2 z-10">
-                        {isShareMode ? (
-                          onDownloadFolder && (
+                      <div class名称="absolute top-2 right-2 z-10">
+                        {is分享Mode ? (
+                          on下载Folder && (
                             <Button
                               size="icon"
                               variant="ghost"
-                              className="h-8 w-8 hover:bg-background/80"
+                              class名称="h-8 w-8 hover:bg-background/80"
                               onClick={(e) => {
                                 e.stopPropagation();
-                                onDownloadFolder(folder.id, folder.name);
+                                on下载Folder(folder.id, folder.name);
                               }}
                             >
-                              <IconDownload className="h-4 w-4" />
-                              <span className="sr-only">{t("filesTable.actions.download")}</span>
+                              <Icon下载 class名称="h-4 w-4" />
+                              <span class名称="sr-only">{t("filesTable.actions.download")}</span>
                             </Button>
                           )
                         ) : (
@@ -528,71 +528,71 @@ export function FilesGrid({
                               <Button
                                 variant="ghost"
                                 size="icon"
-                                className="h-8 w-8"
+                                class名称="h-8 w-8"
                                 onClick={(e) => e.stopPropagation()}
                               >
-                                <IconDotsVertical className="h-4 w-4" />
-                                <span className="sr-only">{t("filesTable.actions.menu")}</span>
+                                <IconDotsVertical class名称="h-4 w-4" />
+                                <span class名称="sr-only">{t("filesTable.actions.menu")}</span>
                               </Button>
                             </DropdownMenuTrigger>
-                            <DropdownMenuContent align="end" className="w-[200px]">
+                            <DropdownMenuContent align="end" class名称="w-[200px]">
                               {onRenameFolder && (
                                 <DropdownMenuItem
-                                  className="cursor-pointer py-2"
+                                  class名称="cursor-pointer py-2"
                                   onClick={(e) => {
                                     e.stopPropagation();
                                     onRenameFolder(folder);
                                   }}
                                 >
-                                  <IconEdit className="h-4 w-4" />
+                                  <Icon编辑 class名称="h-4 w-4" />
                                   {t("filesTable.actions.edit")}
                                 </DropdownMenuItem>
                               )}
                               {onMoveFolder && (
                                 <DropdownMenuItem
-                                  className="cursor-pointer py-2"
+                                  class名称="cursor-pointer py-2"
                                   onClick={(e) => {
                                     e.stopPropagation();
                                     onMoveFolder(folder);
                                   }}
                                 >
-                                  <IconArrowsMove className="h-4 w-4" />
+                                  <IconArrowsMove class名称="h-4 w-4" />
                                   {t("common.move")}
                                 </DropdownMenuItem>
                               )}
-                              {onShareFolder && (
+                              {on分享Folder && (
                                 <DropdownMenuItem
-                                  className="cursor-pointer py-2"
+                                  class名称="cursor-pointer py-2"
                                   onClick={(e) => {
                                     e.stopPropagation();
-                                    onShareFolder(folder);
+                                    on分享Folder(folder);
                                   }}
                                 >
-                                  <IconShare className="h-4 w-4" />
+                                  <Icon分享 class名称="h-4 w-4" />
                                   {t("filesTable.actions.share")}
                                 </DropdownMenuItem>
                               )}
-                              {onDownloadFolder && (
+                              {on下载Folder && (
                                 <DropdownMenuItem
-                                  className="cursor-pointer py-2"
+                                  class名称="cursor-pointer py-2"
                                   onClick={(e) => {
                                     e.stopPropagation();
-                                    onDownloadFolder(folder.id, folder.name);
+                                    on下载Folder(folder.id, folder.name);
                                   }}
                                 >
-                                  <IconDownload className="h-4 w-4" />
+                                  <Icon下载 class名称="h-4 w-4" />
                                   {t("filesTable.actions.download")}
                                 </DropdownMenuItem>
                               )}
-                              {onDeleteFolder && (
+                              {on删除Folder && (
                                 <DropdownMenuItem
                                   onClick={(e) => {
                                     e.stopPropagation();
-                                    onDeleteFolder(folder);
+                                    on删除Folder(folder);
                                   }}
-                                  className="cursor-pointer py-2 text-destructive focus:text-destructive"
+                                  class名称="cursor-pointer py-2 text-destructive focus:text-destructive"
                                 >
-                                  <IconTrash className="h-4 w-4" />
+                                  <IconTrash class名称="h-4 w-4" />
                                   {t("filesTable.actions.delete")}
                                 </DropdownMenuItem>
                               )}
@@ -601,20 +601,20 @@ export function FilesGrid({
                         )}
                       </div>
 
-                      <div className="flex flex-col items-center space-y-3">
-                        <div className="w-16 h-16 flex items-center justify-center bg-muted/30 rounded-lg overflow-hidden">
-                          <IconFolder className="h-10 w-10 text-primary" />
+                      <div class名称="flex flex-col items-center space-y-3">
+                        <div class名称="w-16 h-16 flex items-center justify-center bg-muted/30 rounded-lg overflow-hidden">
+                          <IconFolder class名称="h-10 w-10 text-primary" />
                         </div>
-                        <div className="w-full space-y-1">
-                          <p className="text-sm font-medium truncate text-left" title={folder.name}>
+                        <div class名称="w-full space-y-1">
+                          <p class名称="text-sm font-medium truncate text-left" title={folder.name}>
                             {folder.name}
                           </p>
                           {folder.description && (
-                            <p className="text-xs text-muted-foreground truncate text-left" title={folder.description}>
+                            <p class名称="text-xs text-muted-foreground truncate text-left" title={folder.description}>
                               {folder.description}
                             </p>
                           )}
-                          <div className="text-xs text-muted-foreground space-y-1 text-left">
+                          <div class名称="text-xs text-muted-foreground space-y-1 text-left">
                             <p>{folder.totalSize ? formatFileSize(Number(folder.totalSize)) : "—"}</p>
                             <p>{formatDateTime(folder.createdAt)}</p>
                           </div>
@@ -639,74 +639,74 @@ export function FilesGrid({
               const isBeingDragged = draggedItemIds.has(file.id);
               const isAnySelectedItemDragged = isDragging && isSelected && draggedItems.length > 1;
 
-              const fileContextMenu = !isShareMode && (
-                <ContextMenuContent className="w-[200px]">
+              const fileContextMenu = !is分享Mode && (
+                <ContextMenuContent class名称="w-[200px]">
                   <ContextMenuItem
-                    className="cursor-pointer py-2"
+                    class名称="cursor-pointer py-2"
                     onClick={(e) => {
                       e.stopPropagation();
                       onPreview?.(file);
                     }}
                   >
-                    <IconEye className="h-4 w-4" />
+                    <IconEye class名称="h-4 w-4" />
                     {t("filesTable.actions.preview")}
                   </ContextMenuItem>
                   {onRename && (
                     <ContextMenuItem
-                      className="cursor-pointer py-2"
+                      class名称="cursor-pointer py-2"
                       onClick={(e) => {
                         e.stopPropagation();
                         onRename?.(file);
                       }}
                     >
-                      <IconEdit className="h-4 w-4" />
+                      <Icon编辑 class名称="h-4 w-4" />
                       {t("filesTable.actions.edit")}
                     </ContextMenuItem>
                   )}
                   <ContextMenuItem
-                    className="cursor-pointer py-2"
+                    class名称="cursor-pointer py-2"
                     onClick={(e) => {
                       e.stopPropagation();
-                      onDownload(file.objectName, file.name);
+                      on下载(file.object名称, file.name);
                     }}
                   >
-                    <IconDownload className="h-4 w-4" />
+                    <Icon下载 class名称="h-4 w-4" />
                     {t("filesTable.actions.download")}
                   </ContextMenuItem>
-                  {onShare && (
+                  {on分享 && (
                     <ContextMenuItem
-                      className="cursor-pointer py-2"
+                      class名称="cursor-pointer py-2"
                       onClick={(e) => {
                         e.stopPropagation();
-                        onShare?.(file);
+                        on分享?.(file);
                       }}
                     >
-                      <IconShare className="h-4 w-4" />
+                      <Icon分享 class名称="h-4 w-4" />
                       {t("filesTable.actions.share")}
                     </ContextMenuItem>
                   )}
                   {onMoveFile && (
                     <ContextMenuItem
-                      className="cursor-pointer py-2"
+                      class名称="cursor-pointer py-2"
                       onClick={(e) => {
                         e.stopPropagation();
                         onMoveFile?.(file);
                       }}
                     >
-                      <IconArrowsMove className="h-4 w-4" />
+                      <IconArrowsMove class名称="h-4 w-4" />
                       {t("common.move")}
                     </ContextMenuItem>
                   )}
-                  {onDelete && (
+                  {on删除 && (
                     <ContextMenuItem
                       onClick={(e) => {
                         e.stopPropagation();
-                        onDelete?.(file);
+                        on删除?.(file);
                       }}
-                      className="cursor-pointer py-2 text-destructive focus:text-destructive"
+                      class名称="cursor-pointer py-2 text-destructive focus:text-destructive"
                       variant="destructive"
                     >
-                      <IconTrash className="h-4 w-4" />
+                      <IconTrash class名称="h-4 w-4" />
                       {t("filesTable.actions.delete")}
                     </ContextMenuItem>
                   )}
@@ -718,7 +718,7 @@ export function FilesGrid({
                   <ContextMenuTrigger asChild>
                     <div
                       data-card="true"
-                      className={`relative group border rounded-lg p-3 hover:bg-muted/50 transition-all duration-200 cursor-pointer ${
+                      class名称={`relative group border rounded-lg p-3 hover:bg-muted/50 transition-all duration-200 cursor-pointer ${
                         isSelected ? "ring-2 ring-primary bg-muted/50" : ""
                       } ${isDraggedOver ? "opacity-50 scale-95" : ""} ${
                         isBeingDragged || isAnySelectedItemDragged
@@ -751,30 +751,30 @@ export function FilesGrid({
                         e.stopPropagation();
                       }}
                     >
-                      <div className="absolute top-2 left-2 z-10 checkbox-wrapper">
+                      <div class名称="absolute top-2 left-2 z-10 checkbox-wrapper">
                         <Checkbox
                           checked={isSelected}
                           onCheckedChange={(checked: boolean) => {
                             handleSelectFile({ stopPropagation: () => {} } as React.MouseEvent, file.id, checked);
                           }}
-                          aria-label={t("filesTable.selectFile", { fileName: file.name })}
-                          className="bg-background border-2"
+                          aria-label={t("filesTable.selectFile", { file名称: file.name })}
+                          class名称="bg-background border-2"
                         />
                       </div>
 
-                      <div className="absolute top-2 right-2 z-10">
-                        {isShareMode ? (
+                      <div class名称="absolute top-2 right-2 z-10">
+                        {is分享Mode ? (
                           <Button
                             size="icon"
                             variant="ghost"
-                            className="h-8 w-8 hover:bg-background/80"
+                            class名称="h-8 w-8 hover:bg-background/80"
                             onClick={(e) => {
                               e.stopPropagation();
-                              onDownload(file.objectName, file.name);
+                              on下载(file.object名称, file.name);
                             }}
                           >
-                            <IconDownload className="h-4 w-4" />
-                            <span className="sr-only">{t("filesTable.actions.download")}</span>
+                            <Icon下载 class名称="h-4 w-4" />
+                            <span class名称="sr-only">{t("filesTable.actions.download")}</span>
                           </Button>
                         ) : (
                           <DropdownMenu>
@@ -782,79 +782,79 @@ export function FilesGrid({
                               <Button
                                 variant="ghost"
                                 size="icon"
-                                className="h-8 w-8"
+                                class名称="h-8 w-8"
                                 onClick={(e) => e.stopPropagation()}
                               >
-                                <IconDotsVertical className="h-4 w-4" />
-                                <span className="sr-only">{t("filesTable.actions.menu")}</span>
+                                <IconDotsVertical class名称="h-4 w-4" />
+                                <span class名称="sr-only">{t("filesTable.actions.menu")}</span>
                               </Button>
                             </DropdownMenuTrigger>
-                            <DropdownMenuContent align="end" className="w-[200px]">
+                            <DropdownMenuContent align="end" class名称="w-[200px]">
                               <DropdownMenuItem
-                                className="cursor-pointer py-2"
+                                class名称="cursor-pointer py-2"
                                 onClick={(e) => {
                                   e.stopPropagation();
                                   onPreview?.(file);
                                 }}
                               >
-                                <IconEye className="h-4 w-4" />
+                                <IconEye class名称="h-4 w-4" />
                                 {t("filesTable.actions.preview")}
                               </DropdownMenuItem>
                               {onRename && (
                                 <DropdownMenuItem
-                                  className="cursor-pointer py-2"
+                                  class名称="cursor-pointer py-2"
                                   onClick={(e) => {
                                     e.stopPropagation();
                                     onRename?.(file);
                                   }}
                                 >
-                                  <IconEdit className="h-4 w-4" />
+                                  <Icon编辑 class名称="h-4 w-4" />
                                   {t("filesTable.actions.edit")}
                                 </DropdownMenuItem>
                               )}
                               <DropdownMenuItem
-                                className="cursor-pointer py-2"
+                                class名称="cursor-pointer py-2"
                                 onClick={(e) => {
                                   e.stopPropagation();
-                                  onDownload(file.objectName, file.name);
+                                  on下载(file.object名称, file.name);
                                 }}
                               >
-                                <IconDownload className="h-4 w-4" />
+                                <Icon下载 class名称="h-4 w-4" />
                                 {t("filesTable.actions.download")}
                               </DropdownMenuItem>
-                              {onShare && (
+                              {on分享 && (
                                 <DropdownMenuItem
-                                  className="cursor-pointer py-2"
+                                  class名称="cursor-pointer py-2"
                                   onClick={(e) => {
                                     e.stopPropagation();
-                                    onShare?.(file);
+                                    on分享?.(file);
                                   }}
                                 >
-                                  <IconShare className="h-4 w-4" />
+                                  <Icon分享 class名称="h-4 w-4" />
                                   {t("filesTable.actions.share")}
                                 </DropdownMenuItem>
                               )}
                               {onMoveFile && (
                                 <DropdownMenuItem
-                                  className="cursor-pointer py-2"
+                                  class名称="cursor-pointer py-2"
                                   onClick={(e) => {
                                     e.stopPropagation();
                                     onMoveFile?.(file);
                                   }}
                                 >
-                                  <IconArrowsMove className="h-4 w-4" />
+                                  <IconArrowsMove class名称="h-4 w-4" />
                                   {t("common.move")}
                                 </DropdownMenuItem>
                               )}
-                              {onDelete && (
+                              {on删除 && (
                                 <DropdownMenuItem
                                   onClick={(e) => {
                                     e.stopPropagation();
-                                    onDelete?.(file);
+                                    on删除?.(file);
                                   }}
-                                  className="cursor-pointer py-2 text-destructive focus:text-destructive"
+                                  class名称="cursor-pointer py-2 text-destructive focus:text-destructive"
                                 >
-                                  <IconTrash className="h-4 w-4" />
+                                  <IconTrash class名称="h-4 w-4" />
                                   {t("filesTable.actions.delete")}
                                 </DropdownMenuItem>
                               )}
@@ -863,25 +863,25 @@ export function FilesGrid({
                         )}
                       </div>
 
-                      <div className="flex flex-col items-center space-y-3">
-                        <div className="w-16 h-16 flex items-center justify-center bg-muted/30 rounded-lg overflow-hidden">
+                      <div class名称="flex flex-col items-center space-y-3">
+                        <div class名称="w-16 h-16 flex items-center justify-center bg-muted/30 rounded-lg overflow-hidden">
                           {isImage && previewUrl ? (
-                            <img src={previewUrl} alt={file.name} className="object-cover w-full h-full" />
+                            <img src={previewUrl} alt={file.name} class名称="object-cover w-full h-full" />
                           ) : (
-                            <FileIcon className={`h-10 w-10 ${color}`} />
+                            <FileIcon class名称={`h-10 w-10 ${color}`} />
                           )}
                         </div>
 
-                        <div className="w-full space-y-1">
-                          <p className="text-sm font-medium truncate text-left" title={file.name}>
+                        <div class名称="w-full space-y-1">
+                          <p class名称="text-sm font-medium truncate text-left" title={file.name}>
                             {file.name}
                           </p>
                           {file.description && (
-                            <p className="text-xs text-muted-foreground truncate text-left" title={file.description}>
+                            <p class名称="text-xs text-muted-foreground truncate text-left" title={file.description}>
                               {file.description}
                             </p>
                           )}
-                          <div className="text-xs text-muted-foreground space-y-1 text-left">
+                          <div class名称="text-xs text-muted-foreground space-y-1 text-left">
                             <p>{formatFileSize(file.size)}</p>
                             <p>{formatDateTime(file.createdAt)}</p>
                           </div>
@@ -895,17 +895,17 @@ export function FilesGrid({
             })}
           </div>
         </ContextMenuTrigger>
-        {!isShareMode && (onCreateFolder || onUpload) && (
-          <ContextMenuContent className="w-[200px]">
-            {onCreateFolder && (
-              <ContextMenuItem onClick={onCreateFolder} className="cursor-pointer py-2">
-                <IconFolderPlus className="h-4 w-4" />
+        {!is分享Mode && (on创建Folder || on上传) && (
+          <ContextMenuContent class名称="w-[200px]">
+            {on创建Folder && (
+              <ContextMenuItem onClick={on创建Folder} class名称="cursor-pointer py-2">
+                <IconFolderPlus class名称="h-4 w-4" />
                 {t("contextMenu.newFolder")}
               </ContextMenuItem>
             )}
-            {onUpload && (
-              <ContextMenuItem onClick={onUpload} className="cursor-pointer py-2">
-                <IconCloudUpload className="h-4 w-4" />
+            {on上传 && (
+              <ContextMenuItem onClick={on上传} class名称="cursor-pointer py-2">
+                <IconCloud上传 class名称="h-4 w-4" />
                 {t("contextMenu.uploadFile")}
               </ContextMenuItem>
             )}

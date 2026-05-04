@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { IconCloudUpload, IconTrash } from "@tabler/icons-react";
+import { IconCloud上传, IconTrash } from "@tabler/icons-react";
 import { useTranslations } from "next-intl";
 import { toast } from "sonner";
 
@@ -17,7 +17,7 @@ interface LogoInputProps {
 
 export function LogoInput({ value, onChange, isDisabled }: LogoInputProps) {
   const t = useTranslations();
-  const [isUploading, setIsUploading] = useState(false);
+  const [is上传ing, setIs上传ing] = useState(false);
   const [currentLogo, setCurrentLogo] = useState(value);
   const fileInputRef = useRef<HTMLInputElement>(null);
   const { refreshAppInfo, appLogo } = useAppInfo();
@@ -32,7 +32,7 @@ export function LogoInput({ value, onChange, isDisabled }: LogoInputProps) {
     if (!file) return;
 
     try {
-      setIsUploading(true);
+      setIs上传ing(true);
       const response = await uploadLogo({ file: file });
       const newLogoUrl = response.data.logo;
 
@@ -43,16 +43,16 @@ export function LogoInput({ value, onChange, isDisabled }: LogoInputProps) {
     } catch (error: any) {
       toast.error(error.response?.data?.error || t("logo.errors.uploadFailed"));
     } finally {
-      setIsUploading(false);
+      setIs上传ing(false);
       if (fileInputRef.current) {
         fileInputRef.current.value = "";
       }
     }
   };
 
-  const handleRemoveLogo = async () => {
+  const handle移除Logo = async () => {
     try {
-      setIsUploading(true);
+      setIs上传ing(true);
       await removeLogo();
       setCurrentLogo("");
       onChange("");
@@ -61,39 +61,39 @@ export function LogoInput({ value, onChange, isDisabled }: LogoInputProps) {
     } catch (error: any) {
       toast.error(error.response?.data?.error || t("logo.errors.removeFailed"));
     } finally {
-      setIsUploading(false);
+      setIs上传ing(false);
     }
   };
 
   return (
-    <div className="flex flex-col gap-4">
+    <div class名称="flex flex-col gap-4">
       <input
         ref={fileInputRef}
         accept="image/*"
-        className="hidden"
+        class名称="hidden"
         disabled={isDisabled}
         type="file"
         onChange={handleFileSelect}
       />
 
       {currentLogo ? (
-        <div className="flex flex-col items-center gap-4">
-          <div className="relative max-w-[200px] max-h-[200px] flex">
-            <img alt={t("logo.labels.appLogo")} className="rounded-lg" src={currentLogo} sizes="200px" />
+        <div class名称="flex flex-col items-center gap-4">
+          <div class名称="relative max-w-[200px] max-h-[200px] flex">
+            <img alt={t("logo.labels.appLogo")} class名称="rounded-lg" src={currentLogo} sizes="200px" />
           </div>
-          <Button variant="destructive" disabled={isDisabled} onClick={handleRemoveLogo}>
-            {!isUploading && <IconTrash className="h-4 w-4" />}
+          <Button variant="destructive" disabled={isDisabled} onClick={handle移除Logo}>
+            {!is上传ing && <IconTrash class名称="h-4 w-4" />}
             {t("logo.buttons.remove")}
           </Button>
         </div>
       ) : (
         <Button
-          className="w-full py-8"
+          class名称="w-full py-8"
           variant="outline"
           disabled={isDisabled}
           onClick={() => fileInputRef.current?.click()}
         >
-          {!isUploading && <IconCloudUpload className="h-5 w-5" />}
+          {!is上传ing && <IconCloud上传 class名称="h-5 w-5" />}
           {t("logo.buttons.upload")}
         </Button>
       )}

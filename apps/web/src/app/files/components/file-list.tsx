@@ -4,7 +4,7 @@ import { Card, CardContent } from "@/components/ui/card";
 import { FileListProps } from "../types";
 import { FilesViewManager } from "./files-view-manager";
 import { Header } from "./header";
-import { SearchBar } from "./search-bar";
+import { 搜索Bar } from "./search-bar";
 
 export function FileList({
   files,
@@ -13,55 +13,55 @@ export function FileList({
   filteredFolders,
   fileManager,
   searchQuery,
-  onSearch,
-  onUpload,
+  on搜索,
+  on上传,
 }: FileListProps) {
   const t = useTranslations();
 
   return (
     <Card>
       <CardContent>
-        <div className="flex flex-col gap-6">
-          <Header onUpload={onUpload} />
-          <SearchBar
+        <div class名称="flex flex-col gap-6">
+          <Header on上传={on上传} />
+          <搜索Bar
             filteredCount={filteredFiles.length}
             filteredFolders={filteredFolders?.length || 0}
             searchQuery={searchQuery}
             totalFiles={files.length}
             totalFolders={folders?.length || 0}
-            onSearch={onSearch}
+            on搜索={on搜索}
           />
 
           {files.length > 0 ? (
             <FilesViewManager
               files={filteredFiles}
               searchQuery={searchQuery}
-              onSearch={onSearch}
-              onDelete={fileManager.setFileToDelete}
-              onDownload={fileManager.handleDownload}
+              on搜索={on搜索}
+              on删除={fileManager.setFileTo删除}
+              on下载={fileManager.handle下载}
               onPreview={fileManager.setPreviewFile}
               onRename={fileManager.setFileToRename}
-              onShare={fileManager.setFileToShare}
-              onBulkDelete={fileManager.handleBulkDelete}
-              onBulkShare={fileManager.handleBulkShare}
-              onBulkDownload={fileManager.handleBulkDownload}
+              on分享={fileManager.setFileTo分享}
+              onBulk删除={fileManager.handleBulk删除}
+              onBulk分享={fileManager.handleBulk分享}
+              onBulk下载={fileManager.handleBulk下载}
               setClearSelectionCallback={fileManager.setClearSelectionCallback}
-              onUpdateName={(fileId, newName) => {
+              onUpdate名称={(fileId, new名称) => {
                 const file = filteredFiles.find((f) => f.id === fileId);
                 if (file) {
-                  fileManager.handleRename(fileId, newName, file.description);
+                  fileManager.handleRename(fileId, new名称, file.description);
                 }
               }}
-              onUpdateDescription={(fileId, newDescription) => {
+              onUpdate描述={(fileId, new描述) => {
                 const file = filteredFiles.find((f) => f.id === fileId);
                 if (file) {
-                  fileManager.handleRename(fileId, file.name, newDescription);
+                  fileManager.handleRename(fileId, file.name, new描述);
                 }
               }}
             />
           ) : (
-            <div className="text-center py-6 flex flex-col items-center gap-2">
-              <p className="text-muted-foreground">{t("files.empty.title")}</p>
+            <div class名称="text-center py-6 flex flex-col items-center gap-2">
+              <p class名称="text-muted-foreground">{t("files.empty.title")}</p>
             </div>
           )}
         </div>

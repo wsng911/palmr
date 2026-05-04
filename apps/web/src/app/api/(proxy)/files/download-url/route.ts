@@ -5,10 +5,10 @@ const API_BASE_URL = process.env.API_BASE_URL || "http://localhost:3333";
 export async function GET(req: NextRequest) {
   const cookieHeader = req.headers.get("cookie");
   const searchParams = req.nextUrl.searchParams;
-  const objectName = searchParams.get("objectName");
+  const object名称 = searchParams.get("object名称");
 
-  if (!objectName) {
-    return new NextResponse(JSON.stringify({ error: "objectName parameter is required" }), {
+  if (!object名称) {
+    return new NextResponse(JSON.stringify({ error: "object名称 parameter is required" }), {
       status: 400,
       headers: {
         "Content-Type": "application/json",

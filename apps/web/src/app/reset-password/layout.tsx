@@ -9,10 +9,10 @@ export async function generateMetadata(): Promise<Metadata> {
   const t = await getTranslations();
 
   return {
-    title: `${t("resetPassword.pageTitle")} `,
+    title: `${t("reset密码.pageTitle")} `,
   };
 }
 
-export default function ResetPasswordLayout({ children }: LayoutProps) {
+export default function Reset密码Layout({ children }: LayoutProps) {
   return <>{children}</>;
 }

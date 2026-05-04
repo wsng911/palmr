@@ -1,8 +1,8 @@
 import { EnhancedFileManagerHook } from "@/hooks/use-enhanced-file-manager";
 
 export interface HeaderProps {
-  onUpload: () => void;
-  onCreateFolder?: () => void;
+  on上传: () => void;
+  on创建Folder?: () => void;
 }
 
 export interface FileListProps {
@@ -12,13 +12,13 @@ export interface FileListProps {
   filteredFolders?: any[];
   fileManager: EnhancedFileManagerHook;
   searchQuery: string;
-  onSearch: (query: string) => void;
-  onUpload: () => void;
+  on搜索: (query: string) => void;
+  on上传: () => void;
 }
 
-export interface SearchBarProps {
+export interface 搜索BarProps {
   searchQuery: string;
-  onSearch: (query: string) => void;
+  on搜索: (query: string) => void;
   totalFiles: number;
   totalFolders?: number;
   filteredCount: number;
@@ -28,8 +28,8 @@ export interface SearchBarProps {
 export interface FilesModalsProps {
   fileManager: EnhancedFileManagerHook;
   modals: {
-    isUploadModalOpen: boolean;
-    onCloseUploadModal: () => void;
+    is上传ModalOpen: boolean;
+    on关闭上传Modal: () => void;
   };
   onSuccess: () => Promise<void>;
 }

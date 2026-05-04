@@ -5,12 +5,12 @@ import {
   IconCalendar,
   IconChevronDown,
   IconChevronUp,
-  IconEdit,
+  Icon编辑,
   IconEye,
   IconFile,
   IconFiles,
   IconLock,
-  IconSettings,
+  Icon设置,
   IconUser,
 } from "@tabler/icons-react";
 import { useTranslations } from "next-intl";
@@ -21,20 +21,20 @@ import { Checkbox } from "@/components/ui/checkbox";
 import {
   Dialog,
   DialogContent,
-  DialogDescription,
+  Dialog描述,
   DialogFooter,
   DialogHeader,
   DialogTitle,
 } from "@/components/ui/dialog";
-import { Form, FormControl, FormDescription, FormField, FormItem, FormLabel, FormMessage } from "@/components/ui/form";
+import { Form, FormControl, Form描述, FormField, FormItem, FormLabel, FormMessage } from "@/components/ui/form";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Separator } from "@/components/ui/separator";
 import { Switch } from "@/components/ui/switch";
 import { Textarea } from "@/components/ui/textarea";
-import type { UpdateReverseShareBody } from "@/http/endpoints/reverse-shares/types";
-import { ReverseShare } from "../hooks/use-reverse-shares";
+import type { UpdateReverse分享Body } from "@/http/endpoints/reverse-shares/types";
+import { Reverse分享 } from "../hooks/use-reverse-shares";
 import { FileSizeInput } from "./file-size-input";
 import { FileTypesTagsInput } from "./file-types-tags-input";
 
@@ -44,7 +44,7 @@ const DEFAULT_VALUES = {
   PAGE_LAYOUT: "DEFAULT" as const,
 } as const;
 
-interface EditReverseShareFormData {
+interface 编辑Reverse分享FormData {
   name: string;
   description?: string;
   expiration?: string;
@@ -57,7 +57,7 @@ interface EditReverseShareFormData {
   hasExpiration: boolean;
   hasFileLimits: boolean;
   hasFieldRequirements: boolean;
-  hasPassword: boolean;
+  has密码: boolean;
   password?: string;
   isActive: boolean;
   noFilesLimit: boolean;
@@ -65,15 +65,15 @@ interface EditReverseShareFormData {
   allFileTypes: boolean;
 }
 
-interface EditReverseShareModalProps {
-  reverseShare: ReverseShare | null;
+interface 编辑Reverse分享ModalProps {
+  reverse分享: Reverse分享 | null;
   isOpen: boolean;
-  onClose: () => void;
-  onUpdateReverseShare: (data: UpdateReverseShareBody) => Promise<any>;
+  on关闭: () => void;
+  onUpdateReverse分享: (data: UpdateReverse分享Body) => Promise<any>;
   isUpdating: boolean;
 }
 
-function getFormDefaultValues(): EditReverseShareFormData {
+function getFormDefaultValues(): 编辑Reverse分享FormData {
   return {
     name: DEFAULT_VALUES.EMPTY_STRING,
     description: DEFAULT_VALUES.EMPTY_STRING,
@@ -87,7 +87,7 @@ function getFormDefaultValues(): EditReverseShareFormData {
     hasExpiration: false,
     hasFileLimits: false,
     hasFieldRequirements: false,
-    hasPassword: false,
+    has密码: false,
     password: DEFAULT_VALUES.EMPTY_STRING,
     isActive: true,
     noFilesLimit: true,
@@ -102,39 +102,39 @@ function parsePositiveIntegerOrNull(value?: string): number | null {
   return parsed > 0 ? parsed : null;
 }
 
-function mapReverseShareToFormData(reverseShare: ReverseShare): EditReverseShareFormData {
-  const maxFilesValue = reverseShare.maxFiles?.toString() || DEFAULT_VALUES.ZERO_STRING;
-  const maxFileSizeValue = reverseShare.maxFileSize?.toString() || DEFAULT_VALUES.ZERO_STRING;
-  const allowedFileTypesValue = reverseShare.allowedFileTypes || DEFAULT_VALUES.EMPTY_STRING;
-  const expirationValue = reverseShare.expiration
-    ? new Date(reverseShare.expiration).toISOString().slice(0, 16)
+function mapReverse分享ToFormData(reverse分享: Reverse分享): 编辑Reverse分享FormData {
+  const maxFilesValue = reverse分享.maxFiles?.toString() || DEFAULT_VALUES.ZERO_STRING;
+  const maxFileSizeValue = reverse分享.maxFileSize?.toString() || DEFAULT_VALUES.ZERO_STRING;
+  const allowedFileTypesValue = reverse分享.allowedFileTypes || DEFAULT_VALUES.EMPTY_STRING;
+  const expirationValue = reverse分享.expiration
+    ? new Date(reverse分享.expiration).toISOString().slice(0, 16)
     : DEFAULT_VALUES.EMPTY_STRING;
 
   return {
-    name: reverseShare.name || DEFAULT_VALUES.EMPTY_STRING,
-    description: reverseShare.description || DEFAULT_VALUES.EMPTY_STRING,
+    name: reverse分享.name || DEFAULT_VALUES.EMPTY_STRING,
+    description: reverse分享.description || DEFAULT_VALUES.EMPTY_STRING,
     expiration: expirationValue,
     maxFiles: maxFilesValue,
     maxFileSize: maxFileSizeValue,
     allowedFileTypes: allowedFileTypesValue,
-    pageLayout: (reverseShare.pageLayout as "DEFAULT" | "WETRANSFER") || DEFAULT_VALUES.PAGE_LAYOUT,
-    nameFieldRequired: (reverseShare.nameFieldRequired as "HIDDEN" | "OPTIONAL" | "REQUIRED") || "OPTIONAL",
-    emailFieldRequired: (reverseShare.emailFieldRequired as "HIDDEN" | "OPTIONAL" | "REQUIRED") || "OPTIONAL",
-    hasExpiration: !!reverseShare.expiration,
-    hasFileLimits: !!(reverseShare.maxFiles || reverseShare.maxFileSize || reverseShare.allowedFileTypes),
+    pageLayout: (reverse分享.pageLayout as "DEFAULT" | "WETRANSFER") || DEFAULT_VALUES.PAGE_LAYOUT,
+    nameFieldRequired: (reverse分享.nameFieldRequired as "HIDDEN" | "OPTIONAL" | "REQUIRED") || "OPTIONAL",
+    emailFieldRequired: (reverse分享.emailFieldRequired as "HIDDEN" | "OPTIONAL" | "REQUIRED") || "OPTIONAL",
+    hasExpiration: !!reverse分享.expiration,
+    hasFileLimits: !!(reverse分享.maxFiles || reverse分享.maxFileSize || reverse分享.allowedFileTypes),
     hasFieldRequirements:
-      reverseShare.nameFieldRequired !== "OPTIONAL" || reverseShare.emailFieldRequired !== "OPTIONAL",
-    hasPassword: reverseShare.hasPassword,
+      reverse分享.nameFieldRequired !== "OPTIONAL" || reverse分享.emailFieldRequired !== "OPTIONAL",
+    has密码: reverse分享.has密码,
     password: DEFAULT_VALUES.EMPTY_STRING,
-    isActive: reverseShare.isActive,
-    noFilesLimit: !reverseShare.maxFiles,
-    noSizeLimit: !reverseShare.maxFileSize,
-    allFileTypes: !reverseShare.allowedFileTypes,
+    isActive: reverse分享.isActive,
+    noFilesLimit: !reverse分享.maxFiles,
+    noSizeLimit: !reverse分享.maxFileSize,
+    allFileTypes: !reverse分享.allowedFileTypes,
   };
 }
 
-function buildUpdatePayload(data: EditReverseShareFormData, id: string): UpdateReverseShareBody {
-  const payload: UpdateReverseShareBody = {
+function buildUpdatePayload(data: 编辑Reverse分享FormData, id: string): UpdateReverse分享Body {
+  const payload: UpdateReverse分享Body = {
     id,
     name: data.name,
     pageLayout: data.pageLayout || DEFAULT_VALUES.PAGE_LAYOUT,
@@ -163,9 +163,9 @@ function buildUpdatePayload(data: EditReverseShareFormData, id: string): UpdateR
 
   payload.allowedFileTypes = data.allowedFileTypes?.trim() || null;
 
-  if (data.hasPassword && data.password) {
+  if (data.has密码 && data.password) {
     payload.password = data.password;
-  } else if (!data.hasPassword) {
+  } else if (!data.has密码) {
     payload.password = undefined;
   }
 
@@ -174,12 +174,12 @@ function buildUpdatePayload(data: EditReverseShareFormData, id: string): UpdateR
 
 function createToggleButton(isExpanded: boolean, onToggle: () => void, icon: React.ReactNode, label: string) {
   return (
-    <div className="flex items-center gap-1">
-      <Label className="flex items-center gap-2">
+    <div class名称="flex items-center gap-1">
+      <Label class名称="flex items-center gap-2">
         {icon}
         {label}
       </Label>
-      <Button type="button" variant="ghost" size="icon" className="h-6 w-6" onClick={onToggle}>
+      <Button type="button" variant="ghost" size="icon" class名称="h-6 w-6" onClick={onToggle}>
         {isExpanded ? <IconChevronUp size={14} /> : <IconChevronDown size={14} />}
       </Button>
     </div>
@@ -188,9 +188,9 @@ function createToggleButton(isExpanded: boolean, onToggle: () => void, icon: Rea
 
 function createLimitCheckbox(id: string, checked: boolean, onChange: (checked: boolean) => void, label: string) {
   return (
-    <div className="flex items-center gap-2">
+    <div class名称="flex items-center gap-2">
       <Checkbox id={id} checked={checked} onCheckedChange={(checked) => onChange(!!checked)} />
-      <label htmlFor={id} className="text-sm text-muted-foreground cursor-pointer">
+      <label htmlFor={id} class名称="text-sm text-muted-foreground cursor-pointer">
         {label}
       </label>
     </div>
@@ -199,16 +199,16 @@ function createLimitCheckbox(id: string, checked: boolean, onChange: (checked: b
 
 function BasicInfoSection({ form, t }: { form: any; t: any }) {
   return (
-    <div className="space-y-4">
+    <div class名称="space-y-4">
       <FormField
         control={form.control}
         name="name"
         rules={{ required: t("validation.required") }}
         render={({ field }) => (
           <FormItem>
-            <FormLabel>{t("reverseShares.form.name.label")}</FormLabel>
+            <FormLabel>{t("reverse分享s.form.name.label")}</FormLabel>
             <FormControl>
-              <Input placeholder={t("reverseShares.form.name.placeholder")} {...field} />
+              <Input placeholder={t("reverse分享s.form.name.placeholder")} {...field} />
             </FormControl>
             <FormMessage />
           </FormItem>
@@ -220,11 +220,11 @@ function BasicInfoSection({ form, t }: { form: any; t: any }) {
         name="description"
         render={({ field }) => (
           <FormItem>
-            <FormLabel>{t("reverseShares.form.description.label")}</FormLabel>
+            <FormLabel>{t("reverse分享s.form.description.label")}</FormLabel>
             <FormControl>
-              <Textarea placeholder={t("reverseShares.form.description.placeholder")} rows={3} {...field} />
+              <Textarea placeholder={t("reverse分享s.form.description.placeholder")} rows={3} {...field} />
             </FormControl>
-            <FormDescription className="text-xs">{t("reverseShares.form.description.description")}</FormDescription>
+            <Form描述 class名称="text-xs">{t("reverse分享s.form.description.description")}</Form描述>
             <FormMessage />
           </FormItem>
         )}
@@ -235,22 +235,22 @@ function BasicInfoSection({ form, t }: { form: any; t: any }) {
         name="pageLayout"
         render={({ field }) => (
           <FormItem>
-            <FormLabel className="flex items-center gap-2">
-              <IconSettings size={16} />
-              {t("reverseShares.form.pageLayout.label")}
+            <FormLabel class名称="flex items-center gap-2">
+              <Icon设置 size={16} />
+              {t("reverse分享s.form.pageLayout.label")}
             </FormLabel>
             <Select onValueChange={field.onChange} value={field.value}>
               <FormControl>
                 <SelectTrigger>
-                  <SelectValue placeholder={t("reverseShares.form.pageLayout.placeholder")} />
+                  <SelectValue placeholder={t("reverse分享s.form.pageLayout.placeholder")} />
                 </SelectTrigger>
               </FormControl>
               <SelectContent>
-                <SelectItem value="DEFAULT">{t("reverseShares.form.pageLayout.options.default")}</SelectItem>
-                <SelectItem value="WETRANSFER">{t("reverseShares.form.pageLayout.options.wetransfer")}</SelectItem>
+                <SelectItem value="DEFAULT">{t("reverse分享s.form.pageLayout.options.default")}</SelectItem>
+                <SelectItem value="WETRANSFER">{t("reverse分享s.form.pageLayout.options.wetransfer")}</SelectItem>
               </SelectContent>
             </Select>
-            <FormDescription className="text-xs">{t("reverseShares.form.pageLayout.description")}</FormDescription>
+            <Form描述 class名称="text-xs">{t("reverse分享s.form.pageLayout.description")}</Form描述>
             <FormMessage />
           </FormItem>
         )}
@@ -260,10 +260,10 @@ function BasicInfoSection({ form, t }: { form: any; t: any }) {
         control={form.control}
         name="isActive"
         render={({ field }) => (
-          <FormItem className="flex items-center justify-between rounded-lg border p-3">
-            <div className="space-y-0.5">
-              <FormLabel>{t("reverseShares.form.status.label")}</FormLabel>
-              <FormDescription className="text-xs">{t("reverseShares.form.status.description")}</FormDescription>
+          <FormItem class名称="flex items-center justify-between rounded-lg border p-3">
+            <div class名称="space-y-0.5">
+              <FormLabel>{t("reverse分享s.form.status.label")}</FormLabel>
+              <Form描述 class名称="text-xs">{t("reverse分享s.form.status.description")}</Form描述>
             </div>
             <FormControl>
               <Switch checked={field.value} onCheckedChange={field.onChange} />
@@ -285,12 +285,12 @@ function ExpirationSection({ form, t, hasExpiration }: { form: any; t: any; hasE
   };
 
   return (
-    <div className="space-y-4">
+    <div class名称="space-y-4">
       {createToggleButton(
         hasExpiration,
         toggleExpiration,
         <IconCalendar size={16} />,
-        t("reverseShares.form.expiration.configure")
+        t("reverse分享s.form.expiration.configure")
       )}
 
       {hasExpiration && (
@@ -299,11 +299,11 @@ function ExpirationSection({ form, t, hasExpiration }: { form: any; t: any; hasE
           name="expiration"
           render={({ field }) => (
             <FormItem>
-              <FormLabel>{t("reverseShares.form.expiration.label")}</FormLabel>
+              <FormLabel>{t("reverse分享s.form.expiration.label")}</FormLabel>
               <FormControl>
                 <Input type="datetime-local" {...field} />
               </FormControl>
-              <FormDescription className="text-xs">{t("reverseShares.form.expiration.description")}</FormDescription>
+              <Form描述 class名称="text-xs">{t("reverse分享s.form.expiration.description")}</Form描述>
               <FormMessage />
             </FormItem>
           )}
@@ -339,26 +339,26 @@ function FileLimitsSection({
   };
 
   return (
-    <div className="space-y-4">
+    <div class名称="space-y-4">
       {createToggleButton(
         hasFileLimits,
         toggleFileLimits,
         <IconFile size={16} />,
-        t("reverseShares.form.fileLimits.configure")
+        t("reverse分享s.form.fileLimits.configure")
       )}
 
       {hasFileLimits && (
-        <div className="space-y-4">
+        <div class名称="space-y-4">
           <FormField
             control={form.control}
             name="maxFiles"
             render={({ field }) => (
               <FormItem>
-                <FormLabel className="flex items-center gap-2">
+                <FormLabel class名称="flex items-center gap-2">
                   <IconEye size={16} />
-                  {t("reverseShares.form.maxFiles.label")}
+                  {t("reverse分享s.form.maxFiles.label")}
                 </FormLabel>
-                <div className="space-y-3">
+                <div class名称="space-y-3">
                   {createLimitCheckbox(
                     "no-files-limit-edit",
                     noFilesLimit,
@@ -366,20 +366,20 @@ function FileLimitsSection({
                       form.setValue("noFilesLimit", checked);
                       if (checked) field.onChange(DEFAULT_VALUES.ZERO_STRING);
                     },
-                    t("reverseShares.labels.noFilesLimit")
+                    t("reverse分享s.labels.noFilesLimit")
                   )}
                   {!noFilesLimit && (
                     <FormControl>
                       <Input
                         type="number"
                         min="1"
-                        placeholder={t("reverseShares.form.maxFiles.placeholder")}
+                        placeholder={t("reverse分享s.form.maxFiles.placeholder")}
                         {...field}
                       />
                     </FormControl>
                   )}
                 </div>
-                <FormDescription className="text-xs">{t("reverseShares.form.maxFiles.description")}</FormDescription>
+                <Form描述 class名称="text-xs">{t("reverse分享s.form.maxFiles.description")}</Form描述>
                 <FormMessage />
               </FormItem>
             )}
@@ -390,11 +390,11 @@ function FileLimitsSection({
             name="maxFileSize"
             render={({ field }) => (
               <FormItem>
-                <FormLabel className="flex items-center gap-2">
+                <FormLabel class名称="flex items-center gap-2">
                   <IconFiles size={16} />
-                  {t("reverseShares.form.maxFileSize.label")}
+                  {t("reverse分享s.form.maxFileSize.label")}
                 </FormLabel>
-                <div className="space-y-3">
+                <div class名称="space-y-3">
                   {createLimitCheckbox(
                     "no-size-limit-edit",
                     noSizeLimit,
@@ -402,19 +402,19 @@ function FileLimitsSection({
                       form.setValue("noSizeLimit", checked);
                       if (checked) field.onChange(DEFAULT_VALUES.ZERO_STRING);
                     },
-                    t("reverseShares.labels.noSizeLimit")
+                    t("reverse分享s.labels.noSizeLimit")
                   )}
                   {!noSizeLimit && (
                     <FormControl>
                       <FileSizeInput
                         value={field.value || DEFAULT_VALUES.EMPTY_STRING}
                         onChange={field.onChange}
-                        placeholder={t("reverseShares.form.maxFileSize.placeholder")}
+                        placeholder={t("reverse分享s.form.maxFileSize.placeholder")}
                       />
                     </FormControl>
                   )}
                 </div>
-                <FormDescription className="text-xs">{t("reverseShares.form.maxFileSize.description")}</FormDescription>
+                <Form描述 class名称="text-xs">{t("reverse分享s.form.maxFileSize.description")}</Form描述>
                 <FormMessage />
               </FormItem>
             )}
@@ -425,8 +425,8 @@ function FileLimitsSection({
             name="allowedFileTypes"
             render={({ field }) => (
               <FormItem>
-                <FormLabel>{t("reverseShares.form.allowedFileTypes.label")}</FormLabel>
-                <div className="space-y-3">
+                <FormLabel>{t("reverse分享s.form.allowedFileTypes.label")}</FormLabel>
+                <div class名称="space-y-3">
                   {createLimitCheckbox(
                     "all-file-types-edit",
                     allFileTypes,
@@ -434,7 +434,7 @@ function FileLimitsSection({
                       form.setValue("allFileTypes", checked);
                       if (checked) field.onChange(DEFAULT_VALUES.EMPTY_STRING);
                     },
-                    t("reverseShares.labels.allFileTypes")
+                    t("reverse分享s.labels.allFileTypes")
                   )}
                   {!allFileTypes && (
                     <FormControl>
@@ -446,7 +446,7 @@ function FileLimitsSection({
                     </FormControl>
                   )}
                 </div>
-                <FormDescription className="text-xs">{t("reverseShares.labels.fileTypesHelp")}</FormDescription>
+                <Form描述 class名称="text-xs">{t("reverse分享s.labels.fileTypesHelp")}</Form描述>
                 <FormMessage />
               </FormItem>
             )}
@@ -457,35 +457,35 @@ function FileLimitsSection({
   );
 }
 
-function PasswordSection({ form, t, hasPassword }: { form: any; t: any; hasPassword: boolean }) {
-  const togglePassword = () => {
-    const newValue = !hasPassword;
-    form.setValue("hasPassword", newValue);
+function 密码Section({ form, t, has密码 }: { form: any; t: any; has密码: boolean }) {
+  const toggle密码 = () => {
+    const newValue = !has密码;
+    form.setValue("has密码", newValue);
     if (!newValue) {
       form.setValue("password", DEFAULT_VALUES.EMPTY_STRING);
     }
   };
 
   return (
-    <div className="space-y-4">
+    <div class名称="space-y-4">
       {createToggleButton(
-        hasPassword,
-        togglePassword,
+        has密码,
+        toggle密码,
         <IconLock size={16} />,
-        t("reverseShares.form.password.configurePassword")
+        t("reverse分享s.form.password.configure密码")
       )}
 
-      {hasPassword && (
+      {has密码 && (
         <FormField
           control={form.control}
           name="password"
           render={({ field }) => (
             <FormItem>
-              <FormLabel>{t("reverseShares.modals.password.password")}</FormLabel>
+              <FormLabel>{t("reverse分享s.modals.password.password")}</FormLabel>
               <FormControl>
-                <Input placeholder={t("reverseShares.form.password.passwordPlaceholder")} {...field} />
+                <Input placeholder={t("reverse分享s.form.password.passwordPlaceholder")} {...field} />
               </FormControl>
-              <FormDescription className="text-xs">{t("reverseShares.form.password.passwordHelp")}</FormDescription>
+              <Form描述 class名称="text-xs">{t("reverse分享s.form.password.passwordHelp")}</Form描述>
               <FormMessage />
             </FormItem>
           )}
@@ -510,49 +510,49 @@ function FieldRequirementsSection({
   };
 
   return (
-    <div className="space-y-4">
+    <div class名称="space-y-4">
       {createToggleButton(
         hasFieldRequirements,
         toggleFieldRequirements,
         <IconUser size={16} />,
-        t("reverseShares.form.fieldRequirements.title")
+        t("reverse分享s.form.fieldRequirements.title")
       )}
 
       {hasFieldRequirements && (
-        <div className="bg-gray-50 dark:bg-gray-800/50 rounded-lg p-4 space-y-4">
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <div class名称="bg-gray-50 dark:bg-gray-800/50 rounded-lg p-4 space-y-4">
+          <div class名称="grid grid-cols-1 md:grid-cols-2 gap-4">
             <FormField
               control={form.control}
               name="nameFieldRequired"
               render={({ field }) => (
                 <FormItem>
-                  <FormLabel className="flex items-center gap-2 font-medium">
+                  <FormLabel class名称="flex items-center gap-2 font-medium">
                     <IconUser size={14} />
-                    {t("reverseShares.form.nameFieldRequired.label")}
+                    {t("reverse分享s.form.nameFieldRequired.label")}
                   </FormLabel>
                   <Select onValueChange={field.onChange} value={field.value}>
                     <FormControl>
-                      <SelectTrigger className="bg-white dark:bg-gray-900">
+                      <SelectTrigger class名称="bg-white dark:bg-gray-900">
                         <SelectValue />
                       </SelectTrigger>
                     </FormControl>
                     <SelectContent>
                       <SelectItem value="HIDDEN">
-                        <div className="flex items-center gap-2">
-                          <div className="w-2 h-2 rounded-full bg-gray-400" />
-                          {t("reverseShares.labels.fieldOptions.hidden")}
+                        <div class名称="flex items-center gap-2">
+                          <div class名称="w-2 h-2 rounded-full bg-gray-400" />
+                          {t("reverse分享s.labels.fieldOptions.hidden")}
                         </div>
                       </SelectItem>
                       <SelectItem value="OPTIONAL">
-                        <div className="flex items-center gap-2">
-                          <div className="w-2 h-2 rounded-full bg-blue-500" />
-                          {t("reverseShares.labels.fieldOptions.optional")}
+                        <div class名称="flex items-center gap-2">
+                          <div class名称="w-2 h-2 rounded-full bg-blue-500" />
+                          {t("reverse分享s.labels.fieldOptions.optional")}
                         </div>
                       </SelectItem>
                       <SelectItem value="REQUIRED">
-                        <div className="flex items-center gap-2">
-                          <div className="w-2 h-2 rounded-full bg-red-500" />
-                          {t("reverseShares.labels.fieldOptions.required")}
+                        <div class名称="flex items-center gap-2">
+                          <div class名称="w-2 h-2 rounded-full bg-red-500" />
+                          {t("reverse分享s.labels.fieldOptions.required")}
                         </div>
                       </SelectItem>
                     </SelectContent>
@@ -567,33 +567,33 @@ function FieldRequirementsSection({
               name="emailFieldRequired"
               render={({ field }) => (
                 <FormItem>
-                  <FormLabel className="flex items-center gap-2 font-medium">
+                  <FormLabel class名称="flex items-center gap-2 font-medium">
                     <IconUser size={14} />
-                    {t("reverseShares.form.emailFieldRequired.label")}
+                    {t("reverse分享s.form.emailFieldRequired.label")}
                   </FormLabel>
                   <Select onValueChange={field.onChange} value={field.value}>
                     <FormControl>
-                      <SelectTrigger className="bg-white dark:bg-gray-900">
+                      <SelectTrigger class名称="bg-white dark:bg-gray-900">
                         <SelectValue />
                       </SelectTrigger>
                     </FormControl>
                     <SelectContent>
                       <SelectItem value="HIDDEN">
-                        <div className="flex items-center gap-2">
-                          <div className="w-2 h-2 rounded-full bg-gray-400" />
-                          {t("reverseShares.labels.fieldOptions.hidden")}
+                        <div class名称="flex items-center gap-2">
+                          <div class名称="w-2 h-2 rounded-full bg-gray-400" />
+                          {t("reverse分享s.labels.fieldOptions.hidden")}
                         </div>
                       </SelectItem>
                       <SelectItem value="OPTIONAL">
-                        <div className="flex items-center gap-2">
-                          <div className="w-2 h-2 rounded-full bg-blue-500" />
-                          {t("reverseShares.labels.fieldOptions.optional")}
+                        <div class名称="flex items-center gap-2">
+                          <div class名称="w-2 h-2 rounded-full bg-blue-500" />
+                          {t("reverse分享s.labels.fieldOptions.optional")}
                         </div>
                       </SelectItem>
                       <SelectItem value="REQUIRED">
-                        <div className="flex items-center gap-2">
-                          <div className="w-2 h-2 rounded-full bg-red-500" />
-                          {t("reverseShares.labels.fieldOptions.required")}
+                        <div class名称="flex items-center gap-2">
+                          <div class名称="w-2 h-2 rounded-full bg-red-500" />
+                          {t("reverse分享s.labels.fieldOptions.required")}
                         </div>
                       </SelectItem>
                     </SelectContent>
@@ -604,12 +604,12 @@ function FieldRequirementsSection({
             />
           </div>
 
-          <div className="text-xs text-muted-foreground bg-blue-50 dark:bg-blue-950/20 p-3 rounded-md border border-blue-200 dark:border-blue-800">
-            <div className="flex items-start gap-2">
-              <IconSettings size={12} className="mt-0.5 text-blue-600 dark:text-blue-400" />
-              <div className="space-y-1">
-                <p className="font-medium text-blue-900 dark:text-blue-100">Field Configuration:</p>
-                <ul className="space-y-0.5 text-blue-800 dark:text-blue-200">
+          <div class名称="text-xs text-muted-foreground bg-blue-50 dark:bg-blue-950/20 p-3 rounded-md border border-blue-200 dark:border-blue-800">
+            <div class名称="flex items-start gap-2">
+              <Icon设置 size={12} class名称="mt-0.5 text-blue-600 dark:text-blue-400" />
+              <div class名称="space-y-1">
+                <p class名称="font-medium text-blue-900 dark:text-blue-100">Field Configuration:</p>
+                <ul class名称="space-y-0.5 text-blue-800 dark:text-blue-200">
                   <li>
                     • <strong>Hidden:</strong> Field won't appear in the upload form
                   </li>
@@ -629,16 +629,16 @@ function FieldRequirementsSection({
   );
 }
 
-export function EditReverseShareModal({
-  reverseShare,
+export function 编辑Reverse分享Modal({
+  reverse分享,
   isOpen,
-  onClose,
-  onUpdateReverseShare,
+  on关闭,
+  onUpdateReverse分享,
   isUpdating,
-}: EditReverseShareModalProps) {
+}: 编辑Reverse分享ModalProps) {
   const t = useTranslations();
 
-  const form = useForm<EditReverseShareFormData>({
+  const form = useForm<编辑Reverse分享FormData>({
     defaultValues: getFormDefaultValues(),
   });
 
@@ -649,40 +649,40 @@ export function EditReverseShareModal({
     noFilesLimit: form.watch("noFilesLimit"),
     noSizeLimit: form.watch("noSizeLimit"),
     allFileTypes: form.watch("allFileTypes"),
-    hasPassword: form.watch("hasPassword"),
+    has密码: form.watch("has密码"),
   };
 
   useEffect(() => {
-    if (reverseShare) {
-      form.reset(mapReverseShareToFormData(reverseShare));
+    if (reverse分享) {
+      form.reset(mapReverse分享ToFormData(reverse分享));
     }
-  }, [reverseShare, form]);
+  }, [reverse分享, form]);
 
-  const handleSubmit = async (data: EditReverseShareFormData) => {
-    if (!reverseShare) return;
+  const handle提交 = async (data: 编辑Reverse分享FormData) => {
+    if (!reverse分享) return;
 
     try {
-      const payload = buildUpdatePayload(data, reverseShare.id);
-      await onUpdateReverseShare(payload);
+      const payload = buildUpdatePayload(data, reverse分享.id);
+      await onUpdateReverse分享(payload);
     } catch {
       // Error is handled by the hook
     }
   };
 
   return (
-    <Dialog open={isOpen} onOpenChange={onClose}>
-      <DialogContent className="sm:max-w-[500px] md:max-w-[650px] max-h-[85vh] overflow-hidden">
+    <Dialog open={isOpen} onOpenChange={on关闭}>
+      <DialogContent class名称="sm:max-w-[500px] md:max-w-[650px] max-h-[85vh] overflow-hidden">
         <DialogHeader>
-          <DialogTitle className="flex items-center gap-2">
-            <IconEdit size={20} />
-            {t("reverseShares.modals.edit.title")}
+          <DialogTitle class名称="flex items-center gap-2">
+            <Icon编辑 size={20} />
+            {t("reverse分享s.modals.edit.title")}
           </DialogTitle>
-          <DialogDescription>{t("reverseShares.modals.edit.description")}</DialogDescription>
+          <Dialog描述>{t("reverse分享s.modals.edit.description")}</Dialog描述>
         </DialogHeader>
 
-        <div className="overflow-y-auto max-h-[calc(85vh-140px)] py-2">
+        <div class名称="overflow-y-auto max-h-[calc(85vh-140px)] py-2">
           <Form {...form}>
-            <form onSubmit={form.handleSubmit(handleSubmit)} className="space-y-6">
+            <form on提交={form.handle提交(handle提交)} class名称="space-y-6">
               <BasicInfoSection form={form} t={t} />
               <Separator />
               <ExpirationSection form={form} t={t} hasExpiration={watchedValues.hasExpiration} />
@@ -696,22 +696,22 @@ export function EditReverseShareModal({
                 allFileTypes={watchedValues.allFileTypes}
               />
               <Separator />
-              <PasswordSection form={form} t={t} hasPassword={watchedValues.hasPassword} />
+              <密码Section form={form} t={t} has密码={watchedValues.has密码} />
               <Separator />
               <FieldRequirementsSection form={form} t={t} hasFieldRequirements={watchedValues.hasFieldRequirements} />
 
-              <DialogFooter className="gap-2">
-                <Button type="button" variant="outline" onClick={onClose} disabled={isUpdating}>
+              <DialogFooter class名称="gap-2">
+                <Button type="button" variant="outline" onClick={on关闭} disabled={isUpdating}>
                   {t("common.cancel")}
                 </Button>
                 <Button type="submit" disabled={isUpdating}>
                   {isUpdating ? (
-                    <div className="flex items-center gap-2">
-                      <div className="animate-spin">⠋</div>
-                      {t("reverseShares.modals.edit.updating")}
+                    <div class名称="flex items-center gap-2">
+                      <div class名称="animate-spin">⠋</div>
+                      {t("reverse分享s.modals.edit.updating")}
                     </div>
                   ) : (
-                    t("reverseShares.modals.edit.saveChanges")
+                    t("reverse分享s.modals.edit.saveChanges")
                   )}
                 </Button>
               </DialogFooter>

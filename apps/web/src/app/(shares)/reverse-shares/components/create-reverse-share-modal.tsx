@@ -8,8 +8,8 @@ import {
   IconFile,
   IconFiles,
   IconLock,
-  IconSettings,
-  IconUpload,
+  Icon设置,
+  Icon上传,
   IconUser,
 } from "@tabler/icons-react";
 import { useTranslations } from "next-intl";
@@ -20,18 +20,18 @@ import { Checkbox } from "@/components/ui/checkbox";
 import {
   Dialog,
   DialogContent,
-  DialogDescription,
+  Dialog描述,
   DialogFooter,
   DialogHeader,
   DialogTitle,
 } from "@/components/ui/dialog";
-import { Form, FormControl, FormDescription, FormField, FormItem, FormLabel, FormMessage } from "@/components/ui/form";
+import { Form, FormControl, Form描述, FormField, FormItem, FormLabel, FormMessage } from "@/components/ui/form";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Separator } from "@/components/ui/separator";
 import { Textarea } from "@/components/ui/textarea";
-import type { CreateReverseShareBody } from "@/http/endpoints/reverse-shares/types";
+import type { 创建Reverse分享Body } from "@/http/endpoints/reverse-shares/types";
 import { FileSizeInput } from "./file-size-input";
 import { FileTypesTagsInput } from "./file-types-tags-input";
 
@@ -47,7 +47,7 @@ const ICON_SIZES = {
   large: 20,
 } as const;
 
-interface CreateReverseShareFormData {
+interface 创建Reverse分享FormData {
   name: string;
   description?: string;
   expiration?: string;
@@ -58,7 +58,7 @@ interface CreateReverseShareFormData {
   pageLayout?: "DEFAULT" | "WETRANSFER";
   nameFieldRequired: "HIDDEN" | "OPTIONAL" | "REQUIRED";
   emailFieldRequired: "HIDDEN" | "OPTIONAL" | "REQUIRED";
-  isPasswordProtected: boolean;
+  is密码Protected: boolean;
   hasExpiration: boolean;
   hasFileLimits: boolean;
   hasFieldRequirements: boolean;
@@ -67,14 +67,14 @@ interface CreateReverseShareFormData {
   allFileTypes: boolean;
 }
 
-interface CreateReverseShareModalProps {
+interface 创建Reverse分享ModalProps {
   isOpen: boolean;
-  onClose: () => void;
-  onCreateReverseShare: (data: CreateReverseShareBody) => Promise<any>;
+  on关闭: () => void;
+  on创建Reverse分享: (data: 创建Reverse分享Body) => Promise<any>;
   isCreating: boolean;
 }
 
-const DEFAULT_FORM_VALUES: CreateReverseShareFormData = {
+const DEFAULT_FORM_VALUES: 创建Reverse分享FormData = {
   name: "",
   description: "",
   expiration: "",
@@ -85,7 +85,7 @@ const DEFAULT_FORM_VALUES: CreateReverseShareFormData = {
   pageLayout: "DEFAULT",
   nameFieldRequired: "OPTIONAL",
   emailFieldRequired: "OPTIONAL",
-  isPasswordProtected: false,
+  is密码Protected: false,
   hasExpiration: false,
   hasFileLimits: false,
   hasFieldRequirements: false,
@@ -94,20 +94,20 @@ const DEFAULT_FORM_VALUES: CreateReverseShareFormData = {
   allFileTypes: true,
 };
 
-export function CreateReverseShareModal({
+export function 创建Reverse分享Modal({
   isOpen,
-  onClose,
-  onCreateReverseShare,
+  on关闭,
+  on创建Reverse分享,
   isCreating,
-}: CreateReverseShareModalProps) {
+}: 创建Reverse分享ModalProps) {
   const t = useTranslations();
 
-  const form = useForm<CreateReverseShareFormData>({
+  const form = useForm<创建Reverse分享FormData>({
     defaultValues: DEFAULT_FORM_VALUES,
   });
 
   const watchedValues = {
-    isPasswordProtected: form.watch("isPasswordProtected"),
+    is密码Protected: form.watch("is密码Protected"),
     hasExpiration: form.watch("hasExpiration"),
     hasFileLimits: form.watch("hasFileLimits"),
     hasFieldRequirements: form.watch("hasFieldRequirements"),
@@ -116,8 +116,8 @@ export function CreateReverseShareModal({
     allFileTypes: form.watch("allFileTypes"),
   };
 
-  const buildPayload = (formData: CreateReverseShareFormData): CreateReverseShareBody => {
-    const payload: CreateReverseShareBody = {
+  const buildPayload = (formData: 创建Reverse分享FormData): 创建Reverse分享Body => {
+    const payload: 创建Reverse分享Body = {
       name: formData.name,
       pageLayout: formData.pageLayout || "DEFAULT",
       nameFieldRequired: formData.nameFieldRequired,
@@ -132,7 +132,7 @@ export function CreateReverseShareModal({
       payload.expiration = new Date(formData.expiration).toISOString();
     }
 
-    if (formData.isPasswordProtected && formData.password?.trim()) {
+    if (formData.is密码Protected && formData.password?.trim()) {
       payload.password = formData.password.trim();
     }
 
@@ -156,22 +156,22 @@ export function CreateReverseShareModal({
     return payload;
   };
 
-  const handleSubmit = async (formData: CreateReverseShareFormData) => {
+  const handle提交 = async (formData: 创建Reverse分享FormData) => {
     try {
       const payload = buildPayload(formData);
-      await onCreateReverseShare(payload);
+      await on创建Reverse分享(payload);
       form.reset();
     } catch {
       // Error handling is managed by the hook
     }
   };
 
-  const handleClose = () => {
+  const handle关闭 = () => {
     form.reset();
-    onClose();
+    on关闭();
   };
 
-  const toggleSection = (sectionKey: keyof CreateReverseShareFormData, resetFields?: string[]) => {
+  const toggleSection = (sectionKey: keyof 创建Reverse分享FormData, resetFields?: string[]) => {
     return () => {
       const currentValue = form.getValues(sectionKey) as boolean;
       const newValue = !currentValue;
@@ -179,19 +179,19 @@ export function CreateReverseShareModal({
 
       if (!newValue && resetFields) {
         resetFields.forEach((field) => {
-          form.setValue(field as keyof CreateReverseShareFormData, "" as any);
+          form.setValue(field as keyof 创建Reverse分享FormData, "" as any);
         });
       }
     };
   };
 
   const renderSectionToggle = (isExpanded: boolean, icon: React.ReactNode, label: string, onToggle: () => void) => (
-    <div className="flex items-center gap-1">
-      <Label className="flex items-center gap-2">
+    <div class名称="flex items-center gap-1">
+      <Label class名称="flex items-center gap-2">
         {icon}
         {label}
       </Label>
-      <Button type="button" variant="ghost" size="icon" className="h-6 w-6" onClick={onToggle}>
+      <Button type="button" variant="ghost" size="icon" class名称="h-6 w-6" onClick={onToggle}>
         {isExpanded ? <IconChevronUp size={ICON_SIZES.small} /> : <IconChevronDown size={ICON_SIZES.small} />}
       </Button>
     </div>
@@ -203,39 +203,39 @@ export function CreateReverseShareModal({
     onCheckedChange: (checked: boolean) => void,
     label: string
   ) => (
-    <div className="flex items-center gap-2">
+    <div class名称="flex items-center gap-2">
       <Checkbox id={id} checked={checked} onCheckedChange={onCheckedChange} />
-      <label htmlFor={id} className="text-sm text-muted-foreground cursor-pointer">
+      <label htmlFor={id} class名称="text-sm text-muted-foreground cursor-pointer">
         {label}
       </label>
     </div>
   );
 
   return (
-    <Dialog open={isOpen} onOpenChange={handleClose}>
-      <DialogContent className={`${DIALOG_CONFIG.maxWidth} ${DIALOG_CONFIG.maxHeight} overflow-hidden`}>
+    <Dialog open={isOpen} onOpenChange={handle关闭}>
+      <DialogContent class名称={`${DIALOG_CONFIG.maxWidth} ${DIALOG_CONFIG.maxHeight} overflow-hidden`}>
         <DialogHeader>
-          <DialogTitle className="flex items-center gap-2">
-            <IconUpload size={ICON_SIZES.large} />
-            {t("reverseShares.modals.create.title")}
+          <DialogTitle class名称="flex items-center gap-2">
+            <Icon上传 size={ICON_SIZES.large} />
+            {t("reverse分享s.modals.create.title")}
           </DialogTitle>
-          <DialogDescription>{t("reverseShares.modals.create.description")}</DialogDescription>
+          <Dialog描述>{t("reverse分享s.modals.create.description")}</Dialog描述>
         </DialogHeader>
 
-        <div className={`overflow-y-auto ${DIALOG_CONFIG.contentMaxHeight} py-2`}>
+        <div class名称={`overflow-y-auto ${DIALOG_CONFIG.contentMaxHeight} py-2`}>
           <Form {...form}>
-            <form onSubmit={form.handleSubmit(handleSubmit)} className="space-y-6">
+            <form on提交={form.handle提交(handle提交)} class名称="space-y-6">
               {/* Basic Information */}
-              <div className="space-y-4">
+              <div class名称="space-y-4">
                 <FormField
                   control={form.control}
                   name="name"
                   rules={{ required: t("validation.nameRequired") }}
                   render={({ field }) => (
                     <FormItem>
-                      <FormLabel>{t("reverseShares.form.name.label")}</FormLabel>
+                      <FormLabel>{t("reverse分享s.form.name.label")}</FormLabel>
                       <FormControl>
-                        <Input placeholder={t("reverseShares.form.name.placeholder")} {...field} />
+                        <Input placeholder={t("reverse分享s.form.name.placeholder")} {...field} />
                       </FormControl>
                       <FormMessage />
                     </FormItem>
@@ -247,11 +247,11 @@ export function CreateReverseShareModal({
                   name="description"
                   render={({ field }) => (
                     <FormItem>
-                      <FormLabel>{t("reverseShares.form.description.label")}</FormLabel>
+                      <FormLabel>{t("reverse分享s.form.description.label")}</FormLabel>
                       <FormControl>
-                        <Textarea placeholder={t("reverseShares.form.description.placeholder")} rows={3} {...field} />
+                        <Textarea placeholder={t("reverse分享s.form.description.placeholder")} rows={3} {...field} />
                       </FormControl>
-                      <FormDescription>{t("reverseShares.form.description.description")}</FormDescription>
+                      <Form描述>{t("reverse分享s.form.description.description")}</Form描述>
                       <FormMessage />
                     </FormItem>
                   )}
@@ -262,24 +262,24 @@ export function CreateReverseShareModal({
                   name="pageLayout"
                   render={({ field }) => (
                     <FormItem>
-                      <FormLabel className="flex items-center gap-2">
-                        <IconSettings size={ICON_SIZES.medium} />
-                        {t("reverseShares.form.pageLayout.label")}
+                      <FormLabel class名称="flex items-center gap-2">
+                        <Icon设置 size={ICON_SIZES.medium} />
+                        {t("reverse分享s.form.pageLayout.label")}
                       </FormLabel>
                       <Select onValueChange={field.onChange} defaultValue={field.value}>
                         <FormControl>
                           <SelectTrigger>
-                            <SelectValue placeholder={t("reverseShares.form.pageLayout.placeholder")} />
+                            <SelectValue placeholder={t("reverse分享s.form.pageLayout.placeholder")} />
                           </SelectTrigger>
                         </FormControl>
                         <SelectContent>
-                          <SelectItem value="DEFAULT">{t("reverseShares.form.pageLayout.options.default")}</SelectItem>
+                          <SelectItem value="DEFAULT">{t("reverse分享s.form.pageLayout.options.default")}</SelectItem>
                           <SelectItem value="WETRANSFER">
-                            {t("reverseShares.form.pageLayout.options.wetransfer")}
+                            {t("reverse分享s.form.pageLayout.options.wetransfer")}
                           </SelectItem>
                         </SelectContent>
                       </Select>
-                      <FormDescription>{t("reverseShares.form.pageLayout.description")}</FormDescription>
+                      <Form描述>{t("reverse分享s.form.pageLayout.description")}</Form描述>
                       <FormMessage />
                     </FormItem>
                   )}
@@ -288,12 +288,12 @@ export function CreateReverseShareModal({
 
               <Separator />
 
-              {/* Expiration Settings */}
-              <div className="space-y-4">
+              {/* Expiration 设置 */}
+              <div class名称="space-y-4">
                 {renderSectionToggle(
                   watchedValues.hasExpiration,
                   <IconCalendar size={ICON_SIZES.medium} />,
-                  t("reverseShares.labels.configureExpiration"),
+                  t("reverse分享s.labels.configureExpiration"),
                   toggleSection("hasExpiration")
                 )}
 
@@ -303,11 +303,11 @@ export function CreateReverseShareModal({
                     name="expiration"
                     render={({ field }) => (
                       <FormItem>
-                        <FormLabel>{t("reverseShares.form.expiration.label")}</FormLabel>
+                        <FormLabel>{t("reverse分享s.form.expiration.label")}</FormLabel>
                         <FormControl>
                           <Input type="datetime-local" {...field} />
                         </FormControl>
-                        <FormDescription>{t("reverseShares.form.expiration.description")}</FormDescription>
+                        <Form描述>{t("reverse分享s.form.expiration.description")}</Form描述>
                         <FormMessage />
                       </FormItem>
                     )}
@@ -317,33 +317,33 @@ export function CreateReverseShareModal({
 
               <Separator />
 
-              {/* Password Protection */}
-              <div className="space-y-4">
+              {/* 密码 Protection */}
+              <div class名称="space-y-4">
                 {renderSectionToggle(
-                  watchedValues.isPasswordProtected,
+                  watchedValues.is密码Protected,
                   <IconLock size={ICON_SIZES.medium} />,
-                  t("reverseShares.labels.protectWithPassword"),
-                  toggleSection("isPasswordProtected", ["password"])
+                  t("reverse分享s.labels.protectWith密码"),
+                  toggleSection("is密码Protected", ["password"])
                 )}
 
-                {watchedValues.isPasswordProtected && (
+                {watchedValues.is密码Protected && (
                   <FormField
                     control={form.control}
                     name="password"
                     rules={{
-                      required: watchedValues.isPasswordProtected ? t("validation.passwordRequired") : false,
+                      required: watchedValues.is密码Protected ? t("validation.passwordRequired") : false,
                     }}
                     render={({ field }) => (
                       <FormItem>
-                        <FormLabel>{t("reverseShares.form.password.label")}</FormLabel>
+                        <FormLabel>{t("reverse分享s.form.password.label")}</FormLabel>
                         <FormControl>
                           <Input
                             type="password"
-                            placeholder={t("reverseShares.form.password.placeholder")}
+                            placeholder={t("reverse分享s.form.password.placeholder")}
                             {...field}
                           />
                         </FormControl>
-                        <FormDescription>{t("reverseShares.form.password.description")}</FormDescription>
+                        <Form描述>{t("reverse分享s.form.password.description")}</Form描述>
                         <FormMessage />
                       </FormItem>
                     )}
@@ -354,26 +354,26 @@ export function CreateReverseShareModal({
               <Separator />
 
               {/* File Limits */}
-              <div className="space-y-4">
+              <div class名称="space-y-4">
                 {renderSectionToggle(
                   watchedValues.hasFileLimits,
                   <IconFile size={ICON_SIZES.medium} />,
-                  t("reverseShares.labels.configureLimits"),
+                  t("reverse分享s.labels.configureLimits"),
                   toggleSection("hasFileLimits", ["maxFiles", "maxFileSize", "allowedFileTypes"])
                 )}
 
                 {watchedValues.hasFileLimits && (
-                  <div className="space-y-4">
+                  <div class名称="space-y-4">
                     <FormField
                       control={form.control}
                       name="maxFiles"
                       render={({ field }) => (
                         <FormItem>
-                          <FormLabel className="flex items-center gap-2">
+                          <FormLabel class名称="flex items-center gap-2">
                             <IconEye size={ICON_SIZES.medium} />
-                            {t("reverseShares.form.maxFiles.label")}
+                            {t("reverse分享s.form.maxFiles.label")}
                           </FormLabel>
-                          <div className="space-y-3">
+                          <div class名称="space-y-3">
                             {renderCheckboxOption(
                               "no-files-limit-create",
                               watchedValues.noFilesLimit,
@@ -381,22 +381,22 @@ export function CreateReverseShareModal({
                                 form.setValue("noFilesLimit", !!checked);
                                 if (checked) field.onChange("0");
                               },
-                              t("reverseShares.form.maxFiles.noLimit")
+                              t("reverse分享s.form.maxFiles.noLimit")
                             )}
                             {!watchedValues.noFilesLimit && (
                               <FormControl>
                                 <Input
                                   type="number"
                                   min="1"
-                                  placeholder={t("reverseShares.form.maxFiles.placeholder")}
+                                  placeholder={t("reverse分享s.form.maxFiles.placeholder")}
                                   {...field}
                                 />
                               </FormControl>
                             )}
                           </div>
-                          <FormDescription className="text-xs">
-                            {t("reverseShares.form.maxFiles.description")}
-                          </FormDescription>
+                          <Form描述 class名称="text-xs">
+                            {t("reverse分享s.form.maxFiles.description")}
+                          </Form描述>
                           <FormMessage />
                         </FormItem>
                       )}
@@ -407,11 +407,11 @@ export function CreateReverseShareModal({
                       name="maxFileSize"
                       render={({ field }) => (
                         <FormItem>
-                          <FormLabel className="flex items-center gap-2">
+                          <FormLabel class名称="flex items-center gap-2">
                             <IconFiles size={ICON_SIZES.medium} />
-                            {t("reverseShares.form.maxFileSize.label")}
+                            {t("reverse分享s.form.maxFileSize.label")}
                           </FormLabel>
-                          <div className="space-y-3">
+                          <div class名称="space-y-3">
                             {renderCheckboxOption(
                               "no-size-limit-create",
                               watchedValues.noSizeLimit,
@@ -419,21 +419,21 @@ export function CreateReverseShareModal({
                                 form.setValue("noSizeLimit", !!checked);
                                 if (checked) field.onChange("0");
                               },
-                              t("reverseShares.form.maxFileSize.noLimit")
+                              t("reverse分享s.form.maxFileSize.noLimit")
                             )}
                             {!watchedValues.noSizeLimit && (
                               <FormControl>
                                 <FileSizeInput
                                   value={field.value || ""}
                                   onChange={field.onChange}
-                                  placeholder={t("reverseShares.form.maxFileSize.placeholder")}
+                                  placeholder={t("reverse分享s.form.maxFileSize.placeholder")}
                                 />
                               </FormControl>
                             )}
                           </div>
-                          <FormDescription className="text-xs">
-                            {t("reverseShares.form.maxFileSize.description")}
-                          </FormDescription>
+                          <Form描述 class名称="text-xs">
+                            {t("reverse分享s.form.maxFileSize.description")}
+                          </Form描述>
                           <FormMessage />
                         </FormItem>
                       )}
@@ -444,8 +444,8 @@ export function CreateReverseShareModal({
                       name="allowedFileTypes"
                       render={({ field }) => (
                         <FormItem>
-                          <FormLabel>{t("reverseShares.form.allowedFileTypes.label")}</FormLabel>
-                          <div className="space-y-3">
+                          <FormLabel>{t("reverse分享s.form.allowedFileTypes.label")}</FormLabel>
+                          <div class名称="space-y-3">
                             {renderCheckboxOption(
                               "all-file-types-create",
                               watchedValues.allFileTypes,
@@ -453,7 +453,7 @@ export function CreateReverseShareModal({
                                 form.setValue("allFileTypes", !!checked);
                                 if (checked) field.onChange("");
                               },
-                              t("reverseShares.form.allowedFileTypes.allTypes")
+                              t("reverse分享s.form.allowedFileTypes.allTypes")
                             )}
                             {!watchedValues.allFileTypes && (
                               <FormControl>
@@ -465,9 +465,9 @@ export function CreateReverseShareModal({
                               </FormControl>
                             )}
                           </div>
-                          <FormDescription className="text-xs">
-                            {t("reverseShares.form.allowedFileTypes.description")}
-                          </FormDescription>
+                          <Form描述 class名称="text-xs">
+                            {t("reverse分享s.form.allowedFileTypes.description")}
+                          </Form描述>
                           <FormMessage />
                         </FormItem>
                       )}
@@ -479,49 +479,49 @@ export function CreateReverseShareModal({
               <Separator />
 
               {/* Field Requirements */}
-              <div className="space-y-4">
+              <div class名称="space-y-4">
                 {renderSectionToggle(
                   watchedValues.hasFieldRequirements,
                   <IconUser size={ICON_SIZES.medium} />,
-                  t("reverseShares.form.fieldRequirements.title"),
+                  t("reverse分享s.form.fieldRequirements.title"),
                   toggleSection("hasFieldRequirements")
                 )}
 
                 {watchedValues.hasFieldRequirements && (
-                  <div className="bg-gray-50 dark:bg-gray-800/50 rounded-lg p-4 space-y-4">
-                    <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                  <div class名称="bg-gray-50 dark:bg-gray-800/50 rounded-lg p-4 space-y-4">
+                    <div class名称="grid grid-cols-1 md:grid-cols-2 gap-4">
                       <FormField
                         control={form.control}
                         name="nameFieldRequired"
                         render={({ field }) => (
                           <FormItem>
-                            <FormLabel className="flex items-center gap-2 font-medium">
+                            <FormLabel class名称="flex items-center gap-2 font-medium">
                               <IconUser size={ICON_SIZES.small} />
-                              {t("reverseShares.form.nameFieldRequired.label")}
+                              {t("reverse分享s.form.nameFieldRequired.label")}
                             </FormLabel>
                             <Select onValueChange={field.onChange} defaultValue={field.value}>
                               <FormControl>
-                                <SelectTrigger className="bg-white dark:bg-gray-900">
+                                <SelectTrigger class名称="bg-white dark:bg-gray-900">
                                   <SelectValue />
                                 </SelectTrigger>
                               </FormControl>
                               <SelectContent>
                                 <SelectItem value="HIDDEN">
-                                  <div className="flex items-center gap-2">
-                                    <div className="w-2 h-2 rounded-full bg-gray-400" />
-                                    {t("reverseShares.labels.fieldOptions.hidden")}
+                                  <div class名称="flex items-center gap-2">
+                                    <div class名称="w-2 h-2 rounded-full bg-gray-400" />
+                                    {t("reverse分享s.labels.fieldOptions.hidden")}
                                   </div>
                                 </SelectItem>
                                 <SelectItem value="OPTIONAL">
-                                  <div className="flex items-center gap-2">
-                                    <div className="w-2 h-2 rounded-full bg-blue-500" />
-                                    {t("reverseShares.labels.fieldOptions.optional")}
+                                  <div class名称="flex items-center gap-2">
+                                    <div class名称="w-2 h-2 rounded-full bg-blue-500" />
+                                    {t("reverse分享s.labels.fieldOptions.optional")}
                                   </div>
                                 </SelectItem>
                                 <SelectItem value="REQUIRED">
-                                  <div className="flex items-center gap-2">
-                                    <div className="w-2 h-2 rounded-full bg-red-500" />
-                                    {t("reverseShares.labels.fieldOptions.required")}
+                                  <div class名称="flex items-center gap-2">
+                                    <div class名称="w-2 h-2 rounded-full bg-red-500" />
+                                    {t("reverse分享s.labels.fieldOptions.required")}
                                   </div>
                                 </SelectItem>
                               </SelectContent>
@@ -536,33 +536,33 @@ export function CreateReverseShareModal({
                         name="emailFieldRequired"
                         render={({ field }) => (
                           <FormItem>
-                            <FormLabel className="flex items-center gap-2 font-medium">
+                            <FormLabel class名称="flex items-center gap-2 font-medium">
                               <IconUser size={ICON_SIZES.small} />
-                              {t("reverseShares.form.emailFieldRequired.label")}
+                              {t("reverse分享s.form.emailFieldRequired.label")}
                             </FormLabel>
                             <Select onValueChange={field.onChange} defaultValue={field.value}>
                               <FormControl>
-                                <SelectTrigger className="bg-white dark:bg-gray-900">
+                                <SelectTrigger class名称="bg-white dark:bg-gray-900">
                                   <SelectValue />
                                 </SelectTrigger>
                               </FormControl>
                               <SelectContent>
                                 <SelectItem value="HIDDEN">
-                                  <div className="flex items-center gap-2">
-                                    <div className="w-2 h-2 rounded-full bg-gray-400" />
-                                    {t("reverseShares.labels.fieldOptions.hidden")}
+                                  <div class名称="flex items-center gap-2">
+                                    <div class名称="w-2 h-2 rounded-full bg-gray-400" />
+                                    {t("reverse分享s.labels.fieldOptions.hidden")}
                                   </div>
                                 </SelectItem>
                                 <SelectItem value="OPTIONAL">
-                                  <div className="flex items-center gap-2">
-                                    <div className="w-2 h-2 rounded-full bg-blue-500" />
-                                    {t("reverseShares.labels.fieldOptions.optional")}
+                                  <div class名称="flex items-center gap-2">
+                                    <div class名称="w-2 h-2 rounded-full bg-blue-500" />
+                                    {t("reverse分享s.labels.fieldOptions.optional")}
                                   </div>
                                 </SelectItem>
                                 <SelectItem value="REQUIRED">
-                                  <div className="flex items-center gap-2">
-                                    <div className="w-2 h-2 rounded-full bg-red-500" />
-                                    {t("reverseShares.labels.fieldOptions.required")}
+                                  <div class名称="flex items-center gap-2">
+                                    <div class名称="w-2 h-2 rounded-full bg-red-500" />
+                                    {t("reverse分享s.labels.fieldOptions.required")}
                                   </div>
                                 </SelectItem>
                               </SelectContent>
@@ -573,12 +573,12 @@ export function CreateReverseShareModal({
                       />
                     </div>
 
-                    <div className="text-xs text-muted-foreground bg-blue-50 dark:bg-blue-950/20 p-3 rounded-md border border-blue-200 dark:border-blue-800">
-                      <div className="flex items-start gap-2">
-                        <IconSettings size={12} className="mt-0.5 text-blue-600 dark:text-blue-400" />
-                        <div className="space-y-1">
-                          <p className="font-medium text-blue-900 dark:text-blue-100">Field Configuration:</p>
-                          <ul className="space-y-0.5 text-blue-800 dark:text-blue-200">
+                    <div class名称="text-xs text-muted-foreground bg-blue-50 dark:bg-blue-950/20 p-3 rounded-md border border-blue-200 dark:border-blue-800">
+                      <div class名称="flex items-start gap-2">
+                        <Icon设置 size={12} class名称="mt-0.5 text-blue-600 dark:text-blue-400" />
+                        <div class名称="space-y-1">
+                          <p class名称="font-medium text-blue-900 dark:text-blue-100">Field Configuration:</p>
+                          <ul class名称="space-y-0.5 text-blue-800 dark:text-blue-200">
                             <li>
                               • <strong>Hidden:</strong> Field won't appear in the upload form
                             </li>
@@ -596,18 +596,18 @@ export function CreateReverseShareModal({
                 )}
               </div>
 
-              <DialogFooter className="gap-2">
-                <Button type="button" variant="outline" onClick={handleClose} disabled={isCreating}>
+              <DialogFooter class名称="gap-2">
+                <Button type="button" variant="outline" onClick={handle关闭} disabled={isCreating}>
                   {t("common.cancel")}
                 </Button>
                 <Button type="submit" disabled={isCreating}>
                   {isCreating ? (
-                    <div className="flex items-center gap-2">
-                      <div className="animate-spin">⠋</div>
+                    <div class名称="flex items-center gap-2">
+                      <div class名称="animate-spin">⠋</div>
                       {t("common.creating")}
                     </div>
                   ) : (
-                    t("reverseShares.form.submit")
+                    t("reverse分享s.form.submit")
                   )}
                 </Button>
               </DialogFooter>

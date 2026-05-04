@@ -13,6 +13,6 @@ export async function generateMetadata(): Promise<Metadata> {
   };
 }
 
-export default function ReverseSharesLayout({ children }: LayoutProps) {
+export default function Reverse分享sLayout({ children }: LayoutProps) {
   return <>{children}</>;
 }

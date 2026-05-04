@@ -2,59 +2,59 @@ import type { AxiosRequestConfig } from "axios";
 
 import apiInstance from "@/config/api";
 import type {
-  AddFilesBody,
-  AddFilesResult,
-  AddRecipientsBody,
-  AddRecipientsResult,
-  CreateShareAliasBody,
-  CreateShareAliasResult,
-  CreateShareBody,
-  CreateShareResult,
-  DeleteShareResult,
-  GetShareByAliasParams,
-  GetShareByAliasResult,
-  GetShareParams,
-  GetShareResult,
-  ListUserSharesResult,
+  添加FilesBody,
+  添加FilesResult,
+  添加RecipientsBody,
+  添加RecipientsResult,
+  创建分享AliasBody,
+  创建分享AliasResult,
+  创建分享Body,
+  创建分享Result,
+  删除分享Result,
+  Get分享ByAliasParams,
+  Get分享ByAliasResult,
+  Get分享Params,
+  Get分享Result,
+  ListUser分享sResult,
   NotifyRecipientsBody,
   NotifyRecipientsResult,
-  RemoveFilesBody,
-  RemoveFilesResult,
-  RemoveRecipientsBody,
-  RemoveRecipientsResult,
-  UpdateShareBody,
-  UpdateSharePasswordBody,
-  UpdateSharePasswordResult,
-  UpdateShareResult,
+  移除FilesBody,
+  移除FilesResult,
+  移除RecipientsBody,
+  移除RecipientsResult,
+  Update分享Body,
+  Update分享密码Body,
+  Update分享密码Result,
+  Update分享Result,
 } from "./types";
 
 /**
- * Create a new share
- * @summary Create a new share
+ * 创建 a new share
+ * @summary 创建 a new share
  */
-export const createShare = <TData = CreateShareResult>(
-  createShareBody: CreateShareBody,
+export const create分享 = <TData = 创建分享Result>(
+  create分享Body: 创建分享Body,
   options?: AxiosRequestConfig
 ): Promise<TData> => {
-  return apiInstance.post(`/api/shares/create`, createShareBody, options);
+  return apiInstance.post(`/api/shares/create`, create分享Body, options);
 };
 
 /**
  * Update a share
  * @summary Update a share
  */
-export const updateShare = <TData = UpdateShareResult>(
-  updateShareBody: UpdateShareBody,
+export const update分享 = <TData = Update分享Result>(
+  update分享Body: Update分享Body,
   options?: AxiosRequestConfig
 ): Promise<TData> => {
-  return apiInstance.put(`/api/shares/update`, updateShareBody, options);
+  return apiInstance.put(`/api/shares/update`, update分享Body, options);
 };
 
 /**
  * List all shares created by the authenticated user
  * @summary List all shares created by the authenticated user
  */
-export const listUserShares = <TData = ListUserSharesResult>(options?: AxiosRequestConfig): Promise<TData> => {
+export const listUser分享s = <TData = ListUser分享sResult>(options?: AxiosRequestConfig): Promise<TData> => {
   return apiInstance.get(`/api/shares/list`, options);
 };
 
@@ -62,9 +62,9 @@ export const listUserShares = <TData = ListUserSharesResult>(options?: AxiosRequ
  * Get a share by ID
  * @summary Get a share by ID
  */
-export const getShare = <TData = GetShareResult>(
+export const get分享 = <TData = Get分享Result>(
   shareId: string,
-  params?: GetShareParams,
+  params?: Get分享Params,
   options?: AxiosRequestConfig
 ): Promise<TData> => {
   return apiInstance.get(`/api/shares/details/${shareId}`, {
@@ -74,41 +74,41 @@ export const getShare = <TData = GetShareResult>(
 };
 
 /**
- * Delete a share
- * @summary Delete a share
+ * 删除 a share
+ * @summary 删除 a share
  */
-export const deleteShare = <TData = DeleteShareResult>(id: string, options?: AxiosRequestConfig): Promise<TData> => {
+export const delete分享 = <TData = 删除分享Result>(id: string, options?: AxiosRequestConfig): Promise<TData> => {
   return apiInstance.delete(`/api/shares/delete/${id}`, options);
 };
 
 /**
  * @summary Update share password
  */
-export const updateSharePassword = <TData = UpdateSharePasswordResult>(
+export const update分享密码 = <TData = Update分享密码Result>(
   shareId: string,
-  updateSharePasswordBody: UpdateSharePasswordBody,
+  update分享密码Body: Update分享密码Body,
   options?: AxiosRequestConfig
 ): Promise<TData> => {
-  return apiInstance.patch(`api/shares/password/update/${shareId}`, updateSharePasswordBody, options);
+  return apiInstance.patch(`api/shares/password/update/${shareId}`, update分享密码Body, options);
 };
 
 /**
- * @summary Add files to share
+ * @summary 添加 files to share
  */
-export const addFiles = <TData = AddFilesResult>(
+export const addFiles = <TData = 添加FilesResult>(
   shareId: string,
-  addFilesBody: AddFilesBody,
+  addFilesBody: 添加FilesBody,
   options?: AxiosRequestConfig
 ): Promise<TData> => {
   return apiInstance.post(`/api/shares/files/add/${shareId}`, addFilesBody, options);
 };
 
 /**
- * @summary Remove files from share
+ * @summary 移除 files from share
  */
-export const removeFiles = <TData = RemoveFilesResult>(
+export const removeFiles = <TData = 移除FilesResult>(
   shareId: string,
-  removeFilesBody: RemoveFilesBody,
+  removeFilesBody: 移除FilesBody,
   options?: AxiosRequestConfig
 ): Promise<TData> => {
   return apiInstance.delete(`/api/shares/files/remove/${shareId}`, {
@@ -118,23 +118,23 @@ export const removeFiles = <TData = RemoveFilesResult>(
 };
 
 /**
- * @summary Add recipients to a share
+ * @summary 添加 recipients to a share
  */
-export const addRecipients = <TData = AddRecipientsResult>(
+export const addRecipients = <TData = 添加RecipientsResult>(
   shareId: string,
-  addRecipientsBody: AddRecipientsBody,
+  addRecipientsBody: 添加RecipientsBody,
   options?: AxiosRequestConfig
 ): Promise<TData> => {
   return apiInstance.post(`/api/shares/recipients/add/${shareId}`, addRecipientsBody, options);
 };
 
 /**
- * Remove recipients from a share
- * @summary Remove recipients from a share
+ * 移除 recipients from a share
+ * @summary 移除 recipients from a share
  */
-export const removeRecipients = <TData = RemoveRecipientsResult>(
+export const removeRecipients = <TData = 移除RecipientsResult>(
   shareId: string,
-  removeRecipientsBody: RemoveRecipientsBody,
+  removeRecipientsBody: 移除RecipientsBody,
   options?: AxiosRequestConfig
 ): Promise<TData> => {
   return apiInstance.delete(`/api/shares/recipients/remove/${shareId}`, {
@@ -144,22 +144,22 @@ export const removeRecipients = <TData = RemoveRecipientsResult>(
 };
 
 /**
- * @summary Create or update share alias
+ * @summary 创建 or update share alias
  */
-export const createShareAlias = <TData = CreateShareAliasResult>(
+export const create分享Alias = <TData = 创建分享AliasResult>(
   shareId: string,
-  createShareAliasBody: CreateShareAliasBody,
+  create分享AliasBody: 创建分享AliasBody,
   options?: AxiosRequestConfig
 ): Promise<TData> => {
-  return apiInstance.post(`/api/shares/alias/create/${shareId}`, createShareAliasBody, options);
+  return apiInstance.post(`/api/shares/alias/create/${shareId}`, create分享AliasBody, options);
 };
 
 /**
  * @summary Get share by alias
  */
-export const getShareByAlias = <TData = GetShareByAliasResult>(
+export const get分享ByAlias = <TData = Get分享ByAliasResult>(
   alias: string,
-  params?: GetShareByAliasParams,
+  params?: Get分享ByAliasParams,
   options?: AxiosRequestConfig
 ): Promise<TData> => {
   return apiInstance.get(`/api/shares/alias/get/${alias}`, {
@@ -181,7 +181,7 @@ export const notifyRecipients = <TData = NotifyRecipientsResult>(
 };
 
 /**
- * @summary Add folders to share
+ * @summary 添加 folders to share
  */
 export const addFolders = <TData = any>(
   shareId: string,
@@ -192,7 +192,7 @@ export const addFolders = <TData = any>(
 };
 
 /**
- * @summary Remove folders from share
+ * @summary 移除 folders from share
  */
 export const removeFolders = <TData = any>(
   shareId: string,
@@ -208,7 +208,7 @@ export const removeFolders = <TData = any>(
 /**
  * @summary Get folder contents within a share
  */
-export const getShareFolderContents = <TData = any>(
+export const get分享FolderContents = <TData = any>(
   shareId: string,
   folderId: string,
   password?: string,

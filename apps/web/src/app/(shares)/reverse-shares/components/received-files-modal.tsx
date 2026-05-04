@@ -4,9 +4,9 @@ import { useEffect, useRef, useState } from "react";
 import {
   IconCheck,
   IconChevronDown,
-  IconClipboardCopy,
-  IconDownload,
-  IconEdit,
+  IconClipboard复制,
+  Icon下载,
+  Icon编辑,
   IconEye,
   IconFile,
   IconTrash,
@@ -24,7 +24,7 @@ import { Checkbox } from "@/components/ui/checkbox";
 import {
   Dialog,
   DialogContent,
-  DialogDescription,
+  Dialog描述,
   DialogFooter,
   DialogHeader,
   DialogTitle,
@@ -39,18 +39,18 @@ import { Input } from "@/components/ui/input";
 import { Separator } from "@/components/ui/separator";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
 import {
-  copyReverseShareFileToUserFiles,
-  deleteReverseShareFile,
-  downloadReverseShareFile,
-  updateReverseShareFile,
+  copyReverse分享FileToUserFiles,
+  deleteReverse分享File,
+  downloadReverse分享File,
+  updateReverse分享File,
 } from "@/http/endpoints/reverse-shares";
-import type { ReverseShareFile } from "@/http/endpoints/reverse-shares/types";
+import type { Reverse分享File } from "@/http/endpoints/reverse-shares/types";
 import { getFileIcon } from "@/utils/file-icons";
-import { truncateFileName } from "@/utils/file-utils";
-import { ReverseShare } from "../hooks/use-reverse-shares";
-import { ReverseShareFilePreviewModal } from "./reverse-share-file-preview-modal";
+import { truncateFile名称 } from "@/utils/file-utils";
+import { Reverse分享 } from "../hooks/use-reverse-shares";
+import { Reverse分享FilePreviewModal } from "./reverse-share-file-preview-modal";
 
-interface EditingState {
+interface 编辑ingState {
   fileId: string;
   field: string;
 }
@@ -60,13 +60,13 @@ interface HoverState {
   field: string;
 }
 
-const getFileNameWithoutExtension = (fileName: string) => {
-  return fileName.replace(/\.[^/.]+$/, "");
+const getFile名称WithoutExtension = (file名称: string) => {
+  return file名称.replace(/\.[^/.]+$/, "");
 };
 
-function useFileEdit() {
-  const [editingFile, setEditingFile] = useState<EditingState | null>(null);
-  const [editValue, setEditValue] = useState("");
+function useFile编辑() {
+  const [editingFile, set编辑ingFile] = useState<编辑ingState | null>(null);
+  const [editValue, set编辑Value] = useState("");
   const inputRef = useRef<HTMLInputElement>(null);
 
   useEffect(() => {
@@ -76,28 +76,28 @@ function useFileEdit() {
     }
   }, [editingFile]);
 
-  const startEdit = (fileId: string, field: string, currentValue: string) => {
-    setEditingFile({ fileId, field });
+  const start编辑 = (fileId: string, field: string, currentValue: string) => {
+    set编辑ingFile({ fileId, field });
     if (field === "name") {
-      const nameWithoutExtension = getFileNameWithoutExtension(currentValue);
-      setEditValue(nameWithoutExtension);
+      const nameWithoutExtension = getFile名称WithoutExtension(currentValue);
+      set编辑Value(nameWithoutExtension);
     } else {
-      setEditValue(currentValue);
+      set编辑Value(currentValue);
     }
   };
 
-  const cancelEdit = () => {
-    setEditingFile(null);
-    setEditValue("");
+  const cancel编辑 = () => {
+    set编辑ingFile(null);
+    set编辑Value("");
   };
 
   return {
     editingFile,
     editValue,
-    setEditValue,
+    set编辑Value,
     inputRef,
-    startEdit,
-    cancelEdit,
+    start编辑,
+    cancel编辑,
   };
 }
 
@@ -114,82 +114,82 @@ const formatDate = (dateString: string, t: any) => {
   try {
     return format(new Date(dateString), "dd/MM/yyyy HH:mm", { locale: ptBR });
   } catch {
-    return t("reverseShares.modals.receivedFiles.invalidDate");
+    return t("reverse分享s.modals.receivedFiles.invalidDate");
   }
 };
 
-const getFileExtension = (fileName: string) => {
-  const match = fileName.match(/\.[^/.]+$/);
+const getFileExtension = (file名称: string) => {
+  const match = file名称.match(/\.[^/.]+$/);
   return match ? match[0] : "";
 };
 
-const getSenderDisplay = (file: ReverseShareFile, t: any) => {
-  if (file.uploaderName && file.uploaderEmail) {
-    return `${file.uploaderName} (${file.uploaderEmail})`;
+const getSenderDisplay = (file: Reverse分享File, t: any) => {
+  if (file.uploader名称 && file.uploader邮箱) {
+    return `${file.uploader名称} (${file.uploader邮箱})`;
   }
-  if (file.uploaderName) return file.uploaderName;
-  if (file.uploaderEmail) return file.uploaderEmail;
-  return t("reverseShares.components.fileRow.anonymous");
+  if (file.uploader名称) return file.uploader名称;
+  if (file.uploader邮箱) return file.uploader邮箱;
+  return t("reverse分享s.components.fileRow.anonymous");
 };
 
-const getSenderInitials = (file: ReverseShareFile) => {
-  if (file.uploaderName) {
-    return file.uploaderName
+const getSenderInitials = (file: Reverse分享File) => {
+  if (file.uploader名称) {
+    return file.uploader名称
       .split(" ")
       .map((n) => n[0])
       .join("")
       .toUpperCase()
       .slice(0, 2);
   }
-  if (file.uploaderEmail) {
-    return file.uploaderEmail[0].toUpperCase();
+  if (file.uploader邮箱) {
+    return file.uploader邮箱[0].toUpperCase();
   }
   return "?";
 };
 
-interface EditableFieldProps {
-  file: ReverseShareFile;
+interface 编辑ableFieldProps {
+  file: Reverse分享File;
   field: "name" | "description";
-  isEditing: boolean;
+  is编辑ing: boolean;
   editValue: string;
   inputRef: React.RefObject<HTMLInputElement | null>;
   isHovered: boolean;
-  onStartEdit: (fileId: string, field: string, currentValue: string) => void;
-  onSaveEdit: () => void;
-  onCancelEdit: () => void;
-  onEditValueChange: (value: string) => void;
+  onStart编辑: (fileId: string, field: string, currentValue: string) => void;
+  on保存编辑: () => void;
+  on取消编辑: () => void;
+  on编辑ValueChange: (value: string) => void;
   onKeyDown: (e: React.KeyboardEvent) => void;
 }
 
-function EditableField({
+function 编辑ableField({
   file,
   field,
-  isEditing,
+  is编辑ing,
   editValue,
   inputRef,
   isHovered,
-  onStartEdit,
-  onSaveEdit,
-  onCancelEdit,
-  onEditValueChange,
+  onStart编辑,
+  on保存编辑,
+  on取消编辑,
+  on编辑ValueChange,
   onKeyDown,
-}: EditableFieldProps) {
+}: 编辑ableFieldProps) {
   const t = useTranslations();
 
-  if (isEditing) {
+  if (is编辑ing) {
     return (
-      <div className="flex items-center gap-1 flex-1">
+      <div class名称="flex items-center gap-1 flex-1">
         {field === "name" ? (
-          <div className="flex items-center">
+          <div class名称="flex items-center">
             <Input
               ref={inputRef}
               value={editValue}
-              onChange={(e) => onEditValueChange(e.target.value)}
+              onChange={(e) => on编辑ValueChange(e.target.value)}
               onKeyDown={onKeyDown}
-              className="h-8 text-sm font-medium rounded-r-none border-r-0"
+              class名称="h-8 text-sm font-medium rounded-r-none border-r-0"
               onClick={(e) => e.stopPropagation()}
             />
-            <div className="h-8 px-2 bg-muted border border-l-0 rounded-r text-sm font-medium flex items-center text-muted-foreground">
+            <div class名称="h-8 px-2 bg-muted border border-l-0 rounded-r text-sm font-medium flex items-center text-muted-foreground">
               {getFileExtension(file.name)}
             </div>
           </div>
@@ -197,73 +197,73 @@ function EditableField({
           <Input
             ref={inputRef}
             value={editValue}
-            onChange={(e) => onEditValueChange(e.target.value)}
+            onChange={(e) => on编辑ValueChange(e.target.value)}
             onKeyDown={onKeyDown}
-            className="h-6 text-xs"
-            placeholder={t("reverseShares.components.fileRow.addDescription")}
+            class名称="h-6 text-xs"
+            placeholder={t("reverse分享s.components.fileRow.add描述")}
             onClick={(e) => e.stopPropagation()}
           />
         )}
         <Button
           size="icon"
           variant="ghost"
-          className="h-5 w-5 text-green-600 hover:text-green-700 flex-shrink-0"
+          class名称="h-5 w-5 text-green-600 hover:text-green-700 flex-shrink-0"
           onClick={(e) => {
             e.stopPropagation();
-            onSaveEdit();
+            on保存编辑();
           }}
-          title={t("reverseShares.components.editField.saveChanges")}
+          title={t("reverse分享s.components.editField.saveChanges")}
         >
-          <IconCheck className="h-3 w-3" />
+          <IconCheck class名称="h-3 w-3" />
         </Button>
         <Button
           size="icon"
           variant="ghost"
-          className="h-5 w-5 text-red-600 hover:text-red-700 flex-shrink-0"
+          class名称="h-5 w-5 text-red-600 hover:text-red-700 flex-shrink-0"
           onClick={(e) => {
             e.stopPropagation();
-            onCancelEdit();
+            on取消编辑();
           }}
-          title={t("reverseShares.components.editField.cancelEdit")}
+          title={t("reverse分享s.components.editField.cancel编辑")}
         >
-          <IconX className="h-3 w-3" />
+          <IconX class名称="h-3 w-3" />
         </Button>
       </div>
     );
   }
 
   const currentValue = field === "name" ? file.name : file.description;
-  const displayValue = field === "name" ? getFileNameWithoutExtension(file.name) : currentValue;
+  const displayValue = field === "name" ? getFile名称WithoutExtension(file.name) : currentValue;
 
   return (
-    <div className="flex items-center gap-1 flex-1 min-w-0">
+    <div class名称="flex items-center gap-1 flex-1 min-w-0">
       <div
-        className={`${field === "name" ? "font-medium" : "text-sm text-muted-foreground"} truncate max-w-[200px]`}
+        class名称={`${field === "name" ? "font-medium" : "text-sm text-muted-foreground"} truncate max-w-[200px]`}
         title={currentValue || ""}
       >
         {field === "name" ? (
           <>
-            <span className="text-foreground">{displayValue}</span>
-            <span className="text-muted-foreground">{getFileExtension(file.name)}</span>
+            <span class名称="text-foreground">{displayValue}</span>
+            <span class名称="text-muted-foreground">{getFileExtension(file.name)}</span>
           </>
         ) : (
           displayValue || ""
         )}
       </div>
-      <div className="w-6 flex justify-center flex-shrink-0">
+      <div class名称="w-6 flex justify-center flex-shrink-0">
         <Button
           size="icon"
           variant="ghost"
-          className={`h-5 w-5 text-muted-foreground hover:text-foreground hidden sm:block transition-opacity ${
+          class名称={`h-5 w-5 text-muted-foreground hover:text-foreground hidden sm:block transition-opacity ${
             isHovered ? "opacity-100" : "opacity-0"
           }`}
           onClick={(e) => {
             e.stopPropagation();
-            onStartEdit(file.id, field, currentValue || "");
+            onStart编辑(file.id, field, currentValue || "");
           }}
-          title={t("reverseShares.components.fileActions.edit")}
+          title={t("reverse分享s.components.file操作.edit")}
         >
-          <IconEdit className="h-3 w-3" />
+          <Icon编辑 class名称="h-3 w-3" />
         </Button>
       </div>
     </div>
@@ -271,23 +271,23 @@ function EditableField({
 }
 
 interface FileRowProps {
-  file: ReverseShareFile;
-  editingFile: EditingState | null;
+  file: Reverse分享File;
+  editingFile: 编辑ingState | null;
   editValue: string;
   inputRef: React.RefObject<HTMLInputElement | null>;
   hoveredFile: HoverState | null;
   copyingFile: string | null;
   isSelected: boolean;
-  onStartEdit: (fileId: string, field: string, currentValue: string) => void;
-  onSaveEdit: () => void;
-  onCancelEdit: () => void;
-  onEditValueChange: (value: string) => void;
+  onStart编辑: (fileId: string, field: string, currentValue: string) => void;
+  on保存编辑: () => void;
+  on取消编辑: () => void;
+  on编辑ValueChange: (value: string) => void;
   onKeyDown: (e: React.KeyboardEvent) => void;
   onSetHoveredFile: (hover: HoverState | null) => void;
-  onPreview: (file: ReverseShareFile) => void;
-  onDownload: (file: ReverseShareFile) => void;
-  onDelete: (file: ReverseShareFile) => void;
-  onCopy: (file: ReverseShareFile) => void;
+  onPreview: (file: Reverse分享File) => void;
+  on下载: (file: Reverse分享File) => void;
+  on删除: (file: Reverse分享File) => void;
+  on复制: (file: Reverse分享File) => void;
   onSelectFile: (fileId: string, checked: boolean) => void;
 }
 
@@ -299,16 +299,16 @@ function FileRow({
   hoveredFile,
   copyingFile,
   isSelected,
-  onStartEdit,
-  onSaveEdit,
-  onCancelEdit,
-  onEditValueChange,
+  onStart编辑,
+  on保存编辑,
+  on取消编辑,
+  on编辑ValueChange,
   onKeyDown,
   onSetHoveredFile,
   onPreview,
-  onDownload,
-  onDelete,
-  onCopy,
+  on下载,
+  on删除,
+  on复制,
   onSelectFile,
 }: FileRowProps) {
   const t = useTranslations();
@@ -320,48 +320,48 @@ function FileRow({
         <Checkbox
           checked={isSelected}
           onCheckedChange={(checked: boolean) => onSelectFile(file.id, checked)}
-          aria-label={t("reverseShares.modals.receivedFiles.selectFile", { fileName: file.name })}
+          aria-label={t("reverse分享s.modals.receivedFiles.selectFile", { file名称: file.name })}
         />
       </TableCell>
       <TableCell>
-        <div className="flex items-center gap-3">
-          <FileIcon className={`h-8 w-8 ${color} flex-shrink-0`} />
-          <div className="min-w-0 flex-1">
+        <div class名称="flex items-center gap-3">
+          <FileIcon class名称={`h-8 w-8 ${color} flex-shrink-0`} />
+          <div class名称="min-w-0 flex-1">
             <div
               onMouseEnter={() => onSetHoveredFile({ fileId: file.id, field: "name" })}
               onMouseLeave={() => onSetHoveredFile(null)}
             >
-              <EditableField
+              <编辑ableField
                 file={file}
                 field="name"
-                isEditing={editingFile?.fileId === file.id && editingFile?.field === "name"}
+                is编辑ing={editingFile?.fileId === file.id && editingFile?.field === "name"}
                 editValue={editValue}
                 inputRef={inputRef}
                 isHovered={hoveredFile?.fileId === file.id && hoveredFile?.field === "name"}
-                onStartEdit={onStartEdit}
-                onSaveEdit={onSaveEdit}
-                onCancelEdit={onCancelEdit}
-                onEditValueChange={onEditValueChange}
+                onStart编辑={onStart编辑}
+                on保存编辑={on保存编辑}
+                on取消编辑={on取消编辑}
+                on编辑ValueChange={on编辑ValueChange}
                 onKeyDown={onKeyDown}
               />
             </div>
             {file.description && (
               <div
-                className="mt-1"
+                class名称="mt-1"
                 onMouseEnter={() => onSetHoveredFile({ fileId: file.id, field: "description" })}
                 onMouseLeave={() => onSetHoveredFile(null)}
               >
-                <EditableField
+                <编辑ableField
                   file={file}
                   field="description"
-                  isEditing={editingFile?.fileId === file.id && editingFile?.field === "description"}
+                  is编辑ing={editingFile?.fileId === file.id && editingFile?.field === "description"}
                   editValue={editValue}
                   inputRef={inputRef}
                   isHovered={hoveredFile?.fileId === file.id && hoveredFile?.field === "description"}
-                  onStartEdit={onStartEdit}
-                  onSaveEdit={onSaveEdit}
-                  onCancelEdit={onCancelEdit}
-                  onEditValueChange={onEditValueChange}
+                  onStart编辑={onStart编辑}
+                  on保存编辑={on保存编辑}
+                  on取消编辑={on取消编辑}
+                  on编辑ValueChange={on编辑ValueChange}
                   onKeyDown={onKeyDown}
                 />
               </div>
@@ -369,62 +369,62 @@ function FileRow({
           </div>
         </div>
       </TableCell>
-      <TableCell className="font-mono text-sm">{formatFileSize(file.size)}</TableCell>
-      <TableCell className="max-w-[200px]">
-        <div className="flex items-center gap-2 min-w-0">
-          <Avatar className="h-6 w-6 flex-shrink-0">
-            <AvatarFallback className="text-xs">{getSenderInitials(file)}</AvatarFallback>
+      <TableCell class名称="font-mono text-sm">{formatFileSize(file.size)}</TableCell>
+      <TableCell class名称="max-w-[200px]">
+        <div class名称="flex items-center gap-2 min-w-0">
+          <Avatar class名称="h-6 w-6 flex-shrink-0">
+            <AvatarFallback class名称="text-xs">{getSenderInitials(file)}</AvatarFallback>
           </Avatar>
-          <span className="text-sm truncate min-w-0" title={getSenderDisplay(file, t)}>
+          <span class名称="text-sm truncate min-w-0" title={getSenderDisplay(file, t)}>
             {getSenderDisplay(file, t)}
           </span>
         </div>
       </TableCell>
-      <TableCell className="text-sm text-muted-foreground">{formatDate(file.createdAt, t)}</TableCell>
-      <TableCell className="text-right">
-        <div className="flex items-center justify-end gap-1">
+      <TableCell class名称="text-sm text-muted-foreground">{formatDate(file.createdAt, t)}</TableCell>
+      <TableCell class名称="text-right">
+        <div class名称="flex items-center justify-end gap-1">
           <Button
             variant="ghost"
             size="sm"
             onClick={() => onPreview(file)}
-            title={t("reverseShares.components.fileActions.preview")}
+            title={t("reverse分享s.components.file操作.preview")}
           >
-            <IconEye className="h-4 w-4" />
+            <IconEye class名称="h-4 w-4" />
           </Button>
           <Button
             variant="ghost"
             size="sm"
-            onClick={() => onCopy(file)}
+            onClick={() => on复制(file)}
             disabled={copyingFile === file.id}
             title={
               copyingFile === file.id
-                ? t("reverseShares.components.fileActions.copying")
-                : t("reverseShares.components.fileActions.copyToMyFiles")
+                ? t("reverse分享s.components.file操作.copying")
+                : t("reverse分享s.components.file操作.copyToMyFiles")
             }
-            className="text-blue-600 hover:text-blue-700 hover:bg-blue-50 disabled:opacity-50"
+            class名称="text-blue-600 hover:text-blue-700 hover:bg-blue-50 disabled:opacity-50"
           >
             {copyingFile === file.id ? (
-              <div className="animate-spin rounded-full h-4 w-4 border-2 border-blue-600 border-t-transparent"></div>
+              <div class名称="animate-spin rounded-full h-4 w-4 border-2 border-blue-600 border-t-transparent"></div>
             ) : (
-              <IconClipboardCopy className="h-4 w-4" />
+              <IconClipboard复制 class名称="h-4 w-4" />
             )}
           </Button>
           <Button
             variant="ghost"
             size="sm"
-            onClick={() => onDownload(file)}
-            title={t("reverseShares.components.fileActions.download")}
+            onClick={() => on下载(file)}
+            title={t("reverse分享s.components.file操作.download")}
           >
-            <IconDownload className="h-4 w-4" />
+            <Icon下载 class名称="h-4 w-4" />
           </Button>
           <Button
             variant="ghost"
             size="sm"
-            onClick={() => onDelete(file)}
-            title={t("reverseShares.components.fileActions.delete")}
-            className="text-red-600 hover:text-red-700 hover:bg-red-50"
+            onClick={() => on删除(file)}
+            title={t("reverse分享s.components.file操作.delete")}
+            class名称="text-red-600 hover:text-red-700 hover:bg-red-50"
           >
-            <IconTrash className="h-4 w-4" />
+            <IconTrash class名称="h-4 w-4" />
           </Button>
         </div>
       </TableCell>
@@ -433,46 +433,46 @@ function FileRow({
 }
 
 interface ReceivedFilesModalProps {
-  reverseShare: ReverseShare | null;
+  reverse分享: Reverse分享 | null;
   isOpen: boolean;
-  onClose: () => void;
+  on关闭: () => void;
   onRefresh?: () => Promise<void>;
-  refreshReverseShare?: (id: string) => Promise<void>;
+  refreshReverse分享?: (id: string) => Promise<void>;
 }
 
 export function ReceivedFilesModal({
-  reverseShare,
+  reverse分享,
   isOpen,
-  onClose,
+  on关闭,
   onRefresh,
-  refreshReverseShare,
+  refreshReverse分享,
 }: ReceivedFilesModalProps) {
   const t = useTranslations();
-  const [previewFile, setPreviewFile] = useState<ReverseShareFile | null>(null);
+  const [previewFile, setPreviewFile] = useState<Reverse分享File | null>(null);
   const [hoveredFile, setHoveredFile] = useState<HoverState | null>(null);
-  const [copyingFile, setCopyingFile] = useState<string | null>(null);
+  const [copyingFile, set复制ingFile] = useState<string | null>(null);
   const [selectedFiles, setSelectedFiles] = useState<Set<string>>(new Set());
-  const [bulkCopying, setBulkCopying] = useState(false);
+  const [bulk复制ing, setBulk复制ing] = useState(false);
   const [bulkDeleting, setBulkDeleting] = useState(false);
-  const [showDeleteConfirm, setShowDeleteConfirm] = useState(false);
-  const [filesToDeleteBulk, setFilesToDeleteBulk] = useState<ReverseShareFile[]>([]);
+  const [show删除确认, setShow删除确认] = useState(false);
+  const [filesTo删除Bulk, setFilesTo删除Bulk] = useState<Reverse分享File[]>([]);
 
-  const { editingFile, editValue, setEditValue, inputRef, startEdit, cancelEdit } = useFileEdit();
+  const { editingFile, editValue, set编辑Value, inputRef, start编辑, cancel编辑 } = useFile编辑();
 
   useEffect(() => {
     setSelectedFiles(new Set());
-  }, [reverseShare?.files]);
+  }, [reverse分享?.files]);
 
   const getTotalSize = () => {
-    if (!reverseShare?.files) return "0 B";
-    const totalBytes = reverseShare.files.reduce((acc, file) => acc + parseInt(file.size), 0);
+    if (!reverse分享?.files) return "0 B";
+    const totalBytes = reverse分享.files.reduce((acc, file) => acc + parseInt(file.size), 0);
     return formatFileSize(totalBytes.toString());
   };
 
-  const handleDownload = async (file: ReverseShareFile) => {
+  const handle下载 = async (file: Reverse分享File) => {
     try {
-      const loadingToast = toast.loading(t("reverseShares.modals.receivedFiles.downloading") || "Downloading...");
-      const response = await downloadReverseShareFile(file.id);
+      const loadingToast = toast.loading(t("reverse分享s.modals.receivedFiles.downloading") || "下载ing...");
+      const response = await downloadReverse分享File(file.id);
 
       const link = document.createElement("a");
       link.href = response.data.url;
@@ -482,18 +482,18 @@ export function ReceivedFilesModal({
       document.body.removeChild(link);
 
       toast.dismiss(loadingToast);
-      toast.success(t("reverseShares.modals.receivedFiles.downloadSuccess"));
+      toast.success(t("reverse分享s.modals.receivedFiles.downloadSuccess"));
     } catch (error) {
-      console.error("Download error:", error);
-      toast.error(t("reverseShares.modals.receivedFiles.downloadError"));
+      console.error("下载 error:", error);
+      toast.error(t("reverse分享s.modals.receivedFiles.downloadError"));
     }
   };
 
-  const handlePreview = (file: ReverseShareFile) => {
+  const handlePreview = (file: Reverse分享File) => {
     setPreviewFile(file);
   };
 
-  const saveEdit = async () => {
+  const save编辑 = async () => {
     if (!editingFile) return;
 
     try {
@@ -505,79 +505,79 @@ export function ReceivedFilesModal({
         updateData.description = editValue.trim() || null;
       }
 
-      await updateReverseShareFile(editingFile.fileId, updateData);
+      await updateReverse分享File(editingFile.fileId, updateData);
 
-      if (refreshReverseShare && reverseShare) {
-        await refreshReverseShare(reverseShare.id);
+      if (refreshReverse分享 && reverse分享) {
+        await refreshReverse分享(reverse分享.id);
       } else if (onRefresh) {
         await onRefresh();
       }
 
-      toast.success(t("reverseShares.modals.receivedFiles.editSuccess"));
+      toast.success(t("reverse分享s.modals.receivedFiles.editSuccess"));
     } catch (error) {
       console.error("Error updating file:", error);
-      toast.error(t("reverseShares.modals.receivedFiles.editError"));
+      toast.error(t("reverse分享s.modals.receivedFiles.editError"));
     } finally {
-      cancelEdit();
+      cancel编辑();
     }
   };
 
-  const handleDeleteFile = async (file: ReverseShareFile) => {
+  const handle删除File = async (file: Reverse分享File) => {
     try {
-      await deleteReverseShareFile(file.id);
+      await deleteReverse分享File(file.id);
 
-      if (refreshReverseShare && reverseShare) {
-        await refreshReverseShare(reverseShare.id);
+      if (refreshReverse分享 && reverse分享) {
+        await refreshReverse分享(reverse分享.id);
       } else if (onRefresh) {
         await onRefresh();
       }
 
-      toast.success(t("reverseShares.modals.receivedFiles.deleteSuccess"));
+      toast.success(t("reverse分享s.modals.receivedFiles.deleteSuccess"));
     } catch (error) {
       console.error("Error deleting file:", error);
-      toast.error(t("reverseShares.modals.receivedFiles.deleteError"));
+      toast.error(t("reverse分享s.modals.receivedFiles.deleteError"));
     }
   };
 
-  const handleCopyFile = async (file: ReverseShareFile) => {
+  const handle复制File = async (file: Reverse分享File) => {
     try {
-      setCopyingFile(file.id);
-      await copyReverseShareFileToUserFiles(file.id);
-      toast.success(t("reverseShares.modals.receivedFiles.copySuccess"));
+      set复制ingFile(file.id);
+      await copyReverse分享FileToUserFiles(file.id);
+      toast.success(t("reverse分享s.modals.receivedFiles.copySuccess"));
     } catch (error: any) {
       console.error("Error copying file:", error);
 
-      let errorMessage = t("reverseShares.modals.receivedFiles.copyError");
+      let errorMessage = t("reverse分享s.modals.receivedFiles.copyError");
 
       if (error.message?.includes("timeout") || error.code === "UND_ERR_SOCKET") {
-        errorMessage = t("reverseShares.modals.receivedFiles.copyErrors.timeout");
+        errorMessage = t("reverse分享s.modals.receivedFiles.copyErrors.timeout");
       } else if (error.response?.data?.error) {
         const serverError = error.response.data.error;
         if (serverError.includes("File size exceeds") || serverError.includes("Insufficient storage")) {
           errorMessage = serverError;
-        } else if (serverError.includes("Copy operation failed")) {
-          errorMessage = t("reverseShares.modals.receivedFiles.copyErrors.failed");
+        } else if (serverError.includes("复制 operation failed")) {
+          errorMessage = t("reverse分享s.modals.receivedFiles.copyErrors.failed");
         }
       } else if (error.name === "AbortError") {
-        errorMessage = t("reverseShares.modals.receivedFiles.copyErrors.aborted");
+        errorMessage = t("reverse分享s.modals.receivedFiles.copyErrors.aborted");
       }
       toast.error(errorMessage);
     } finally {
-      setCopyingFile(null);
+      set复制ingFile(null);
     }
   };
 
   const handleKeyDown = (e: React.KeyboardEvent) => {
     if (e.key === "Enter") {
-      saveEdit();
+      save编辑();
     } else if (e.key === "Escape") {
-      cancelEdit();
+      cancel编辑();
     }
   };
 
-  if (!reverseShare) return null;
+  if (!reverse分享) return null;
 
-  const files = reverseShare.files || [];
+  const files = reverse分享.files || [];
 
   const handleSelectAll = (checked: boolean) => {
     if (checked) {
@@ -603,7 +603,7 @@ export function ReceivedFilesModal({
 
   const isAllSelected = files.length > 0 && selectedFiles.size === files.length;
 
-  const handleBulkDownload = async () => {
+  const handleBulk下载 = async () => {
     const selectedFileObjects = getSelectedFileObjects();
     if (selectedFileObjects.length === 0) return;
 
@@ -611,9 +611,9 @@ export function ReceivedFilesModal({
       const loadingToast = toast.loading(t("shareManager.creatingZip"));
 
       try {
-        // Download files individually
+        // 下载 files individually
         for (const file of selectedFileObjects) {
-          const response = await downloadReverseShareFile(file.id);
+          const response = await downloadReverse分享File(file.id);
           const link = document.createElement("a");
           link.href = response.data.url;
           link.download = file.name;
@@ -623,11 +623,11 @@ export function ReceivedFilesModal({
         }
 
         toast.dismiss(loadingToast);
-        toast.success(t("shareManager.zipDownloadSuccess"));
+        toast.success(t("shareManager.zip下载Success"));
         setSelectedFiles(new Set());
       } catch (error) {
         toast.dismiss(loadingToast);
-        toast.error(t("shareManager.zipDownloadError"));
+        toast.error(t("shareManager.zip下载Error"));
         throw error;
       }
     } catch (error) {
@@ -635,17 +635,17 @@ export function ReceivedFilesModal({
     }
   };
 
-  const handleBulkCopyToMyFiles = async () => {
+  const handleBulk复制ToMyFiles = async () => {
     const selectedFileObjects = getSelectedFileObjects();
     if (selectedFileObjects.length === 0) return;
 
     toast.promise(
       (async () => {
-        setBulkCopying(true);
+        setBulk复制ing(true);
         try {
           const copyPromises = selectedFileObjects.map(async (file) => {
             try {
-              await copyReverseShareFileToUserFiles(file.id);
+              await copyReverse分享FileToUserFiles(file.id);
             } catch (error: any) {
               console.error(`Error copying file ${file.name}:`, error);
               throw new Error(`Failed to copy ${file.name}: ${error.response?.data?.error || error.message}`);
@@ -656,43 +656,43 @@ export function ReceivedFilesModal({
 
           setSelectedFiles(new Set());
         } finally {
-          setBulkCopying(false);
+          setBulk复制ing(false);
         }
       })(),
       {
-        loading: t("reverseShares.modals.receivedFiles.bulkCopyProgress", { count: selectedFileObjects.length }),
-        success: t("reverseShares.modals.receivedFiles.bulkCopySuccess", { count: selectedFileObjects.length }),
+        loading: t("reverse分享s.modals.receivedFiles.bulk复制Progress", { count: selectedFileObjects.length }),
+        success: t("reverse分享s.modals.receivedFiles.bulk复制Success", { count: selectedFileObjects.length }),
         error: (error: any) => {
           if (error.message.includes("File size exceeds") || error.message.includes("Insufficient storage")) {
             return error.message;
           } else {
-            return t("reverseShares.modals.receivedFiles.copyError");
+            return t("reverse分享s.modals.receivedFiles.copyError");
           }
         },
       }
     );
   };
 
-  const handleBulkDelete = () => {
+  const handleBulk删除 = () => {
     const selectedFileObjects = getSelectedFileObjects();
     if (selectedFileObjects.length === 0) return;
 
-    setFilesToDeleteBulk(selectedFileObjects);
-    setShowDeleteConfirm(true);
+    setFilesTo删除Bulk(selectedFileObjects);
+    setShow删除确认(true);
   };
 
-  const confirmBulkDelete = async () => {
-    if (filesToDeleteBulk.length === 0) return;
+  const confirmBulk删除 = async () => {
+    if (filesTo删除Bulk.length === 0) return;
 
-    setShowDeleteConfirm(false);
+    setShow删除确认(false);
 
     toast.promise(
       (async () => {
         setBulkDeleting(true);
         try {
-          const deletePromises = filesToDeleteBulk.map(async (file) => {
+          const deletePromises = filesTo删除Bulk.map(async (file) => {
             try {
-              await deleteReverseShareFile(file.id);
+              await deleteReverse分享File(file.id);
             } catch (error) {
               console.error(`Error deleting file ${file.name}:`, error);
               throw new Error(`Failed to delete ${file.name}`);
@@ -702,96 +702,96 @@ export function ReceivedFilesModal({
           await Promise.all(deletePromises);
 
           setSelectedFiles(new Set());
-          setFilesToDeleteBulk([]);
+          setFilesTo删除Bulk([]);
           if (onRefresh) {
             await onRefresh();
           }
-          if (refreshReverseShare) {
-            await refreshReverseShare(reverseShare.id);
+          if (refreshReverse分享) {
+            await refreshReverse分享(reverse分享.id);
           }
         } finally {
           setBulkDeleting(false);
         }
       })(),
       {
-        loading: t("reverseShares.modals.receivedFiles.bulkDeleteProgress", { count: filesToDeleteBulk.length }),
-        success: t("reverseShares.modals.receivedFiles.bulkDeleteSuccess", { count: filesToDeleteBulk.length }),
+        loading: t("reverse分享s.modals.receivedFiles.bulk删除Progress", { count: filesTo删除Bulk.length }),
+        success: t("reverse分享s.modals.receivedFiles.bulk删除Success", { count: filesTo删除Bulk.length }),
         error: "Error deleting selected files",
       }
     );
   };
 
-  const showBulkActions = selectedFiles.size > 0;
+  const showBulk操作 = selectedFiles.size > 0;
 
   return (
     <>
-      <Dialog open={isOpen} onOpenChange={onClose}>
-        <DialogContent className="sm:max-w-5xl max-h-[90vh] overflow-hidden flex flex-col">
+      <Dialog open={isOpen} onOpenChange={on关闭}>
+        <DialogContent class名称="sm:max-w-5xl max-h-[90vh] overflow-hidden flex flex-col">
           <DialogHeader>
-            <DialogTitle className="flex items-center gap-2">
+            <DialogTitle class名称="flex items-center gap-2">
               <IconFile size={20} />
-              {t("reverseShares.modals.receivedFiles.title")}
+              {t("reverse分享s.modals.receivedFiles.title")}
             </DialogTitle>
-            <DialogDescription>{t("reverseShares.modals.receivedFiles.description")}</DialogDescription>
+            <Dialog描述>{t("reverse分享s.modals.receivedFiles.description")}</Dialog描述>
           </DialogHeader>
 
-          <div className="flex flex-col gap-4 flex-1 min-h-0">
-            <div className="flex items-center justify-between">
-              <div className="flex items-center gap-4">
-                <Badge variant="secondary" className="text-sm">
-                  {t("reverseShares.modals.receivedFiles.fileCount", { count: files.length })}
+          <div class名称="flex flex-col gap-4 flex-1 min-h-0">
+            <div class名称="flex items-center justify-between">
+              <div class名称="flex items-center gap-4">
+                <Badge variant="secondary" class名称="text-sm">
+                  {t("reverse分享s.modals.receivedFiles.fileCount", { count: files.length })}
                 </Badge>
-                <Badge variant="outline" className="text-sm">
-                  {t("reverseShares.modals.receivedFiles.totalSize", { size: getTotalSize() })}
+                <Badge variant="outline" class名称="text-sm">
+                  {t("reverse分享s.modals.receivedFiles.totalSize", { size: getTotalSize() })}
                 </Badge>
               </div>
             </div>
 
             <Separator />
 
-            {showBulkActions && (
-              <div className="flex items-center justify-between p-4 bg-muted/30 border rounded-lg">
-                <div className="flex items-center gap-3">
-                  <span className="text-sm font-medium text-foreground">
-                    {t("reverseShares.modals.receivedFiles.bulkActions.selected", { count: selectedFiles.size })}
+            {showBulk操作 && (
+              <div class名称="flex items-center justify-between p-4 bg-muted/30 border rounded-lg">
+                <div class名称="flex items-center gap-3">
+                  <span class名称="text-sm font-medium text-foreground">
+                    {t("reverse分享s.modals.receivedFiles.bulk操作.selected", { count: selectedFiles.size })}
                   </span>
                 </div>
-                <div className="flex items-center gap-2">
+                <div class名称="flex items-center gap-2">
                   <DropdownMenu>
                     <DropdownMenuTrigger asChild>
-                      <Button variant="default" size="sm" className="gap-2">
-                        {t("reverseShares.modals.receivedFiles.bulkActions.actions")}
-                        <IconChevronDown className="h-4 w-4" />
+                      <Button variant="default" size="sm" class名称="gap-2">
+                        {t("reverse分享s.modals.receivedFiles.bulk操作.actions")}
+                        <IconChevronDown class名称="h-4 w-4" />
                       </Button>
                     </DropdownMenuTrigger>
-                    <DropdownMenuContent align="end" className="w-[200px]">
-                      <DropdownMenuItem className="cursor-pointer py-2" onClick={handleBulkDownload}>
-                        <IconDownload className="h-4 w-4" />
-                        {t("reverseShares.modals.receivedFiles.bulkActions.download")}
+                    <DropdownMenuContent align="end" class名称="w-[200px]">
+                      <DropdownMenuItem class名称="cursor-pointer py-2" onClick={handleBulk下载}>
+                        <Icon下载 class名称="h-4 w-4" />
+                        {t("reverse分享s.modals.receivedFiles.bulk操作.download")}
                       </DropdownMenuItem>
                       <DropdownMenuItem
-                        className="cursor-pointer py-2"
-                        onClick={handleBulkCopyToMyFiles}
-                        disabled={bulkCopying}
+                        class名称="cursor-pointer py-2"
+                        onClick={handleBulk复制ToMyFiles}
+                        disabled={bulk复制ing}
                       >
-                        {bulkCopying ? (
-                          <div className="animate-spin rounded-full h-4 w-4 border-2 border-blue-600 border-t-transparent"></div>
+                        {bulk复制ing ? (
+                          <div class名称="animate-spin rounded-full h-4 w-4 border-2 border-blue-600 border-t-transparent"></div>
                         ) : (
-                          <IconClipboardCopy className="h-4 w-4" />
+                          <IconClipboard复制 class名称="h-4 w-4" />
                         )}
-                        {t("reverseShares.modals.receivedFiles.bulkActions.copyToMyFiles")}
+                        {t("reverse分享s.modals.receivedFiles.bulk操作.copyToMyFiles")}
                       </DropdownMenuItem>
                       <DropdownMenuItem
-                        className="cursor-pointer py-2 text-destructive focus:text-destructive"
-                        onClick={handleBulkDelete}
+                        class名称="cursor-pointer py-2 text-destructive focus:text-destructive"
+                        onClick={handleBulk删除}
                         disabled={bulkDeleting}
                       >
                         {bulkDeleting ? (
-                          <div className="animate-spin rounded-full h-4 w-4 border-2 border-red-600 border-t-transparent"></div>
+                          <div class名称="animate-spin rounded-full h-4 w-4 border-2 border-red-600 border-t-transparent"></div>
                         ) : (
-                          <IconTrash className="h-4 w-4" />
+                          <IconTrash class名称="h-4 w-4" />
                         )}
-                        {t("reverseShares.modals.receivedFiles.bulkActions.delete")}
+                        {t("reverse分享s.modals.receivedFiles.bulk操作.delete")}
                       </DropdownMenuItem>
                     </DropdownMenuContent>
                   </DropdownMenu>
@@ -803,36 +803,36 @@ export function ReceivedFilesModal({
             )}
 
             {files.length === 0 ? (
-              <div className="flex flex-col items-center justify-center flex-1 gap-4 py-12">
-                <div className="w-16 h-16 bg-muted rounded-full flex items-center justify-center">
-                  <IconFile className="h-8 w-8 text-muted-foreground" />
+              <div class名称="flex flex-col items-center justify-center flex-1 gap-4 py-12">
+                <div class名称="w-16 h-16 bg-muted rounded-full flex items-center justify-center">
+                  <IconFile class名称="h-8 w-8 text-muted-foreground" />
                 </div>
-                <div className="text-center space-y-2">
-                  <h3 className="text-lg font-medium">{t("reverseShares.modals.receivedFiles.noFiles")}</h3>
-                  <p className="text-muted-foreground max-w-md">
-                    {t("reverseShares.modals.receivedFiles.noFilesDescription")}
+                <div class名称="text-center space-y-2">
+                  <h3 class名称="text-lg font-medium">{t("reverse分享s.modals.receivedFiles.noFiles")}</h3>
+                  <p class名称="text-muted-foreground max-w-md">
+                    {t("reverse分享s.modals.receivedFiles.noFiles描述")}
                   </p>
                 </div>
               </div>
             ) : (
-              <div className="h-[450px] w-full overflow-y-auto rounded-lg border bg-background shadow-sm [&::-webkit-scrollbar]:w-2 [&::-webkit-scrollbar-track]:bg-transparent [&::-webkit-scrollbar-thumb]:bg-border [&::-webkit-scrollbar-thumb]:rounded-full hover:[&::-webkit-scrollbar-thumb]:bg-muted-foreground/20">
-                <div className="p-1">
+              <div class名称="h-[450px] w-full overflow-y-auto rounded-lg border bg-background shadow-sm [&::-webkit-scrollbar]:w-2 [&::-webkit-scrollbar-track]:bg-transparent [&::-webkit-scrollbar-thumb]:bg-border [&::-webkit-scrollbar-thumb]:rounded-full hover:[&::-webkit-scrollbar-thumb]:bg-muted-foreground/20">
+                <div class名称="p-1">
                   <Table>
                     <TableHeader>
                       <TableRow>
-                        <TableHead className="w-[50px]">
+                        <TableHead class名称="w-[50px]">
                           <Checkbox
                             checked={isAllSelected}
                             onCheckedChange={handleSelectAll}
-                            aria-label={t("reverseShares.modals.receivedFiles.selectAll")}
+                            aria-label={t("reverse分享s.modals.receivedFiles.selectAll")}
                           />
                         </TableHead>
-                        <TableHead>{t("reverseShares.modals.receivedFiles.columns.file")}</TableHead>
-                        <TableHead>{t("reverseShares.modals.receivedFiles.columns.size")}</TableHead>
-                        <TableHead>{t("reverseShares.modals.receivedFiles.columns.sender")}</TableHead>
-                        <TableHead>{t("reverseShares.modals.receivedFiles.columns.date")}</TableHead>
-                        <TableHead className="text-right">
-                          {t("reverseShares.modals.receivedFiles.columns.actions")}
+                        <TableHead>{t("reverse分享s.modals.receivedFiles.columns.file")}</TableHead>
+                        <TableHead>{t("reverse分享s.modals.receivedFiles.columns.size")}</TableHead>
+                        <TableHead>{t("reverse分享s.modals.receivedFiles.columns.sender")}</TableHead>
+                        <TableHead>{t("reverse分享s.modals.receivedFiles.columns.date")}</TableHead>
+                        <TableHead class名称="text-right">
+                          {t("reverse分享s.modals.receivedFiles.columns.actions")}
                         </TableHead>
                       </TableRow>
                     </TableHeader>
@@ -847,16 +847,16 @@ export function ReceivedFilesModal({
                           hoveredFile={hoveredFile}
                           copyingFile={copyingFile}
                           isSelected={selectedFiles.has(file.id)}
-                          onStartEdit={startEdit}
-                          onSaveEdit={saveEdit}
-                          onCancelEdit={cancelEdit}
-                          onEditValueChange={setEditValue}
+                          onStart编辑={start编辑}
+                          on保存编辑={save编辑}
+                          on取消编辑={cancel编辑}
+                          on编辑ValueChange={set编辑Value}
                           onKeyDown={handleKeyDown}
                           onSetHoveredFile={setHoveredFile}
                           onPreview={handlePreview}
-                          onDownload={handleDownload}
-                          onDelete={handleDeleteFile}
-                          onCopy={handleCopyFile}
+                          on下载={handle下载}
+                          on删除={handle删除File}
+                          on复制={handle复制File}
                           onSelectFile={handleSelectFile}
                         />
                       ))}
@@ -869,26 +869,26 @@ export function ReceivedFilesModal({
         </DialogContent>
       </Dialog>
 
-      {/* Delete Confirmation Modal */}
-      <Dialog open={showDeleteConfirm} onOpenChange={setShowDeleteConfirm}>
-        <DialogContent className="sm:max-w-md">
+      {/* 删除 确认ation Modal */}
+      <Dialog open={show删除确认} onOpenChange={setShow删除确认}>
+        <DialogContent class名称="sm:max-w-md">
           <DialogHeader>
-            <DialogTitle>{t("reverseShares.modals.receivedFiles.bulkDeleteConfirmTitle")}</DialogTitle>
-            <DialogDescription>
-              {t("reverseShares.modals.receivedFiles.bulkDeleteConfirmMessage", { count: filesToDeleteBulk.length })}
-            </DialogDescription>
+            <DialogTitle>{t("reverse分享s.modals.receivedFiles.bulk删除确认Title")}</DialogTitle>
+            <Dialog描述>
+              {t("reverse分享s.modals.receivedFiles.bulk删除确认Message", { count: filesTo删除Bulk.length })}
+            </Dialog描述>
           </DialogHeader>
 
-          <div className="max-h-48 overflow-y-auto border rounded-lg p-2">
-            <div className="space-y-1">
-              {filesToDeleteBulk.map((file) => {
+          <div class名称="max-h-48 overflow-y-auto border rounded-lg p-2">
+            <div class名称="space-y-1">
+              {filesTo删除Bulk.map((file) => {
                 const { icon: FileIcon, color } = getFileIcon(file.name);
-                const displayName = truncateFileName(file.name);
+                const display名称 = truncateFile名称(file.name);
                 return (
-                  <div key={file.id} className="flex items-center gap-2 p-2 bg-muted/20 rounded text-sm min-w-0">
-                    <FileIcon className={`h-4 w-4 ${color} flex-shrink-0`} />
-                    <span className="flex-1 break-all" title={file.name}>
-                      {displayName}
+                  <div key={file.id} class名称="flex items-center gap-2 p-2 bg-muted/20 rounded text-sm min-w-0">
+                    <FileIcon class名称={`h-4 w-4 ${color} flex-shrink-0`} />
+                    <span class名称="flex-1 break-all" title={file.name}>
+                      {display名称}
                     </span>
                   </div>
                 );
@@ -896,22 +896,22 @@ export function ReceivedFilesModal({
             </div>
           </div>
 
-          <DialogFooter className="flex gap-2">
-            <Button variant="outline" onClick={() => setShowDeleteConfirm(false)}>
+          <DialogFooter class名称="flex gap-2">
+            <Button variant="outline" onClick={() => setShow删除确认(false)}>
               {t("common.cancel")}
             </Button>
-            <Button variant="destructive" onClick={confirmBulkDelete} disabled={bulkDeleting}>
+            <Button variant="destructive" onClick={confirmBulk删除} disabled={bulkDeleting}>
               {bulkDeleting ? (
-                <div className="animate-spin rounded-full h-4 w-4 border-2 border-white border-t-transparent mr-2" />
+                <div class名称="animate-spin rounded-full h-4 w-4 border-2 border-white border-t-transparent mr-2" />
               ) : null}
-              {t("reverseShares.modals.receivedFiles.bulkDeleteConfirmButton", { count: filesToDeleteBulk.length })}
+              {t("reverse分享s.modals.receivedFiles.bulk删除确认Button", { count: filesTo删除Bulk.length })}
             </Button>
           </DialogFooter>
         </DialogContent>
       </Dialog>
 
       {previewFile && (
-        <ReverseShareFilePreviewModal isOpen={!!previewFile} onClose={() => setPreviewFile(null)} file={previewFile} />
+        <Reverse分享FilePreviewModal isOpen={!!previewFile} on关闭={() => setPreviewFile(null)} file={previewFile} />
       )}
     </>
   );

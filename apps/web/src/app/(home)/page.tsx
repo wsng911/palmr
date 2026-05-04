@@ -14,7 +14,7 @@ export default function HomePage() {
   }
 
   return (
-    <div className="relative flex flex-col h-screen">
+    <div class名称="relative flex flex-col h-screen">
       <Navbar />
       <HomeContent isLoading={isLoading} />
       <DefaultFooter />

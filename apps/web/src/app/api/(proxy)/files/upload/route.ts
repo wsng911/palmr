@@ -3,7 +3,7 @@ import { NextRequest, NextResponse } from "next/server";
 const API_BASE_URL = process.env.API_BASE_URL || "http://localhost:3333";
 
 /**
- * Upload proxy for internal storage system
+ * 上传 proxy for internal storage system
  *
  * This proxy is ONLY used when ENABLE_S3=false (internal storage mode).
  * External S3 uploads use presigned URLs directly from the client.
@@ -16,7 +16,7 @@ const API_BASE_URL = process.env.API_BASE_URL || "http://localhost:3333";
  * Performance note: Node.js streams the upload efficiently with minimal memory overhead
  */
 
-async function handleUpload(req: NextRequest, method: "POST" | "PUT") {
+async function handle上传(req: NextRequest, method: "POST" | "PUT") {
   try {
     const { searchParams } = new URL(req.url);
     const queryString = searchParams.toString();
@@ -73,9 +73,9 @@ async function handleUpload(req: NextRequest, method: "POST" | "PUT") {
 }
 
 export async function POST(req: NextRequest) {
-  return handleUpload(req, "POST");
+  return handle上传(req, "POST");
 }
 
 export async function PUT(req: NextRequest) {
-  return handleUpload(req, "PUT");
+  return handle上传(req, "PUT");
 }

@@ -15,7 +15,7 @@ import { CallbackUrlDisplay } from "./callback-url-display";
 export interface AuthProvider {
   id: string;
   name: string;
-  displayName: string;
+  display名称: string;
   type: string;
   icon?: string;
   enabled: boolean;
@@ -24,7 +24,7 @@ export interface AuthProvider {
   clientSecret?: string;
   scope?: string;
   autoRegister: boolean;
-  adminEmailDomains?: string;
+  admin邮箱Domains?: string;
   sortOrder: number;
   isOfficial?: boolean;
   authorizationEndpoint?: string;
@@ -32,28 +32,28 @@ export interface AuthProvider {
   userInfoEndpoint?: string;
 }
 
-interface EditProviderFormProps {
+interface 编辑ProviderFormProps {
   provider: AuthProvider;
-  onSave: (data: Partial<AuthProvider>) => void;
-  onCancel: () => void;
+  on保存: (data: Partial<AuthProvider>) => void;
+  on取消: () => void;
   saving: boolean;
   editingFormData: Record<string, any>;
-  setEditingFormData: (data: Record<string, any>) => void;
+  set编辑ingFormData: (data: Record<string, any>) => void;
 }
 
-export function EditProviderForm({
+export function 编辑ProviderForm({
   provider,
-  onSave,
-  onCancel,
+  on保存,
+  on取消,
   saving,
   editingFormData,
-  setEditingFormData,
-}: EditProviderFormProps) {
+  set编辑ingFormData,
+}: 编辑ProviderFormProps) {
   const t = useTranslations();
   const savedData = editingFormData[provider.id] || {};
   const [formData, setFormData] = useState({
     name: savedData.name || provider.name || "",
-    displayName: savedData.displayName || provider.displayName || "",
+    display名称: savedData.display名称 || provider.display名称 || "",
     type: (savedData.type || provider.type) as "oidc" | "oauth2",
     icon: savedData.icon || provider.icon || "FaCog",
     issuerUrl: savedData.issuerUrl || provider.issuerUrl || "",
@@ -61,7 +61,7 @@ export function EditProviderForm({
     clientSecret: savedData.clientSecret || provider.clientSecret || "",
     scope: savedData.scope || provider.scope || "",
     autoRegister: savedData.autoRegister !== undefined ? savedData.autoRegister : provider.autoRegister,
-    adminEmailDomains: savedData.adminEmailDomains || provider.adminEmailDomains || "",
+    admin邮箱Domains: savedData.admin邮箱Domains || provider.admin邮箱Domains || "",
     authorizationEndpoint: savedData.authorizationEndpoint || provider.authorizationEndpoint || "",
     tokenEndpoint: savedData.tokenEndpoint || provider.tokenEndpoint || "",
     userInfoEndpoint: savedData.userInfoEndpoint || provider.userInfoEndpoint || "",
@@ -70,24 +70,24 @@ export function EditProviderForm({
   const [showClientSecret, setShowClientSecret] = useState(false);
   const isOfficial = provider.isOfficial;
 
-  const isProviderUrlEditable = (providerName: string): boolean => {
-    const nonEditableProviders = ["google", "discord", "github"];
-    return !nonEditableProviders.includes(providerName.toLowerCase());
+  const isProviderUrl编辑able = (provider名称: string): boolean => {
+    const non编辑ableProviders = ["google", "discord", "github"];
+    return !non编辑ableProviders.includes(provider名称.toLowerCase());
   };
 
-  const canEditProviderUrl = isProviderUrlEditable(provider.name);
+  const can编辑ProviderUrl = isProviderUrl编辑able(provider.name);
 
   const updateFormData = (updates: Partial<typeof formData>) => {
     const newFormData = { ...formData, ...updates };
     setFormData(newFormData);
 
-    setEditingFormData({
+    set编辑ingFormData({
       ...editingFormData,
       [provider.id]: newFormData,
     });
   };
 
-  const detectProviderTypeAndSuggestScopesEdit = (url: string, currentType: string): string[] => {
+  const detectProviderTypeAndSuggestScopes编辑 = (url: string, currentType: string): string[] => {
     if (!url) return [];
 
     const urlLower = url.toLowerCase();
@@ -123,14 +123,14 @@ export function EditProviderForm({
     }
   };
 
-  const updateProviderUrlEdit = (url: string) => {
+  const updateProviderUrl编辑 = (url: string) => {
     if (!url.trim()) return;
 
     if (isOfficial) {
       return;
     }
 
-    const suggestedScopes = detectProviderTypeAndSuggestScopesEdit(url, formData.type);
+    const suggestedScopes = detectProviderTypeAndSuggestScopes编辑(url, formData.type);
     const shouldUpdateScopes =
       !formData.scope || formData.scope === "openid profile email" || formData.scope === "profile email";
 
@@ -141,57 +141,57 @@ export function EditProviderForm({
     }
   };
 
-  const handleSubmit = () => {
-    onSave(formData);
+  const handle提交 = () => {
+    on保存(formData);
   };
 
   const isManualMode = !!(formData.authorizationEndpoint || formData.tokenEndpoint || formData.userInfoEndpoint);
 
   return (
-    <div className="space-y-4">
+    <div class名称="space-y-4">
       {isOfficial && (
-        <div className="bg-blue-50 dark:bg-blue-950/50 border border-blue-200 dark:border-blue-800 rounded-lg p-3">
-          <div className="flex items-center gap-2 text-blue-700 dark:text-blue-300">
+        <div class名称="bg-blue-50 dark:bg-blue-950/50 border border-blue-200 dark:border-blue-800 rounded-lg p-3">
+          <div class名称="flex items-center gap-2 text-blue-700 dark:text-blue-300">
             <span>
-              <IconInfoCircle className="h-4 w-4" />
+              <IconInfoCircle class名称="h-4 w-4" />
             </span>
-            <span className="text-sm font-medium">{t("authProviders.info.officialProvider")}</span>
+            <span class名称="text-sm font-medium">{t("authProviders.info.officialProvider")}</span>
           </div>
-          <p className="text-xs text-blue-600 dark:text-blue-400 mt-1">
-            {t("authProviders.info.officialProviderDescription")}
+          <p class名称="text-xs text-blue-600 dark:text-blue-400 mt-1">
+            {t("authProviders.info.officialProvider描述")}
           </p>
         </div>
       )}
 
-      <CallbackUrlDisplay providerName={formData.name || "provider"} />
+      <CallbackUrlDisplay provider名称={formData.name || "provider"} />
 
       {!isOfficial && (
-        <div className="grid grid-cols-2 gap-4">
+        <div class名称="grid grid-cols-2 gap-4">
           <div>
-            <Label className="mb-2 block">{t("authProviders.form.providerName")} *</Label>
+            <Label class名称="mb-2 block">{t("authProviders.form.provider名称")} *</Label>
             <Input
-              placeholder={t("authProviders.form.providerNamePlaceholder")}
+              placeholder={t("authProviders.form.provider名称Placeholder")}
               value={formData.name}
               onChange={(e) => updateFormData({ name: e.target.value })}
             />
           </div>
           <div>
-            <Label className="mb-2 block">{t("authProviders.form.displayName")} *</Label>
+            <Label class名称="mb-2 block">{t("authProviders.form.display名称")} *</Label>
             <Input
-              placeholder={t("authProviders.form.displayNamePlaceholder")}
-              value={formData.displayName}
-              onChange={(e) => updateFormData({ displayName: e.target.value })}
+              placeholder={t("authProviders.form.display名称Placeholder")}
+              value={formData.display名称}
+              onChange={(e) => updateFormData({ display名称: e.target.value })}
             />
           </div>
         </div>
       )}
 
       {!isOfficial && (
-        <div className="grid grid-cols-2 gap-4">
+        <div class名称="grid grid-cols-2 gap-4">
           <div>
-            <Label className="mb-2 block">{t("authProviders.form.type")}</Label>
+            <Label class名称="mb-2 block">{t("authProviders.form.type")}</Label>
             <select
-              className="w-full rounded-md border border-input bg-background dark:bg-background px-3 py-2 text-sm text-foreground dark:text-foreground"
+              class名称="w-full rounded-md border border-input bg-background dark:bg-background px-3 py-2 text-sm text-foreground dark:text-foreground"
               value={formData.type}
               onChange={(e) => updateFormData({ type: e.target.value as "oidc" | "oauth2" })}
             >
@@ -200,7 +200,7 @@ export function EditProviderForm({
             </select>
           </div>
           <div>
-            <Label className="mb-2 block">{t("authProviders.form.icon")}</Label>
+            <Label class名称="mb-2 block">{t("authProviders.form.icon")}</Label>
             <IconPicker
               value={formData.icon}
               onChange={(icon) => updateFormData({ icon })}
@@ -211,11 +211,11 @@ export function EditProviderForm({
       )}
 
       {!isOfficial && (
-        <div className="space-y-4">
-          <div className="bg-gray-50 dark:bg-gray-900/50 border border-gray-200 dark:border-gray-800 rounded-lg p-4">
-            <h4 className="text-sm font-medium mb-3">{t("authProviders.form.configurationMethod")}</h4>
-            <div className="space-y-3">
-              <div className="flex items-center space-x-2">
+        <div class名称="space-y-4">
+          <div class名称="bg-gray-50 dark:bg-gray-900/50 border border-gray-200 dark:border-gray-800 rounded-lg p-4">
+            <h4 class名称="text-sm font-medium mb-3">{t("authProviders.form.configurationMethod")}</h4>
+            <div class名称="space-y-3">
+              <div class名称="flex items-center space-x-2">
                 <input
                   type="radio"
                   id="auto-discovery"
@@ -228,16 +228,16 @@ export function EditProviderForm({
                       userInfoEndpoint: "",
                     })
                   }
-                  className="w-4 h-4"
+                  class名称="w-4 h-4"
                 />
-                <label htmlFor="auto-discovery" className="text-sm">
-                  <span className="font-medium">{t("authProviders.form.autoDiscovery")}</span>
-                  <span className="text-muted-foreground ml-2">
-                    ({t("authProviders.form.autoDiscoveryDescription")})
+                <label htmlFor="auto-discovery" class名称="text-sm">
+                  <span class名称="font-medium">{t("authProviders.form.autoDiscovery")}</span>
+                  <span class名称="text-muted-foreground ml-2">
+                    ({t("authProviders.form.autoDiscovery描述")})
                   </span>
                 </label>
               </div>
-              <div className="flex items-center space-x-2">
+              <div class名称="flex items-center space-x-2">
                 <input
                   type="radio"
                   id="manual-endpoints"
@@ -252,12 +252,12 @@ export function EditProviderForm({
                       });
                     }
                   }}
-                  className="w-4 h-4"
+                  class名称="w-4 h-4"
                 />
-                <label htmlFor="manual-endpoints" className="text-sm">
-                  <span className="font-medium">{t("authProviders.form.manualEndpoints")}</span>
-                  <span className="text-muted-foreground ml-2">
-                    ({t("authProviders.form.manualEndpointsDescription")})
+                <label htmlFor="manual-endpoints" class名称="text-sm">
+                  <span class名称="font-medium">{t("authProviders.form.manualEndpoints")}</span>
+                  <span class名称="text-muted-foreground ml-2">
+                    ({t("authProviders.form.manualEndpoints描述")})
                   </span>
                 </label>
               </div>
@@ -266,31 +266,31 @@ export function EditProviderForm({
 
           {!isManualMode && (
             <div>
-              <Label className="mb-2 block">{t("authProviders.form.providerUrl")} *</Label>
+              <Label class名称="mb-2 block">{t("authProviders.form.providerUrl")} *</Label>
               <Input
                 placeholder={t("authProviders.form.providerUrlAutoPlaceholder")}
                 value={formData.issuerUrl}
                 onChange={(e) => updateFormData({ issuerUrl: e.target.value })}
-                onBlur={(e) => updateProviderUrlEdit(e.target.value)}
+                onBlur={(e) => updateProviderUrl编辑(e.target.value)}
               />
-              <p className="text-xs text-muted-foreground mt-1">{t("authProviders.form.autoDiscoveryHelp")}</p>
+              <p class名称="text-xs text-muted-foreground mt-1">{t("authProviders.form.autoDiscoveryHelp")}</p>
             </div>
           )}
 
           {isManualMode && (
-            <div className="space-y-4">
+            <div class名称="space-y-4">
               <div>
-                <Label className="mb-2 block">{t("authProviders.form.providerUrl")} *</Label>
+                <Label class名称="mb-2 block">{t("authProviders.form.providerUrl")} *</Label>
                 <Input
                   placeholder={t("authProviders.form.providerUrlManualPlaceholder")}
                   value={formData.issuerUrl}
                   onChange={(e) => updateFormData({ issuerUrl: e.target.value })}
-                  onBlur={(e) => updateProviderUrlEdit(e.target.value)}
+                  onBlur={(e) => updateProviderUrl编辑(e.target.value)}
                 />
-                <p className="text-xs text-muted-foreground mt-1">{t("authProviders.form.manualConfigurationHelp")}</p>
+                <p class名称="text-xs text-muted-foreground mt-1">{t("authProviders.form.manualConfigurationHelp")}</p>
               </div>
               <div>
-                <Label className="mb-2 block">{t("authProviders.form.authorizationEndpoint")} *</Label>
+                <Label class名称="mb-2 block">{t("authProviders.form.authorizationEndpoint")} *</Label>
                 <Input
                   placeholder={t("authProviders.form.authorizationEndpointPlaceholder")}
                   value={formData.authorizationEndpoint}
@@ -298,7 +298,7 @@ export function EditProviderForm({
                 />
               </div>
               <div>
-                <Label className="mb-2 block">{t("authProviders.form.tokenEndpoint")} *</Label>
+                <Label class名称="mb-2 block">{t("authProviders.form.tokenEndpoint")} *</Label>
                 <Input
                   placeholder={t("authProviders.form.tokenEndpointPlaceholder")}
                   value={formData.tokenEndpoint}
@@ -306,19 +306,19 @@ export function EditProviderForm({
                 />
               </div>
               <div>
-                <Label className="mb-2 block">{t("authProviders.form.userInfoEndpoint")} *</Label>
+                <Label class名称="mb-2 block">{t("authProviders.form.userInfoEndpoint")} *</Label>
                 <Input
                   placeholder={t("authProviders.form.userInfoEndpointPlaceholder")}
                   value={formData.userInfoEndpoint}
                   onChange={(e) => updateFormData({ userInfoEndpoint: e.target.value })}
                 />
               </div>
-              <div className="bg-blue-50 dark:bg-blue-950/50 border border-blue-200 dark:border-blue-800 rounded-lg p-3">
-                <div className="flex items-start gap-2 text-blue-700 dark:text-blue-300">
-                  <IconInfoCircle className="h-4 w-4 mt-0.5 flex-shrink-0" />
-                  <div className="text-xs">
-                    <p className="font-medium">{t("authProviders.info.manualConfigTitle")}</p>
-                    <p className="mt-1">{t("authProviders.info.manualConfigDescription")}</p>
+              <div class名称="bg-blue-50 dark:bg-blue-950/50 border border-blue-200 dark:border-blue-800 rounded-lg p-3">
+                <div class名称="flex items-start gap-2 text-blue-700 dark:text-blue-300">
+                  <IconInfoCircle class名称="h-4 w-4 mt-0.5 flex-shrink-0" />
+                  <div class名称="text-xs">
+                    <p class名称="font-medium">{t("authProviders.info.manualConfigTitle")}</p>
+                    <p class名称="mt-1">{t("authProviders.info.manualConfig描述")}</p>
                   </div>
                 </div>
               </div>
@@ -328,36 +328,36 @@ export function EditProviderForm({
       )}
 
       {isOfficial && (
-        <div className="space-y-4">
-          {canEditProviderUrl ? (
+        <div class名称="space-y-4">
+          {can编辑ProviderUrl ? (
             <div>
-              <Label className="mb-2 block">{t("authProviders.form.providerUrl")} *</Label>
+              <Label class名称="mb-2 block">{t("authProviders.form.providerUrl")} *</Label>
               <Input
                 placeholder={t("authProviders.form.officialProviderUrlPlaceholder", {
-                  displayName: provider.displayName,
+                  display名称: provider.display名称,
                 })}
                 value={formData.issuerUrl}
                 onChange={(e) => updateFormData({ issuerUrl: e.target.value })}
-                onBlur={(e) => updateProviderUrlEdit(e.target.value)}
+                onBlur={(e) => updateProviderUrl编辑(e.target.value)}
               />
-              <p className="text-xs text-muted-foreground mt-1">{t("authProviders.form.officialProviderHelp")}</p>
+              <p class名称="text-xs text-muted-foreground mt-1">{t("authProviders.form.officialProviderHelp")}</p>
             </div>
           ) : null}
           <div>
-            <Label className="mb-2 block">{t("authProviders.form.icon")}</Label>
+            <Label class名称="mb-2 block">{t("authProviders.form.icon")}</Label>
             <IconPicker
               value={formData.icon}
               onChange={(icon) => updateFormData({ icon })}
               placeholder={t("authProviders.form.iconPlaceholder")}
             />
-            <p className="text-xs text-muted-foreground mt-1">{t("authProviders.form.officialProviderIconHelp")}</p>
+            <p class名称="text-xs text-muted-foreground mt-1">{t("authProviders.form.officialProviderIconHelp")}</p>
           </div>
         </div>
       )}
 
-      <div className="grid grid-cols-2 gap-4">
+      <div class名称="grid grid-cols-2 gap-4">
         <div>
-          <Label className="mb-2 block">{t("authProviders.form.clientId")} *</Label>
+          <Label class名称="mb-2 block">{t("authProviders.form.clientId")} *</Label>
           <Input
             placeholder={t("authProviders.form.clientIdPlaceholder")}
             value={formData.clientId}
@@ -365,26 +365,26 @@ export function EditProviderForm({
           />
         </div>
         <div>
-          <Label className="mb-2 block">{t("authProviders.form.clientSecret")} *</Label>
-          <div className="relative">
+          <Label class名称="mb-2 block">{t("authProviders.form.clientSecret")} *</Label>
+          <div class名称="relative">
             <Input
               type={showClientSecret ? "text" : "password"}
               placeholder={t("authProviders.form.clientSecretPlaceholder")}
               value={formData.clientSecret}
               onChange={(e) => updateFormData({ clientSecret: e.target.value })}
-              className="pr-10"
+              class名称="pr-10"
             />
             <Button
               type="button"
               variant="ghost"
               size="sm"
-              className="absolute right-0 top-0 h-full px-3 py-2 hover:bg-transparent"
+              class名称="absolute right-0 top-0 h-full px-3 py-2 hover:bg-transparent"
               onClick={() => setShowClientSecret(!showClientSecret)}
             >
               {showClientSecret ? (
-                <IconEyeOff className="h-4 w-4 text-muted-foreground" />
+                <IconEyeOff class名称="h-4 w-4 text-muted-foreground" />
               ) : (
-                <IconEye className="h-4 w-4 text-muted-foreground" />
+                <IconEye class名称="h-4 w-4 text-muted-foreground" />
               )}
             </Button>
           </div>
@@ -392,40 +392,40 @@ export function EditProviderForm({
       </div>
 
       <div>
-        <Label className="mb-2 block">{t("authProviders.form.oauthScopes")}</Label>
+        <Label class名称="mb-2 block">{t("authProviders.form.oauthScopes")}</Label>
         <TagsInput
           value={formData.scope ? formData.scope.split(/[,\s]+/).filter(Boolean) : []}
           onChange={(tags) => updateFormData({ scope: tags.join(" ") })}
           placeholder={t("authProviders.form.scopesPlaceholder")}
         />
-        <p className="text-xs text-muted-foreground mt-1">
+        <p class名称="text-xs text-muted-foreground mt-1">
           {formData.type === "oidc" ? t("authProviders.form.scopesHelpOidc") : t("authProviders.form.scopesHelpOauth2")}
         </p>
       </div>
 
       <div>
-        <Label className="mb-2 block">{t("authProviders.form.adminEmailDomains")}</Label>
+        <Label class名称="mb-2 block">{t("authProviders.form.admin邮箱Domains")}</Label>
         <TagsInput
-          value={formData.adminEmailDomains ? formData.adminEmailDomains.split(",").filter(Boolean) : []}
-          onChange={(tags) => updateFormData({ adminEmailDomains: tags.join(",") })}
-          placeholder={t("authProviders.form.adminEmailDomainsPlaceholder")}
+          value={formData.admin邮箱Domains ? formData.admin邮箱Domains.split(",").filter(Boolean) : []}
+          onChange={(tags) => updateFormData({ admin邮箱Domains: tags.join(",") })}
+          placeholder={t("authProviders.form.admin邮箱DomainsPlaceholder")}
         />
-        <p className="text-xs text-muted-foreground mt-1">{t("authProviders.form.adminEmailDomainsHelp")}</p>
+        <p class名称="text-xs text-muted-foreground mt-1">{t("authProviders.form.admin邮箱DomainsHelp")}</p>
       </div>
 
-      <div className="flex items-center gap-2">
+      <div class名称="flex items-center gap-2">
         <Switch
           checked={formData.autoRegister}
           onCheckedChange={(checked) => updateFormData({ autoRegister: checked })}
         />
-        <Label className="cursor-pointer">{t("authProviders.form.autoRegister")}</Label>
+        <Label class名称="cursor-pointer">{t("authProviders.form.autoRegister")}</Label>
       </div>
 
-      <div className="flex gap-2 justify-end pt-4">
-        <Button variant="outline" onClick={onCancel} size="sm">
+      <div class名称="flex gap-2 justify-end pt-4">
+        <Button variant="outline" onClick={on取消} size="sm">
           {t("authProviders.buttons.cancel")}
         </Button>
-        <Button onClick={handleSubmit} disabled={saving} size="sm">
+        <Button onClick={handle提交} disabled={saving} size="sm">
           {saving ? t("authProviders.buttons.saving") : t("authProviders.buttons.saveProvider")}
         </Button>
       </div>

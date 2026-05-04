@@ -1,11 +1,11 @@
 import { UseFormReturn } from "react-hook-form";
 
-import { LoginFormData } from "../hooks/use-login";
+import { 登录FormData } from "../hooks/use-login";
 
-export interface LoginFormProps {
-  form: UseFormReturn<LoginFormData>;
+export interface 登录FormProps {
+  form: UseFormReturn<登录FormData>;
   error: string | null;
   isVisible: boolean;
   onToggleVisibility: () => void;
-  onSubmit: (data: LoginFormData) => Promise<void>;
+  on提交: (data: 登录FormData) => Promise<void>;
 }

@@ -7,12 +7,12 @@ import { Button } from "@/components/ui/button";
 import { Dialog, DialogContent, DialogFooter, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import { ScrollArea } from "@/components/ui/scroll-area";
 import { getFileIcon } from "@/utils/file-icons";
-import { truncateFileName } from "@/utils/file-utils";
+import { truncateFile名称 } from "@/utils/file-utils";
 
-interface DeleteConfirmationModalProps {
+interface 删除确认ationModalProps {
   isOpen: boolean;
-  onClose: () => void;
-  onConfirm: () => void;
+  on关闭: () => void;
+  on确认: () => void;
   title: string;
   description: string;
   files?: string[];
@@ -20,72 +20,72 @@ interface DeleteConfirmationModalProps {
   itemType?: "files" | "shares" | "mixed";
 }
 
-export function DeleteConfirmationModal({
+export function 删除确认ationModal({
   isOpen,
-  onClose,
-  onConfirm,
+  on关闭,
+  on确认,
   title,
   description,
   files = [],
   folders = [],
   itemType,
-}: DeleteConfirmationModalProps) {
+}: 删除确认ationModalProps) {
   const t = useTranslations();
 
-  const handleConfirm = () => {
-    onConfirm();
-    onClose();
+  const handle确认 = () => {
+    on确认();
+    on关闭();
   };
 
   return (
-    <Dialog open={isOpen} onOpenChange={onClose}>
-      <DialogContent className="sm:max-w-md">
+    <Dialog open={isOpen} onOpenChange={on关闭}>
+      <DialogContent class名称="sm:max-w-md">
         <DialogHeader>
-          <DialogTitle className="flex items-center gap-2 text-destructive">
+          <DialogTitle class名称="flex items-center gap-2 text-destructive">
             <IconTrash size={20} />
             {title}
           </DialogTitle>
         </DialogHeader>
 
-        <div className="space-y-4">
-          <p className="text-sm text-muted-foreground">{description}</p>
+        <div class名称="space-y-4">
+          <p class名称="text-sm text-muted-foreground">{description}</p>
 
           {(files.length > 0 || folders.length > 0) && (
-            <div className="space-y-2">
-              <p className="text-sm font-medium">
+            <div class名称="space-y-2">
+              <p class名称="text-sm font-medium">
                 {itemType === "shares"
-                  ? t("deleteConfirmation.sharesToDelete")
+                  ? t("delete确认ation.sharesTo删除")
                   : folders.length > 0 && files.length > 0
-                    ? t("deleteConfirmation.itemsToDelete")
+                    ? t("delete确认ation.itemsTo删除")
                     : folders.length > 0
-                      ? t("deleteConfirmation.foldersToDelete")
-                      : t("deleteConfirmation.filesToDelete")}
+                      ? t("delete确认ation.foldersTo删除")
+                      : t("delete确认ation.filesTo删除")}
                 :
               </p>
-              <ScrollArea className="h-32 w-full rounded-md border p-2">
-                <div className="space-y-1">
-                  {folders.map((folderName, index) => (
+              <ScrollArea class名称="h-32 w-full rounded-md border p-2">
+                <div class名称="space-y-1">
+                  {folders.map((folder名称, index) => (
                     <div
                       key={`folder-${index}`}
-                      className="flex items-center gap-2 p-2 bg-muted/20 rounded text-sm min-w-0"
+                      class名称="flex items-center gap-2 p-2 bg-muted/20 rounded text-sm min-w-0"
                     >
-                      <IconFolder className="h-4 w-4 text-primary flex-shrink-0" />
-                      <span className="flex-1 break-all" title={folderName}>
-                        {truncateFileName(folderName)}
+                      <IconFolder class名称="h-4 w-4 text-primary flex-shrink-0" />
+                      <span class名称="flex-1 break-all" title={folder名称}>
+                        {truncateFile名称(folder名称)}
                       </span>
                     </div>
                   ))}
-                  {files.map((fileName, index) => {
-                    const { icon: FileIcon, color } = getFileIcon(fileName);
-                    const displayName = truncateFileName(fileName);
+                  {files.map((file名称, index) => {
+                    const { icon: FileIcon, color } = getFileIcon(file名称);
+                    const display名称 = truncateFile名称(file名称);
                     return (
                       <div
                         key={`file-${index}`}
-                        className="flex items-center gap-2 p-2 bg-muted/20 rounded text-sm min-w-0"
+                        class名称="flex items-center gap-2 p-2 bg-muted/20 rounded text-sm min-w-0"
                       >
-                        <FileIcon className={`h-4 w-4 ${color} flex-shrink-0`} />
-                        <span className="flex-1 break-all" title={fileName}>
-                          {displayName}
+                        <FileIcon class名称={`h-4 w-4 ${color} flex-shrink-0`} />
+                        <span class名称="flex-1 break-all" title={file名称}>
+                          {display名称}
                         </span>
                       </div>
                     );
@@ -96,13 +96,13 @@ export function DeleteConfirmationModal({
           )}
         </div>
 
-        <DialogFooter className="flex gap-2">
-          <Button variant="outline" onClick={onClose}>
-            <IconX className="h-4 w-4" />
+        <DialogFooter class名称="flex gap-2">
+          <Button variant="outline" onClick={on关闭}>
+            <IconX class名称="h-4 w-4" />
             {t("common.cancel")}
           </Button>
-          <Button variant="destructive" onClick={handleConfirm}>
-            <IconTrash className="h-4 w-4" />
+          <Button variant="destructive" onClick={handle确认}>
+            <IconTrash class名称="h-4 w-4" />
             {t("common.delete")}
           </Button>
         </DialogFooter>

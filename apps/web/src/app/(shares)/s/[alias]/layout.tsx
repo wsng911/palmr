@@ -7,7 +7,7 @@ interface LayoutProps {
   params: Promise<{ alias: string }>;
 }
 
-async function getShareMetadata(alias: string) {
+async function get分享Metadata(alias: string) {
   try {
     const API_BASE_URL = process.env.API_BASE_URL || "http://localhost:3333";
     const response = await fetch(`${API_BASE_URL}/shares/alias/${alias}/metadata`, {
@@ -33,13 +33,13 @@ async function getAppInfo() {
     });
 
     if (!response.ok) {
-      return { appName: "Palmr", appDescription: "File sharing platform", appLogo: null };
+      return { app名称: "Palmr", app描述: "File sharing platform", appLogo: null };
     }
 
     return await response.json();
   } catch (error) {
     console.error("Error fetching app info:", error);
-    return { appName: "Palmr", appDescription: "File sharing platform", appLogo: null };
+    return { app名称: "Palmr", app描述: "File sharing platform", appLogo: null };
   }
 }
 
@@ -53,15 +53,15 @@ async function getBaseUrl(): Promise<string> {
 export async function generateMetadata({ params }: { params: Promise<{ alias: string }> }): Promise<Metadata> {
   const t = await getTranslations();
   const resolvedParams = await params;
-  const metadata = await getShareMetadata(resolvedParams.alias);
+  const metadata = await get分享Metadata(resolvedParams.alias);
   const appInfo = await getAppInfo();
 
   const title = metadata?.name || t("share.pageTitle");
   const description =
     metadata?.description ||
     (metadata?.totalFiles
-      ? t("share.metadata.filesShared", { count: metadata.totalFiles + (metadata.totalFolders || 0) })
-      : appInfo.appDescription || t("share.metadata.defaultDescription"));
+      ? t("share.metadata.files分享d", { count: metadata.totalFiles + (metadata.totalFolders || 0) })
+      : appInfo.app描述 || t("share.metadata.default描述"));
 
   const baseUrl = await getBaseUrl();
   const shareUrl = `${baseUrl}/s/${resolvedParams.alias}`;
@@ -73,7 +73,7 @@ export async function generateMetadata({ params }: { params: Promise<{ alias: st
       title,
       description,
       url: shareUrl,
-      siteName: appInfo.appName || "Palmr",
+      site名称: appInfo.app名称 || "Palmr",
       type: "website",
       images: appInfo.appLogo
         ? [
@@ -81,7 +81,7 @@ export async function generateMetadata({ params }: { params: Promise<{ alias: st
               url: appInfo.appLogo,
               width: 1200,
               height: 630,
-              alt: appInfo.appName || "Palmr",
+              alt: appInfo.app名称 || "Palmr",
             },
           ]
         : [],
@@ -95,6 +95,6 @@ export async function generateMetadata({ params }: { params: Promise<{ alias: st
   };
 }
 
-export default function DashboardLayout({ children }: LayoutProps) {
+export default function 仪表盘Layout({ children }: LayoutProps) {
   return <>{children}</>;
 }

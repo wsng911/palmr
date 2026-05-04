@@ -10,52 +10,52 @@ import { Button } from "@/components/ui/button";
 import {
   Dialog,
   DialogContent,
-  DialogDescription,
+  Dialog描述,
   DialogFooter,
   DialogHeader,
   DialogTitle,
 } from "@/components/ui/dialog";
-import { Form, FormControl, FormDescription, FormField, FormItem, FormLabel, FormMessage } from "@/components/ui/form";
+import { Form, FormControl, Form描述, FormField, FormItem, FormLabel, FormMessage } from "@/components/ui/form";
 import { Input } from "@/components/ui/input";
 import { Switch } from "@/components/ui/switch";
-import { ReverseShare } from "../hooks/use-reverse-shares";
+import { Reverse分享 } from "../hooks/use-reverse-shares";
 
-interface EditPasswordFormData {
-  hasPassword: boolean;
+interface 编辑密码FormData {
+  has密码: boolean;
   password: string;
 }
 
-interface EditPasswordModalProps {
-  reverseShare: ReverseShare | null;
+interface 编辑密码ModalProps {
+  reverse分享: Reverse分享 | null;
   isOpen: boolean;
-  onClose: () => void;
-  onUpdatePassword: (id: string, data: { hasPassword: boolean; password?: string }) => Promise<void>;
+  on关闭: () => void;
+  onUpdate密码: (id: string, data: { has密码: boolean; password?: string }) => Promise<void>;
   isUpdating?: boolean;
 }
 
-export function EditPasswordModal({
-  reverseShare,
+export function 编辑密码Modal({
+  reverse分享,
   isOpen,
-  onClose,
-  onUpdatePassword,
+  on关闭,
+  onUpdate密码,
   isUpdating = false,
-}: EditPasswordModalProps) {
+}: 编辑密码ModalProps) {
   const t = useTranslations();
-  const [showPassword, setShowPassword] = useState(false);
+  const [show密码, setShow密码] = useState(false);
 
-  const form = useForm<EditPasswordFormData>({
+  const form = useForm<编辑密码FormData>({
     defaultValues: {
-      hasPassword: reverseShare?.hasPassword || false,
+      has密码: reverse分享?.has密码 || false,
       password: "",
     },
   });
 
-  const hasPassword = form.watch("hasPassword");
+  const has密码 = form.watch("has密码");
 
-  const onSubmit = async (data: EditPasswordFormData) => {
-    if (!reverseShare) return;
+  const on提交 = async (data: 编辑密码FormData) => {
+    if (!reverse分享) return;
 
-    if (data.hasPassword) {
+    if (data.has密码) {
       if (!data.password) {
         form.setError("password", { message: t("validation.passwordRequired") });
         return;
@@ -67,66 +67,66 @@ export function EditPasswordModal({
     }
 
     try {
-      await onUpdatePassword(reverseShare.id, {
-        hasPassword: data.hasPassword,
-        password: data.hasPassword ? data.password : undefined,
+      await onUpdate密码(reverse分享.id, {
+        has密码: data.has密码,
+        password: data.has密码 ? data.password : undefined,
       });
 
       toast.success(
-        data.hasPassword
-          ? t("reverseShares.messages.passwordProtectionEnabled")
-          : t("reverseShares.messages.passwordProtectionDisabled")
+        data.has密码
+          ? t("reverse分享s.messages.passwordProtectionEnabled")
+          : t("reverse分享s.messages.passwordProtectionDisabled")
       );
 
-      onClose();
+      on关闭();
       form.reset();
     } catch (error) {
       console.error("Failed to update password:", error);
-      toast.error(t("reverseShares.errors.passwordUpdateFailed"));
+      toast.error(t("reverse分享s.errors.passwordUpdateFailed"));
     }
   };
 
-  const handleClose = () => {
-    onClose();
+  const handle关闭 = () => {
+    on关闭();
     form.reset({
-      hasPassword: reverseShare?.hasPassword || false,
+      has密码: reverse分享?.has密码 || false,
       password: "",
     });
   };
 
   return (
-    <Dialog open={isOpen} onOpenChange={handleClose}>
-      <DialogContent className="sm:max-w-[450px]">
+    <Dialog open={isOpen} onOpenChange={handle关闭}>
+      <DialogContent class名称="sm:max-w-[450px]">
         <DialogHeader>
-          <DialogTitle className="flex items-center gap-2">
+          <DialogTitle class名称="flex items-center gap-2">
             <IconLock size={20} />
-            {t("reverseShares.modals.password.title")}
+            {t("reverse分享s.modals.password.title")}
           </DialogTitle>
-          <DialogDescription>{t("reverseShares.modals.password.description")}</DialogDescription>
+          <Dialog描述>{t("reverse分享s.modals.password.description")}</Dialog描述>
         </DialogHeader>
 
         <Form {...form}>
-          <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-4">
+          <form on提交={form.handle提交(on提交)} class名称="space-y-4">
             {/* Toggle Proteção */}
             <FormField
               control={form.control}
-              name="hasPassword"
+              name="has密码"
               render={({ field }) => (
-                <FormItem className="flex items-center justify-between rounded-lg border p-4">
-                  <div className="space-y-0.5">
-                    <FormLabel className="flex items-center gap-2">
+                <FormItem class名称="flex items-center justify-between rounded-lg border p-4">
+                  <div class名称="space-y-0.5">
+                    <FormLabel class名称="flex items-center gap-2">
                       {field.value ? (
-                        <IconLock className="h-4 w-4 text-yellow-600" />
+                        <IconLock class名称="h-4 w-4 text-yellow-600" />
                       ) : (
-                        <IconLockOpen className="h-4 w-4 text-green-600" />
+                        <IconLockOpen class名称="h-4 w-4 text-green-600" />
                       )}
-                      {t("reverseShares.modals.password.hasPassword")}
+                      {t("reverse分享s.modals.password.has密码")}
                     </FormLabel>
-                    <FormDescription>
+                    <Form描述>
                       {field.value
-                        ? t("reverseShares.labels.thisLinkProtected")
-                        : t("reverseShares.labels.thisLinkPublic")}
-                    </FormDescription>
+                        ? t("reverse分享s.labels.thisLinkProtected")
+                        : t("reverse分享s.labels.thisLink公开")}
+                    </Form描述>
                   </div>
                   <FormControl>
                     <Switch
@@ -144,33 +144,33 @@ export function EditPasswordModal({
             />
 
             {/* Campos de Senha */}
-            {hasPassword && (
-              <div className="space-y-4">
+            {has密码 && (
+              <div class名称="space-y-4">
                 <FormField
                   control={form.control}
                   name="password"
                   render={({ field }) => (
                     <FormItem>
-                      <FormLabel>{t("reverseShares.modals.password.password")}</FormLabel>
+                      <FormLabel>{t("reverse分享s.modals.password.password")}</FormLabel>
                       <FormControl>
-                        <div className="relative">
+                        <div class名称="relative">
                           <Input
-                            type={showPassword ? "text" : "password"}
-                            placeholder={t("reverseShares.labels.enterPassword")}
+                            type={show密码 ? "text" : "password"}
+                            placeholder={t("reverse分享s.labels.enter密码")}
                             {...field}
                           />
                           <Button
                             type="button"
                             variant="ghost"
                             size="sm"
-                            className="absolute right-0 top-0 h-full px-3 py-2 hover:bg-transparent"
-                            onClick={() => setShowPassword(!showPassword)}
+                            class名称="absolute right-0 top-0 h-full px-3 py-2 hover:bg-transparent"
+                            onClick={() => setShow密码(!show密码)}
                           >
-                            {showPassword ? <IconEyeOff className="h-4 w-4" /> : <IconEye className="h-4 w-4" />}
+                            {show密码 ? <IconEyeOff class名称="h-4 w-4" /> : <IconEye class名称="h-4 w-4" />}
                           </Button>
                         </div>
                       </FormControl>
-                      <FormDescription>{t("reverseShares.form.password.passwordHelp")}</FormDescription>
+                      <Form描述>{t("reverse分享s.form.password.passwordHelp")}</Form描述>
                       <FormMessage />
                     </FormItem>
                   )}
@@ -178,18 +178,18 @@ export function EditPasswordModal({
               </div>
             )}
 
-            <DialogFooter className="gap-2">
-              <Button type="button" variant="outline" onClick={handleClose} disabled={isUpdating}>
-                {t("reverseShares.modals.password.cancel")}
+            <DialogFooter class名称="gap-2">
+              <Button type="button" variant="outline" onClick={handle关闭} disabled={isUpdating}>
+                {t("reverse分享s.modals.password.cancel")}
               </Button>
               <Button type="submit" disabled={isUpdating}>
                 {isUpdating ? (
-                  <div className="flex items-center gap-2">
-                    <div className="animate-spin">⠋</div>
-                    {t("reverseShares.modals.password.saving")}
+                  <div class名称="flex items-center gap-2">
+                    <div class名称="animate-spin">⠋</div>
+                    {t("reverse分享s.modals.password.saving")}
                   </div>
                 ) : (
-                  t("reverseShares.modals.password.save")
+                  t("reverse分享s.modals.password.save")
                 )}
               </Button>
             </DialogFooter>

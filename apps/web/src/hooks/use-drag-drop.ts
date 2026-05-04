@@ -144,7 +144,7 @@ export function useDragDrop({
       setDraggedItems(itemsToDrag);
       setIsDragging(true);
 
-      // Create and set custom drag ghost (for single or multiple items)
+      // 创建 and set custom drag ghost (for single or multiple items)
       const ghost = createDragGhost(itemsToDrag);
       e.dataTransfer.setDragImage(ghost, 20, 20);
 

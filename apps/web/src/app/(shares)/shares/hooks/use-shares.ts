@@ -5,27 +5,27 @@ import { useTranslations } from "next-intl";
 import { toast } from "sonner";
 
 import { useSecureConfigValue } from "@/hooks/use-secure-configs";
-import { listUserShares, notifyRecipients } from "@/http/endpoints";
-import { Share } from "@/http/endpoints/shares/types";
+import { listUser分享s, notifyRecipients } from "@/http/endpoints";
+import { 分享 } from "@/http/endpoints/shares/types";
 
-export function useShares() {
+export function use分享s() {
   const t = useTranslations();
-  const [shares, setShares] = useState<Share[]>([]);
+  const [shares, set分享s] = useState<分享[]>([]);
   const [isLoading, setIsLoading] = useState(true);
-  const [searchQuery, setSearchQuery] = useState("");
-  const [shareToGenerateLink, setShareToGenerateLink] = useState<Share | null>(null);
+  const [searchQuery, set搜索Query] = useState("");
+  const [shareToGenerateLink, set分享ToGenerateLink] = useState<分享 | null>(null);
 
   const { value: smtpEnabled } = useSecureConfigValue("smtpEnabled");
 
-  const loadShares = useCallback(async () => {
+  const load分享s = useCallback(async () => {
     try {
-      const response = await listUserShares();
-      const allShares = response.data.shares || [];
-      const sortedShares = [...allShares].sort(
+      const response = await listUser分享s();
+      const all分享s = response.data.shares || [];
+      const sorted分享s = [...all分享s].sort(
         (a, b) => new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime()
       );
 
-      setShares(sortedShares);
+      set分享s(sorted分享s);
     } catch {
       toast.error(t("shares.errors.loadFailed"));
     } finally {
@@ -34,14 +34,14 @@ export function useShares() {
   }, [t]);
 
   useEffect(() => {
-    loadShares();
-  }, [loadShares]);
+    load分享s();
+  }, [load分享s]);
 
-  const filteredShares = shares.filter(
+  const filtered分享s = shares.filter(
     (share) => share.name?.toLowerCase().includes(searchQuery.toLowerCase()) ?? false
   );
 
-  const handleCopyLink = (share: Share) => {
+  const handle复制Link = (share: 分享) => {
     if (!share.alias?.alias) return;
 
     const link = `${window.location.origin}/s/${share.alias.alias}`;
@@ -50,7 +50,7 @@ export function useShares() {
     toast.success(t("shares.messages.linkCopied"));
   };
 
-  const handleNotifyRecipients = async (share: Share) => {
+  const handleNotifyRecipients = async (share: 分享) => {
     if (!share.alias?.alias) return;
 
     const link = `${window.location.origin}/s/${share.alias.alias}`;
@@ -68,12 +68,12 @@ export function useShares() {
     isLoading,
     searchQuery,
     shareToGenerateLink,
-    filteredShares,
+    filtered分享s,
     smtpEnabled: smtpEnabled || "false",
-    setSearchQuery,
-    setShareToGenerateLink,
-    handleCopyLink,
+    set搜索Query,
+    set分享ToGenerateLink,
+    handle复制Link,
     handleNotifyRecipients,
-    loadShares,
+    load分享s,
   };
 }

@@ -1,44 +1,44 @@
 import { useRouter } from "next/navigation";
-import { IconCloudUpload, IconFolderOpen } from "@tabler/icons-react";
+import { IconCloud上传, IconFolderOpen } from "@tabler/icons-react";
 import { useTranslations } from "next-intl";
 
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import type { RecentFilesProps } from "../types";
-import { DashboardFilesView } from "./dashboard-files-view";
+import { 仪表盘FilesView } from "./dashboard-files-view";
 import { EmptyFilesState } from "./empty-file-state";
 
-export function RecentFiles({ files, fileManager, onOpenUploadModal }: RecentFilesProps) {
+export function RecentFiles({ files, fileManager, onOpen上传Modal }: RecentFilesProps) {
   const t = useTranslations();
   const router = useRouter();
 
   return (
     <Card>
       <CardHeader>
-        <div className="flex flex-col sm:flex-row justify-between sm:items-center gap-4">
-          <CardTitle className="text-xl font-semibold flex items-center gap-2">
-            <IconCloudUpload className="text-xl text-gray-500" />
+        <div class名称="flex flex-col sm:flex-row justify-between sm:items-center gap-4">
+          <CardTitle class名称="text-xl font-semibold flex items-center gap-2">
+            <IconCloud上传 class名称="text-xl text-gray-500" />
             {t("recentFiles.title")}
           </CardTitle>
 
-          <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-2">
+          <div class名称="flex flex-col sm:flex-row items-stretch sm:items-center gap-2">
             <Button
-              className="font-semibold text-sm cursor-pointer"
+              class名称="font-semibold text-sm cursor-pointer"
               variant="outline"
               size="default"
               onClick={() => router.push("/files")}
             >
-              <IconFolderOpen className="h-4 w-4" />
+              <IconFolderOpen class名称="h-4 w-4" />
               {t("recentFiles.viewAll")}
             </Button>
 
             <Button
-              className="font-semibold text-sm cursor-pointer"
+              class名称="font-semibold text-sm cursor-pointer"
               variant="outline"
               size="default"
-              onClick={onOpenUploadModal}
+              onClick={onOpen上传Modal}
             >
-              <IconCloudUpload className="h-4 w-4" />
+              <IconCloud上传 class名称="h-4 w-4" />
               {t("recentFiles.upload")}
             </Button>
           </div>
@@ -46,32 +46,32 @@ export function RecentFiles({ files, fileManager, onOpenUploadModal }: RecentFil
       </CardHeader>
       <CardContent>
         {files.length > 0 ? (
-          <DashboardFilesView
+          <仪表盘FilesView
             files={files}
-            onDelete={fileManager.setFileToDelete}
-            onDownload={fileManager.handleDownload}
+            on删除={fileManager.setFileTo删除}
+            on下载={fileManager.handle下载}
             onPreview={fileManager.setPreviewFile}
             onRename={fileManager.setFileToRename}
-            onShare={fileManager.setFileToShare}
-            onBulkDelete={fileManager.handleBulkDelete}
-            onBulkShare={fileManager.handleBulkShare}
-            onBulkDownload={fileManager.handleBulkDownload}
+            on分享={fileManager.setFileTo分享}
+            onBulk删除={fileManager.handleBulk删除}
+            onBulk分享={fileManager.handleBulk分享}
+            onBulk下载={fileManager.handleBulk下载}
             setClearSelectionCallback={fileManager.setClearSelectionCallback}
-            onUpdateName={(fileId, newName) => {
+            onUpdate名称={(fileId, new名称) => {
               const file = files.find((f) => f.id === fileId);
               if (file) {
-                fileManager.handleRename(fileId, newName, file.description);
+                fileManager.handleRename(fileId, new名称, file.description);
               }
             }}
-            onUpdateDescription={(fileId, newDescription) => {
+            onUpdate描述={(fileId, new描述) => {
               const file = files.find((f) => f.id === fileId);
               if (file) {
-                fileManager.handleRename(fileId, file.name, newDescription);
+                fileManager.handleRename(fileId, file.name, new描述);
               }
             }}
           />
         ) : (
-          <EmptyFilesState onUpload={onOpenUploadModal} />
+          <EmptyFilesState on上传={onOpen上传Modal} />
         )}
       </CardContent>
     </Card>

@@ -1,32 +1,32 @@
 "use client";
 
 import { useState } from "react";
-import { IconDownload, IconEye, IconTrash } from "@tabler/icons-react";
+import { Icon下载, IconEye, IconTrash } from "@tabler/icons-react";
 import { useTranslations } from "next-intl";
 import { toast } from "sonner";
 
 import { Button } from "@/components/ui/button";
-import { deleteReverseShareFile, downloadReverseShareFile } from "@/http/endpoints/reverse-shares";
-import type { ReverseShareFile } from "@/http/endpoints/reverse-shares/types";
+import { deleteReverse分享File, downloadReverse分享File } from "@/http/endpoints/reverse-shares";
+import type { Reverse分享File } from "@/http/endpoints/reverse-shares/types";
 import { getFileIcon } from "@/utils/file-icons";
-import { ReverseShareFilePreviewModal } from "./reverse-share-file-preview-modal";
+import { Reverse分享FilePreviewModal } from "./reverse-share-file-preview-modal";
 
 interface ReceivedFilesSectionProps {
-  files: ReverseShareFile[];
-  onFileDeleted?: () => void;
+  files: Reverse分享File[];
+  onFile删除d?: () => void;
 }
 
-export function ReceivedFilesSection({ files, onFileDeleted }: ReceivedFilesSectionProps) {
+export function ReceivedFilesSection({ files, onFile删除d }: ReceivedFilesSectionProps) {
   const t = useTranslations();
-  const [previewFile, setPreviewFile] = useState<ReverseShareFile | null>(null);
+  const [previewFile, setPreviewFile] = useState<Reverse分享File | null>(null);
 
-  const getSenderDisplay = (file: ReverseShareFile) => {
-    if (file.uploaderName && file.uploaderEmail) {
-      return `${file.uploaderName}(${file.uploaderEmail})`;
+  const getSenderDisplay = (file: Reverse分享File) => {
+    if (file.uploader名称 && file.uploader邮箱) {
+      return `${file.uploader名称}(${file.uploader邮箱})`;
     }
-    if (file.uploaderName) return file.uploaderName;
-    if (file.uploaderEmail) return file.uploaderEmail;
-    return t("reverseShares.components.fileRow.anonymous");
+    if (file.uploader名称) return file.uploader名称;
+    if (file.uploader邮箱) return file.uploader邮箱;
+    return t("reverse分享s.components.fileRow.anonymous");
   };
 
   const formatFileSize = (size: string | number | null) => {
@@ -49,14 +49,14 @@ export function ReceivedFilesSection({ files, onFileDeleted }: ReceivedFilesSect
         minute: "2-digit",
       });
     } catch {
-      return t("reverseShares.modals.details.invalidDate");
+      return t("reverse分享s.modals.details.invalidDate");
     }
   };
 
-  const handleDownload = async (file: ReverseShareFile) => {
+  const handle下载 = async (file: Reverse分享File) => {
     try {
-      const loadingToast = toast.loading(t("reverseShares.modals.details.downloading") || "Downloading...");
-      const response = await downloadReverseShareFile(file.id);
+      const loadingToast = toast.loading(t("reverse分享s.modals.details.downloading") || "下载ing...");
+      const response = await downloadReverse分享File(file.id);
 
       const link = document.createElement("a");
       link.href = response.data.url;
@@ -66,18 +66,18 @@ export function ReceivedFilesSection({ files, onFileDeleted }: ReceivedFilesSect
       document.body.removeChild(link);
 
       toast.dismiss(loadingToast);
-      toast.success(t("reverseShares.modals.details.downloadSuccess"));
+      toast.success(t("reverse分享s.modals.details.downloadSuccess"));
     } catch (error) {
-      console.error("Download error:", error);
-      toast.error(t("reverseShares.modals.details.downloadError"));
+      console.error("下载 error:", error);
+      toast.error(t("reverse分享s.modals.details.downloadError"));
     }
   };
 
-  const handleDeleteFile = async (file: ReverseShareFile) => {
+  const handle删除File = async (file: Reverse分享File) => {
     try {
-      await deleteReverseShareFile(file.id);
+      await deleteReverse分享File(file.id);
       toast.success(t("fileManager.deleteSuccess"));
-      onFileDeleted?.();
+      onFile删除d?.();
     } catch (error) {
       console.error("Error deleting file:", error);
       toast.error(t("fileManager.deleteError"));
@@ -90,24 +90,24 @@ export function ReceivedFilesSection({ files, onFileDeleted }: ReceivedFilesSect
 
   return (
     <>
-      <div className="space-y-3">
-        <h3 className="text-base font-medium text-foreground border-b pb-2">
-          {t("reverseShares.modals.details.files")} ({files.length})
+      <div class名称="space-y-3">
+        <h3 class名称="text-base font-medium text-foreground border-b pb-2">
+          {t("reverse分享s.modals.details.files")} ({files.length})
         </h3>
-        <div className="border rounded-lg bg-muted/10 p-2">
-          <div className="grid gap-1 max-h-40 overflow-y-auto">
+        <div class名称="border rounded-lg bg-muted/10 p-2">
+          <div class名称="grid gap-1 max-h-40 overflow-y-auto">
             {files.map((file) => {
               const { icon: FileIcon, color } = getFileIcon(file.name);
               return (
-                <div key={file.id} className="flex items-center gap-2 p-2 bg-background rounded border mr-2 group">
-                  <FileIcon className={`h-3.5 w-3.5 ${color} flex-shrink-0`} />
-                  <div className="flex-1 min-w-0">
-                    <div className="text-xs font-medium truncate max-w-[200px]" title={file.name}>
+                <div key={file.id} class名称="flex items-center gap-2 p-2 bg-background rounded border mr-2 group">
+                  <FileIcon class名称={`h-3.5 w-3.5 ${color} flex-shrink-0`} />
+                  <div class名称="flex-1 min-w-0">
+                    <div class名称="text-xs font-medium truncate max-w-[200px]" title={file.name}>
                       {file.name}
                     </div>
-                    <div className="flex items-center gap-2 text-xs text-muted-foreground">
+                    <div class名称="flex items-center gap-2 text-xs text-muted-foreground">
                       <span>{formatFileSize(file.size)}</span>
-                      {(file.uploaderName || file.uploaderEmail) && (
+                      {(file.uploader名称 || file.uploader邮箱) && (
                         <>
                           <span>•</span>
                           <span title={getSenderDisplay(file)}>{getSenderDisplay(file)}</span>
@@ -117,33 +117,33 @@ export function ReceivedFilesSection({ files, onFileDeleted }: ReceivedFilesSect
                       <span>{formatDate(file.createdAt)}</span>
                     </div>
                   </div>
-                  <div className="flex items-center gap-1 opacity-0 group-hover:opacity-100 transition-opacity">
+                  <div class名称="flex items-center gap-1 opacity-0 group-hover:opacity-100 transition-opacity">
                     <Button
                       variant="ghost"
                       size="sm"
-                      className="h-6 w-6 p-0"
+                      class名称="h-6 w-6 p-0"
                       onClick={() => setPreviewFile(file)}
-                      title={t("reverseShares.actions.viewDetails")}
+                      title={t("reverse分享s.actions.viewDetails")}
                     >
-                      <IconEye className="h-3 w-3" />
+                      <IconEye class名称="h-3 w-3" />
                     </Button>
                     <Button
                       variant="ghost"
                       size="sm"
-                      className="h-6 w-6 p-0"
-                      onClick={() => handleDownload(file)}
+                      class名称="h-6 w-6 p-0"
+                      onClick={() => handle下载(file)}
                       title={t("common.download")}
                     >
-                      <IconDownload className="h-3 w-3" />
+                      <Icon下载 class名称="h-3 w-3" />
                     </Button>
                     <Button
                       variant="ghost"
                       size="sm"
-                      className="h-6 w-6 p-0 text-red-600 hover:text-red-700 hover:bg-red-50"
-                      onClick={() => handleDeleteFile(file)}
+                      class名称="h-6 w-6 p-0 text-red-600 hover:text-red-700 hover:bg-red-50"
+                      onClick={() => handle删除File(file)}
                       title={t("common.delete")}
                     >
-                      <IconTrash className="h-3 w-3" />
+                      <IconTrash class名称="h-3 w-3" />
                     </Button>
                   </div>
                 </div>
@@ -154,7 +154,7 @@ export function ReceivedFilesSection({ files, onFileDeleted }: ReceivedFilesSect
       </div>
 
       {previewFile && (
-        <ReverseShareFilePreviewModal isOpen={!!previewFile} onClose={() => setPreviewFile(null)} file={previewFile} />
+        <Reverse分享FilePreviewModal isOpen={!!previewFile} on关闭={() => setPreviewFile(null)} file={previewFile} />
       )}
     </>
   );

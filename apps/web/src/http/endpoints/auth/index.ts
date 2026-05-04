@@ -3,26 +3,26 @@ import type { AxiosRequestConfig } from "axios";
 import apiInstance from "@/config/api";
 import type {
   AuthProvider,
-  CreateProviderResult,
-  DeleteProviderResult,
+  创建ProviderResult,
+  删除ProviderResult,
   GetAllProvidersResult,
   GetCurrentUserResult,
   GetEnabledProvidersResult,
-  LoginBody,
-  LoginResult,
+  登录Body,
+  登录Result,
   LogoutResult,
   NewProvider,
   OIDCConfigResult,
-  RequestPasswordResetBody,
-  RequestPasswordResetResult,
-  ResetPasswordBody,
-  ResetPasswordResult,
+  Request密码ResetBody,
+  Request密码ResetResult,
+  Reset密码Body,
+  Reset密码Result,
   UpdateProviderResult,
   UpdateProvidersOrderBody,
   UpdateProvidersOrderResult,
 } from "./types";
 
-export const login = <TData = LoginResult>(loginBody: LoginBody, options?: AxiosRequestConfig): Promise<TData> => {
+export const login = <TData = 登录Result>(loginBody: 登录Body, options?: AxiosRequestConfig): Promise<TData> => {
   return apiInstance.post(`/api/auth/login`, loginBody, options);
 };
 
@@ -30,18 +30,18 @@ export const logout = <TData = LogoutResult>(options?: AxiosRequestConfig): Prom
   return apiInstance.post(`/api/auth/logout`, undefined, options);
 };
 
-export const requestPasswordReset = <TData = RequestPasswordResetResult>(
-  requestPasswordResetBody: RequestPasswordResetBody,
+export const request密码Reset = <TData = Request密码ResetResult>(
+  request密码ResetBody: Request密码ResetBody,
   options?: AxiosRequestConfig
 ): Promise<TData> => {
-  return apiInstance.post(`/api/auth/forgot-password`, requestPasswordResetBody, options);
+  return apiInstance.post(`/api/auth/forgot-password`, request密码ResetBody, options);
 };
 
-export const resetPassword = <TData = ResetPasswordResult>(
-  resetPasswordBody: ResetPasswordBody,
+export const reset密码 = <TData = Reset密码Result>(
+  reset密码Body: Reset密码Body,
   options?: AxiosRequestConfig
 ): Promise<TData> => {
-  return apiInstance.post(`/api/auth/reset-password`, resetPasswordBody, options);
+  return apiInstance.post(`/api/auth/reset-password`, reset密码Body, options);
 };
 
 export const getCurrentUser = <TData = GetCurrentUserResult>(options?: AxiosRequestConfig): Promise<TData> => {
@@ -52,8 +52,8 @@ export const getOIDCConfig = <TData = OIDCConfigResult>(options?: AxiosRequestCo
   return apiInstance.get(`/api/auth/oidc/config`, options);
 };
 
-export const initiateOIDCLogin = (state?: string, redirectUri?: string): string => {
-  const params = new URLSearchParams();
+export const initiateOIDC登录 = (state?: string, redirectUri?: string): string => {
+  const params = new URL搜索Params();
   if (state) params.append("state", state);
   if (redirectUri) params.append("redirect_uri", redirectUri);
 
@@ -71,7 +71,7 @@ export const getAllProviders = <TData = GetAllProvidersResult>(options?: AxiosRe
   return apiInstance.get(`/api/auth/providers/all`, options);
 };
 
-export const createProvider = <TData = CreateProviderResult>(
+export const createProvider = <TData = 创建ProviderResult>(
   newProvider: NewProvider,
   options?: AxiosRequestConfig
 ): Promise<TData> => {
@@ -86,7 +86,7 @@ export const updateProvider = <TData = UpdateProviderResult>(
   return apiInstance.put(`/api/auth/providers/manage/${id}`, updates, options);
 };
 
-export const deleteProvider = <TData = DeleteProviderResult>(
+export const deleteProvider = <TData = 删除ProviderResult>(
   id: string,
   options?: AxiosRequestConfig
 ): Promise<TData> => {

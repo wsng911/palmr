@@ -10,7 +10,7 @@ import { Button } from "@/components/ui/button";
 import {
   Dialog,
   DialogContent,
-  DialogDescription,
+  Dialog描述,
   DialogFooter,
   DialogHeader,
   DialogTitle,
@@ -19,34 +19,34 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Loader } from "@/components/ui/loader";
 import { Switch } from "@/components/ui/switch";
-import { updateSharePassword } from "@/http/endpoints";
+import { update分享密码 } from "@/http/endpoints";
 
-interface ShareSecurityModalProps {
+interface 分享SecurityModalProps {
   shareId: string | null;
   share: any;
-  onClose: () => void;
+  on关闭: () => void;
   onSuccess?: () => void;
 }
 
-export function ShareSecurityModal({ shareId, share, onClose, onSuccess }: ShareSecurityModalProps) {
+export function 分享SecurityModal({ shareId, share, on关闭, onSuccess }: 分享SecurityModalProps) {
   const t = useTranslations();
   const [isLoading, setIsLoading] = useState(false);
-  const [hasPassword, setHasPassword] = useState(false);
-  const [password, setPassword] = useState("");
-  const [showPassword, setShowPassword] = useState(false);
+  const [has密码, setHas密码] = useState(false);
+  const [password, set密码] = useState("");
+  const [show密码, setShow密码] = useState(false);
 
   useEffect(() => {
     if (share?.security) {
-      const hasCurrentPassword = share.security.hasPassword || false;
-      setHasPassword(hasCurrentPassword);
-      setPassword("");
+      const hasCurrent密码 = share.security.has密码 || false;
+      setHas密码(hasCurrent密码);
+      set密码("");
     }
   }, [share]);
 
-  const handleSave = async () => {
+  const handle保存 = async () => {
     if (!shareId) return;
 
-    if (hasPassword) {
+    if (has密码) {
       if (!password.trim()) {
         toast.error(t("shareSecurity.validation.passwordRequired"));
         return;
@@ -59,22 +59,22 @@ export function ShareSecurityModal({ shareId, share, onClose, onSuccess }: Share
 
     setIsLoading(true);
     try {
-      await updateSharePassword(shareId, {
-        password: hasPassword ? password : null,
+      await update分享密码(shareId, {
+        password: has密码 ? password : null,
       });
 
-      const successMessage = hasPassword
-        ? share?.security?.hasPassword
+      const successMessage = has密码
+        ? share?.security?.has密码
           ? t("shareSecurity.success.passwordUpdated")
           : t("shareSecurity.success.passwordSet")
-        : t("shareSecurity.success.passwordRemoved");
+        : t("shareSecurity.success.password移除d");
 
       toast.success(successMessage);
 
       if (onSuccess) {
         onSuccess();
       }
-      onClose();
+      on关闭();
     } catch (error) {
       console.error("Failed to update share security:", error);
       toast.error(t("shareSecurity.error.updateFailed"));
@@ -83,111 +83,111 @@ export function ShareSecurityModal({ shareId, share, onClose, onSuccess }: Share
     }
   };
 
-  const handlePasswordToggle = (checked: boolean) => {
-    setHasPassword(checked);
+  const handle密码Toggle = (checked: boolean) => {
+    setHas密码(checked);
     if (!checked) {
-      setPassword("");
-      setShowPassword(false);
+      set密码("");
+      setShow密码(false);
     }
   };
 
-  const togglePasswordVisibility = () => {
-    setShowPassword(!showPassword);
+  const toggle密码Visibility = () => {
+    setShow密码(!show密码);
   };
 
   const getButtonText = () => {
     if (isLoading) {
       return (
-        <div className="flex items-center gap-2">
+        <div class名称="flex items-center gap-2">
           <Loader size="sm" />
-          {share?.security?.hasPassword ? t("common.updating") : t("common.saving")}
+          {share?.security?.has密码 ? t("common.updating") : t("common.saving")}
         </div>
       );
     }
-    return share?.security?.hasPassword ? t("common.update") : t("common.save");
+    return share?.security?.has密码 ? t("common.update") : t("common.save");
   };
 
   return (
-    <Dialog open={!!shareId} onOpenChange={() => onClose()}>
-      <DialogContent className="sm:max-w-[500px]">
+    <Dialog open={!!shareId} onOpenChange={() => on关闭()}>
+      <DialogContent class名称="sm:max-w-[500px]">
         <DialogHeader>
           <DialogTitle>{t("shareSecurity.title")}</DialogTitle>
-          <DialogDescription>{t("shareSecurity.subtitle")}</DialogDescription>
+          <Dialog描述>{t("shareSecurity.subtitle")}</Dialog描述>
         </DialogHeader>
 
-        <div className="py-4 space-y-6">
-          <div className="space-y-3">
-            <h3 className="text-sm font-medium text-foreground">{t("shareSecurity.currentStatus")}</h3>
-            <div className="flex gap-2">
-              {share?.security?.hasPassword ? (
+        <div class名称="py-4 space-y-6">
+          <div class名称="space-y-3">
+            <h3 class名称="text-sm font-medium text-foreground">{t("shareSecurity.current状态")}</h3>
+            <div class名称="flex gap-2">
+              {share?.security?.has密码 ? (
                 <Badge
                   variant="secondary"
-                  className="bg-yellow-500/20 text-yellow-800 border-yellow-300 dark:bg-yellow-500/10 dark:text-yellow-400 dark:border-yellow-500/20"
+                  class名称="bg-yellow-500/20 text-yellow-800 border-yellow-300 dark:bg-yellow-500/10 dark:text-yellow-400 dark:border-yellow-500/20"
                 >
-                  <IconLock className="h-3 w-3 mr-1" />
+                  <IconLock class名称="h-3 w-3 mr-1" />
                   {t("shareDetails.passwordProtected")}
                 </Badge>
               ) : (
                 <Badge
                   variant="secondary"
-                  className="bg-green-500/20 text-green-800 border-green-300 dark:bg-green-500/10 dark:text-green-400 dark:border-green-500/20"
+                  class名称="bg-green-500/20 text-green-800 border-green-300 dark:bg-green-500/10 dark:text-green-400 dark:border-green-500/20"
                 >
-                  <IconLockOpen className="h-3 w-3 mr-1" />
+                  <IconLockOpen class名称="h-3 w-3 mr-1" />
                   {t("shareDetails.publicAccess")}
                 </Badge>
               )}
             </div>
           </div>
 
-          <div className="space-y-4">
-            <div className="flex items-center space-x-2">
-              <Switch id="password-protection" checked={hasPassword} onCheckedChange={handlePasswordToggle} />
-              <Label htmlFor="password-protection" className="flex items-center gap-2">
+          <div class名称="space-y-4">
+            <div class名称="flex items-center space-x-2">
+              <Switch id="password-protection" checked={has密码} onCheckedChange={handle密码Toggle} />
+              <Label htmlFor="password-protection" class名称="flex items-center gap-2">
                 <IconLock size={16} />
                 {t("shareSecurity.passwordProtection")}
               </Label>
             </div>
 
-            {hasPassword && (
-              <div className="space-y-4 pl-6 border-l-2 border-muted">
-                {share?.security?.hasPassword && (
-                  <div className="bg-muted/50 border border-border rounded-lg p-3">
-                    <p className="text-sm text-muted-foreground">{t("shareSecurity.existingPasswordMessage")}</p>
+            {has密码 && (
+              <div class名称="space-y-4 pl-6 border-l-2 border-muted">
+                {share?.security?.has密码 && (
+                  <div class名称="bg-muted/50 border border-border rounded-lg p-3">
+                    <p class名称="text-sm text-muted-foreground">{t("shareSecurity.existing密码Message")}</p>
                   </div>
                 )}
 
-                <div className="space-y-2">
+                <div class名称="space-y-2">
                   <Label htmlFor="password">
-                    {share?.security?.hasPassword ? t("shareSecurity.newPassword") : t("shareSecurity.password")}
+                    {share?.security?.has密码 ? t("shareSecurity.new密码") : t("shareSecurity.password")}
                   </Label>
-                  <div className="relative">
+                  <div class名称="relative">
                     <Input
                       id="password"
-                      type={showPassword ? "text" : "password"}
+                      type={show密码 ? "text" : "password"}
                       value={password}
-                      onChange={(e) => setPassword(e.target.value)}
+                      onChange={(e) => set密码(e.target.value)}
                       placeholder={t("shareSecurity.passwordPlaceholder")}
-                      className="pr-10"
+                      class名称="pr-10"
                     />
                     <Button
                       type="button"
                       variant="ghost"
                       size="icon"
-                      className="absolute right-0 top-0 h-full w-10 hover:bg-transparent"
-                      onClick={togglePasswordVisibility}
+                      class名称="absolute right-0 top-0 h-full w-10 hover:bg-transparent"
+                      onClick={toggle密码Visibility}
                     >
-                      {showPassword ? (
-                        <IconEyeOff className="h-4 w-4 text-muted-foreground hover:text-foreground" />
+                      {show密码 ? (
+                        <IconEyeOff class名称="h-4 w-4 text-muted-foreground hover:text-foreground" />
                       ) : (
-                        <IconEye className="h-4 w-4 text-muted-foreground hover:text-foreground" />
+                        <IconEye class名称="h-4 w-4 text-muted-foreground hover:text-foreground" />
                       )}
                     </Button>
                   </div>
                 </div>
 
-                <div className="text-xs text-muted-foreground space-y-1">
+                <div class名称="text-xs text-muted-foreground space-y-1">
                   <p>{t("shareSecurity.passwordRequirements.title")}</p>
-                  <ul className="list-disc list-inside space-y-1 ml-2">
+                  <ul class名称="list-disc list-inside space-y-1 ml-2">
                     <li>{t("shareSecurity.passwordRequirements.minLength")}</li>
                   </ul>
                 </div>
@@ -195,21 +195,21 @@ export function ShareSecurityModal({ shareId, share, onClose, onSuccess }: Share
             )}
           </div>
 
-          <div className="bg-muted/30 p-3 rounded-lg">
-            <div className="text-sm space-y-1">
-              <p className="font-medium text-muted-foreground">{t("shareSecurity.info.title")}</p>
-              <p className="text-muted-foreground">
-                {hasPassword ? t("shareSecurity.info.withPassword") : t("shareSecurity.info.withoutPassword")}
+          <div class名称="bg-muted/30 p-3 rounded-lg">
+            <div class名称="text-sm space-y-1">
+              <p class名称="font-medium text-muted-foreground">{t("shareSecurity.info.title")}</p>
+              <p class名称="text-muted-foreground">
+                {has密码 ? t("shareSecurity.info.with密码") : t("shareSecurity.info.without密码")}
               </p>
             </div>
           </div>
         </div>
 
         <DialogFooter>
-          <Button variant="outline" onClick={onClose} disabled={isLoading}>
+          <Button variant="outline" onClick={on关闭} disabled={isLoading}>
             {t("common.cancel")}
           </Button>
-          <Button onClick={handleSave} disabled={isLoading}>
+          <Button onClick={handle保存} disabled={isLoading}>
             {getButtonText()}
           </Button>
         </DialogFooter>

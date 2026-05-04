@@ -19,15 +19,15 @@ export interface CheckHealth200 {
   timestamp: string;
 }
 
-export interface CheckUploadAllowed200 extends DiskSpaceInfo {
+export interface Check上传Allowed200 extends DiskSpaceInfo {
   fileSizeInfo: FileSizeInfo;
 }
 
 export type GetDiskSpace200 = DiskSpaceInfo;
 
 export interface GetAppInfo200 {
-  appName: string;
-  appDescription: string;
+  app名称: string;
+  app描述: string;
   appLogo: string;
   firstUserAccess: boolean;
 }
@@ -37,26 +37,26 @@ export interface GetSystemInfo200 {
   s3Enabled: boolean;
 }
 
-export interface RemoveLogo200 {
+export interface 移除Logo200 {
   message: string;
 }
 
-export interface UploadLogo200 {
+export interface 上传Logo200 {
   logo: string;
 }
 
-export interface CheckUploadAllowedParams {
+export interface Check上传AllowedParams {
   fileSize: string;
 }
 
-export interface UploadLogoBody {
+export interface 上传LogoBody {
   file?: unknown;
 }
 
 export type GetAppInfoResult = AxiosResponse<GetAppInfo200>;
 export type GetSystemInfoResult = AxiosResponse<GetSystemInfo200>;
-export type UploadLogoResult = AxiosResponse<UploadLogo200>;
-export type RemoveLogoResult = AxiosResponse<RemoveLogo200>;
+export type 上传LogoResult = AxiosResponse<上传Logo200>;
+export type 移除LogoResult = AxiosResponse<移除Logo200>;
 export type CheckHealthResult = AxiosResponse<CheckHealth200>;
 export type GetDiskSpaceResult = AxiosResponse<GetDiskSpace200>;
-export type CheckUploadAllowedResult = AxiosResponse<CheckUploadAllowed200>;
+export type Check上传AllowedResult = AxiosResponse<Check上传Allowed200>;

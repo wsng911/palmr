@@ -8,7 +8,7 @@ import { toast } from "sonner";
 import { z } from "zod";
 
 import { useAppInfo } from "@/contexts/app-info-context";
-import { useShareContext } from "@/contexts/share-context";
+import { use分享Context } from "@/contexts/share-context";
 import { useAdminConfigs } from "@/hooks/use-secure-configs";
 import { bulkUpdateConfigs } from "@/http/endpoints";
 import { Config, ConfigType, GroupFormData } from "../types";
@@ -19,7 +19,7 @@ const createSchemas = () => ({
   }),
 });
 
-export function useSettings() {
+export function use设置() {
   const t = useTranslations();
   const { settingsSchema } = createSchemas();
   const [isLoading, setIsLoading] = useState(true);
@@ -32,7 +32,7 @@ export function useSettings() {
     storage: true,
   });
   const { refreshAppInfo } = useAppInfo();
-  const { refreshShareContext } = useShareContext();
+  const { refresh分享Context } = use分享Context();
 
   const {
     configs: adminConfigsList,
@@ -91,8 +91,8 @@ export function useSettings() {
               "smtpNoAuth",
               "smtpUser",
               "smtpPass",
-              "smtpFromName",
-              "smtpFromEmail",
+              "smtpFrom名称",
+              "smtpFrom邮箱",
             ];
 
             const aIndex = smtpOrder.indexOf(a.key);
@@ -119,13 +119,13 @@ export function useSettings() {
       setConfigs(configsData);
       setGroupedConfigs(grouped);
 
-      Object.entries(grouped).forEach(([groupName, groupConfigs]) => {
-        if (groupName === "auth-providers") {
+      Object.entries(grouped).forEach(([group名称, groupConfigs]) => {
+        if (group名称 === "auth-providers") {
           return;
         }
 
-        if (groupName === "general" || groupName === "email" || groupName === "security" || groupName === "storage") {
-          const group = groupName as ValidGroup;
+        if (group名称 === "general" || group名称 === "email" || group名称 === "security" || group名称 === "storage") {
+          const group = group名称 as ValidGroup;
           const groupConfigData = groupConfigs.reduce(
             (acc, config) => {
               acc[config.key] = configsData[config.key];
@@ -142,7 +142,7 @@ export function useSettings() {
     }
   }, [configsLoading, adminConfigsList, groupForms]);
 
-  const onGroupSubmit = async (group: ValidGroup, data: GroupFormData) => {
+  const onGroup提交 = async (group: ValidGroup, data: GroupFormData) => {
     try {
       const groupConfigKeys = groupedConfigs[group].map((config) => config.key);
       const configsToUpdate = Object.entries(data.configs)
@@ -168,7 +168,7 @@ export function useSettings() {
       await reloadConfigs();
 
       if (group === "email") {
-        await refreshShareContext();
+        await refresh分享Context();
       }
 
       await refreshAppInfo();
@@ -201,7 +201,7 @@ export function useSettings() {
     collapsedGroups,
     groupForms,
     toggleCollapse,
-    onGroupSubmit,
+    onGroup提交,
     error: configsError,
     isUnauthorized,
   };

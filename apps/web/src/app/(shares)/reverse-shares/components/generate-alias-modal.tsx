@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useEffect, useState } from "react";
-import { IconCopy, IconDice, IconLink } from "@tabler/icons-react";
+import { Icon复制, IconDice, IconLink } from "@tabler/icons-react";
 import { useTranslations } from "next-intl";
 import { useForm } from "react-hook-form";
 
@@ -9,7 +9,7 @@ import { Button } from "@/components/ui/button";
 import {
   Dialog,
   DialogContent,
-  DialogDescription,
+  Dialog描述,
   DialogFooter,
   DialogHeader,
   DialogTitle,
@@ -17,31 +17,31 @@ import {
 import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from "@/components/ui/form";
 import { Input } from "@/components/ui/input";
 import { customNanoid } from "@/lib/utils";
-import { ReverseShare } from "../hooks/use-reverse-shares";
+import { Reverse分享 } from "../hooks/use-reverse-shares";
 
 interface GenerateAliasFormData {
   alias: string;
 }
 
 interface GenerateAliasModalProps {
-  reverseShare: ReverseShare | null;
+  reverse分享: Reverse分享 | null;
   isOpen: boolean;
-  onClose: () => void;
-  onCreateAlias: (reverseShareId: string, alias: string) => Promise<void>;
-  onCopyLink: (reverseShare: ReverseShare) => void;
+  on关闭: () => void;
+  on创建Alias: (reverse分享Id: string, alias: string) => Promise<void>;
+  on复制Link: (reverse分享: Reverse分享) => void;
 }
 
 const generateDefaultAlias = () => customNanoid(10, "0123456789abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ");
 
 export function GenerateAliasModal({
-  reverseShare,
+  reverse分享,
   isOpen,
-  onClose,
-  onCreateAlias,
-  onCopyLink,
+  on关闭,
+  on创建Alias,
+  on复制Link,
 }: GenerateAliasModalProps) {
   const t = useTranslations();
-  const [isSubmitting, setIsSubmitting] = useState(false);
+  const [is提交ting, setIs提交ting] = useState(false);
   const [origin, setOrigin] = useState("");
 
   useEffect(() => {
@@ -55,95 +55,95 @@ export function GenerateAliasModal({
   });
 
   React.useEffect(() => {
-    if (reverseShare) {
-      if (reverseShare.alias?.alias) {
-        form.setValue("alias", reverseShare.alias.alias);
+    if (reverse分享) {
+      if (reverse分享.alias?.alias) {
+        form.setValue("alias", reverse分享.alias.alias);
       } else {
         form.setValue("alias", generateDefaultAlias());
       }
     }
-  }, [reverseShare, form]);
+  }, [reverse分享, form]);
 
-  const onSubmit = async (data: GenerateAliasFormData) => {
-    if (!reverseShare) return;
+  const on提交 = async (data: GenerateAliasFormData) => {
+    if (!reverse分享) return;
 
-    setIsSubmitting(true);
+    setIs提交ting(true);
     try {
-      await onCreateAlias(reverseShare.id, data.alias);
-      onClose();
+      await on创建Alias(reverse分享.id, data.alias);
+      on关闭();
     } catch {
     } finally {
-      setIsSubmitting(false);
+      setIs提交ting(false);
     }
   };
 
-  const handleCopyLink = () => {
-    if (reverseShare) {
-      onCopyLink(reverseShare);
+  const handle复制Link = () => {
+    if (reverse分享) {
+      on复制Link(reverse分享);
     }
   };
 
-  const hasExistingAlias = reverseShare?.alias?.alias;
+  const hasExistingAlias = reverse分享?.alias?.alias;
   const currentLink = hasExistingAlias ? `${origin}/r/${hasExistingAlias}` : null;
 
   return (
-    <Dialog open={isOpen} onOpenChange={onClose}>
-      <DialogContent className="sm:max-w-lg max-w-[95vw] overflow-hidden">
+    <Dialog open={isOpen} onOpenChange={on关闭}>
+      <DialogContent class名称="sm:max-w-lg max-w-[95vw] overflow-hidden">
         <DialogHeader>
-          <DialogTitle className="flex items-center gap-2">
+          <DialogTitle class名称="flex items-center gap-2">
             <IconLink size={20} />
-            {hasExistingAlias ? t("reverseShares.modals.alias.editTitle") : t("reverseShares.modals.alias.createTitle")}
+            {hasExistingAlias ? t("reverse分享s.modals.alias.editTitle") : t("reverse分享s.modals.alias.createTitle")}
           </DialogTitle>
-          <DialogDescription>
+          <Dialog描述>
             {hasExistingAlias
-              ? t("reverseShares.modals.alias.editDescription")
-              : t("reverseShares.modals.alias.createDescription")}
-          </DialogDescription>
+              ? t("reverse分享s.modals.alias.edit描述")
+              : t("reverse分享s.modals.alias.create描述")}
+          </Dialog描述>
         </DialogHeader>
 
         <Form {...form}>
-          <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-4">
+          <form on提交={form.handle提交(on提交)} class名称="space-y-4">
             <FormField
               control={form.control}
               name="alias"
               rules={{
-                required: t("reverseShares.modals.alias.validation.required"),
+                required: t("reverse分享s.modals.alias.validation.required"),
                 minLength: {
                   value: 3,
-                  message: t("reverseShares.modals.alias.validation.minLength"),
+                  message: t("reverse分享s.modals.alias.validation.minLength"),
                 },
                 maxLength: {
                   value: 50,
-                  message: t("reverseShares.modals.alias.validation.maxLength"),
+                  message: t("reverse分享s.modals.alias.validation.maxLength"),
                 },
                 pattern: {
                   value: /^[a-zA-Z0-9-_]+$/,
-                  message: t("reverseShares.modals.alias.validation.pattern"),
+                  message: t("reverse分享s.modals.alias.validation.pattern"),
                 },
               }}
               render={({ field }) => (
                 <FormItem>
-                  <div className="flex items-center justify-between">
-                    <FormLabel>{t("reverseShares.modals.alias.aliasLabel")}</FormLabel>
+                  <div class名称="flex items-center justify-between">
+                    <FormLabel>{t("reverse分享s.modals.alias.aliasLabel")}</FormLabel>
                     <Button
                       type="button"
                       variant="ghost"
                       size="sm"
-                      className="h-6 px-2 text-xs text-muted-foreground hover:text-foreground"
+                      class名称="h-6 px-2 text-xs text-muted-foreground hover:text-foreground"
                       onClick={() => {
                         const randomAlias = generateDefaultAlias();
                         field.onChange(randomAlias);
                       }}
-                      title={t("reverseShares.modals.alias.randomTooltip")}
+                      title={t("reverse分享s.modals.alias.randomTooltip")}
                     >
-                      <IconDice className="h-4 w-4" />
+                      <IconDice class名称="h-4 w-4" />
                     </Button>
                   </div>
                   <FormControl>
                     <Input
-                      placeholder={t("reverseShares.modals.alias.aliasPlaceholder")}
+                      placeholder={t("reverse分享s.modals.alias.aliasPlaceholder")}
                       maxLength={50}
-                      className="max-w-full"
+                      class名称="max-w-full"
                       {...field}
                       onChange={(e) => {
                         const value = e.target.value
@@ -156,28 +156,28 @@ export function GenerateAliasModal({
                   </FormControl>
 
                   {field.value && field.value.length >= 3 && (
-                    <div className="mt-2 p-2 bg-primary/5 border border-primary/20 rounded-md overflow-hidden">
-                      <label className="text-xs text-muted-foreground block mb-1">
-                        {t("reverseShares.modals.alias.preview")}
+                    <div class名称="mt-2 p-2 bg-primary/5 border border-primary/20 rounded-md overflow-hidden">
+                      <label class名称="text-xs text-muted-foreground block mb-1">
+                        {t("reverse分享s.modals.alias.preview")}
                       </label>
-                      <code className="block text-xs font-mono text-primary bg-primary/10 px-2 py-1 rounded w-full truncate">
+                      <code class名称="block text-xs font-mono text-primary bg-primary/10 px-2 py-1 rounded w-full truncate">
                         {origin}/r/{field.value}
                       </code>
                     </div>
                   )}
 
-                  <p className="text-xs text-muted-foreground">{t("reverseShares.modals.alias.help")}</p>
+                  <p class名称="text-xs text-muted-foreground">{t("reverse分享s.modals.alias.help")}</p>
                   <FormMessage />
                 </FormItem>
               )}
             />
 
             {currentLink && (
-              <div className="space-y-2">
-                <label className="text-sm font-medium">{t("reverseShares.modals.alias.currentLink")}</label>
-                <div className="flex items-center gap-2 p-3 bg-muted rounded-md min-w-0 max-w-full overflow-hidden">
-                  <div className="flex-1 min-w-0 max-w-full overflow-hidden">
-                    <code className="block text-sm font-mono bg-background px-2 py-1 rounded border w-full truncate">
+              <div class名称="space-y-2">
+                <label class名称="text-sm font-medium">{t("reverse分享s.modals.alias.currentLink")}</label>
+                <div class名称="flex items-center gap-2 p-3 bg-muted rounded-md min-w-0 max-w-full overflow-hidden">
+                  <div class名称="flex-1 min-w-0 max-w-full overflow-hidden">
+                    <code class名称="block text-sm font-mono bg-background px-2 py-1 rounded border w-full truncate">
                       {currentLink}
                     </code>
                   </div>
@@ -185,35 +185,35 @@ export function GenerateAliasModal({
                     type="button"
                     variant="outline"
                     size="sm"
-                    onClick={handleCopyLink}
-                    className="shrink-0"
-                    title={t("reverseShares.modals.alias.copyCurrentLink")}
+                    onClick={handle复制Link}
+                    class名称="shrink-0"
+                    title={t("reverse分享s.modals.alias.copyCurrentLink")}
                   >
-                    <IconCopy className="h-4 w-4" />
+                    <Icon复制 class名称="h-4 w-4" />
                   </Button>
                 </div>
               </div>
             )}
 
-            <DialogFooter className="gap-2">
-              <Button type="button" variant="outline" onClick={onClose} disabled={isSubmitting}>
-                {t("reverseShares.modals.alias.cancel")}
+            <DialogFooter class名称="gap-2">
+              <Button type="button" variant="outline" onClick={on关闭} disabled={is提交ting}>
+                {t("reverse分享s.modals.alias.cancel")}
               </Button>
               <Button
                 type="submit"
-                disabled={isSubmitting || !form.formState.isValid || form.watch("alias").length < 3}
+                disabled={is提交ting || !form.formState.isValid || form.watch("alias").length < 3}
               >
-                {isSubmitting ? (
-                  <div className="flex items-center gap-2">
-                    <div className="animate-spin">⠋</div>
+                {is提交ting ? (
+                  <div class名称="flex items-center gap-2">
+                    <div class名称="animate-spin">⠋</div>
                     {hasExistingAlias
-                      ? t("reverseShares.modals.alias.updating")
-                      : t("reverseShares.modals.alias.creating")}
+                      ? t("reverse分享s.modals.alias.updating")
+                      : t("reverse分享s.modals.alias.creating")}
                   </div>
                 ) : hasExistingAlias ? (
-                  t("reverseShares.modals.alias.update")
+                  t("reverse分享s.modals.alias.update")
                 ) : (
-                  t("reverseShares.modals.alias.create")
+                  t("reverse分享s.modals.alias.create")
                 )}
               </Button>
             </DialogFooter>

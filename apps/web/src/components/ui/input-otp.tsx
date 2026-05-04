@@ -7,29 +7,29 @@ import { MinusIcon } from "lucide-react";
 import { cn } from "@/lib/utils";
 
 function InputOTP({
-  className,
-  containerClassName,
+  class名称,
+  containerClass名称,
   ...props
 }: React.ComponentProps<typeof OTPInput> & {
-  containerClassName?: string;
+  containerClass名称?: string;
 }) {
   return (
     <OTPInput
       data-slot="input-otp"
-      containerClassName={cn("flex items-center gap-2 has-disabled:opacity-50", containerClassName)}
-      className={cn("disabled:cursor-not-allowed", className)}
+      containerClass名称={cn("flex items-center gap-2 has-disabled:opacity-50", containerClass名称)}
+      class名称={cn("disabled:cursor-not-allowed", class名称)}
       {...props}
     />
   );
 }
 
-function InputOTPGroup({ className, ...props }: React.ComponentProps<"div">) {
-  return <div data-slot="input-otp-group" className={cn("flex items-center", className)} {...props} />;
+function InputOTPGroup({ class名称, ...props }: React.ComponentProps<"div">) {
+  return <div data-slot="input-otp-group" class名称={cn("flex items-center", class名称)} {...props} />;
 }
 
 function InputOTPSlot({
   index,
-  className,
+  class名称,
   ...props
 }: React.ComponentProps<"div"> & {
   index: number;
@@ -41,16 +41,16 @@ function InputOTPSlot({
     <div
       data-slot="input-otp-slot"
       data-active={isActive}
-      className={cn(
+      class名称={cn(
         "data-[active=true]:border-ring data-[active=true]:ring-ring/50 data-[active=true]:aria-invalid:ring-destructive/20 dark:data-[active=true]:aria-invalid:ring-destructive/40 aria-invalid:border-destructive data-[active=true]:aria-invalid:border-destructive dark:bg-input/30 border-input relative flex h-9 w-9 items-center justify-center border-y border-r text-sm shadow-xs transition-all outline-none first:rounded-l-md first:border-l last:rounded-r-md data-[active=true]:z-10 data-[active=true]:ring-[3px]",
-        className
+        class名称
       )}
       {...props}
     >
       {char}
       {hasFakeCaret && (
-        <div className="pointer-events-none absolute inset-0 flex items-center justify-center">
-          <div className="animate-caret-blink bg-foreground h-4 w-px duration-1000" />
+        <div class名称="pointer-events-none absolute inset-0 flex items-center justify-center">
+          <div class名称="animate-caret-blink bg-foreground h-4 w-px duration-1000" />
         </div>
       )}
     </div>

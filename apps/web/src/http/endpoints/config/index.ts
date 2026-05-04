@@ -25,7 +25,7 @@ export const updateConfig = <TData = UpdateConfigResult>(
  * List public configurations (excludes sensitive data)
  * @summary List public configurations
  */
-export const getPublicConfigs = <TData = GetAllConfigsResult>(options?: AxiosRequestConfig): Promise<TData> => {
+export const get公开Configs = <TData = GetAllConfigsResult>(options?: AxiosRequestConfig): Promise<TData> => {
   return apiInstance.get(`/api/app/configs/public`, options);
 };
 

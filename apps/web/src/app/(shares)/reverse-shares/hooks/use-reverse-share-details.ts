@@ -1,10 +1,10 @@
 import { useState } from "react";
 import { useTranslations } from "next-intl";
 
-export function useReverseShareDetails() {
+export function useReverse分享Details() {
   const t = useTranslations();
   const [showAliasModal, setShowAliasModal] = useState(false);
-  const [showPasswordModal, setShowPasswordModal] = useState(false);
+  const [show密码Modal, setShow密码Modal] = useState(false);
 
   const formatDate = (dateString: string | null) => {
     if (!dateString) return t("common.notAvailable");
@@ -22,7 +22,7 @@ export function useReverseShareDetails() {
   };
 
   const formatFileSize = (size: string | number | null) => {
-    if (!size) return t("reverseShares.labels.noLimit");
+    if (!size) return t("reverse分享s.labels.noLimit");
     const sizeInBytes = typeof size === "string" ? parseInt(size) : size;
     if (sizeInBytes === 0) return "0 B";
     const units = ["B", "KB", "MB", "GB"];
@@ -31,15 +31,15 @@ export function useReverseShareDetails() {
     return `${parseFloat((sizeInBytes / Math.pow(k, i)).toFixed(1))} ${units[i]}`;
   };
 
-  const getDisplayValue = (reverseShare: any, field: string, pendingChanges: Record<string, any>) => {
+  const getDisplayValue = (reverse分享: any, field: string, pendingChanges: Record<string, any>) => {
     const pendingChange = pendingChanges[field];
     if (pendingChange !== undefined) {
       return pendingChange;
     }
-    return reverseShare?.[field];
+    return reverse分享?.[field];
   };
 
-  const generateReverseShareLink = (alias?: string) => {
+  const generateReverse分享Link = (alias?: string) => {
     if (!alias) return null;
     return `${window.location.origin}/r/${alias}`;
   };
@@ -47,11 +47,11 @@ export function useReverseShareDetails() {
   return {
     showAliasModal,
     setShowAliasModal,
-    showPasswordModal,
-    setShowPasswordModal,
+    show密码Modal,
+    setShow密码Modal,
     formatDate,
     formatFileSize,
     getDisplayValue,
-    generateReverseShareLink,
+    generateReverse分享Link,
   };
 }

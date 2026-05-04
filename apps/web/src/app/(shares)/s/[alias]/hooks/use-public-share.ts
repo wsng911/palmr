@@ -1,13 +1,13 @@
 "use client";
 
 import { useCallback, useEffect, useState } from "react";
-import { useParams, useRouter, useSearchParams } from "next/navigation";
+import { useParams, useRouter, use搜索Params } from "next/navigation";
 import { useTranslations } from "next-intl";
 import { toast } from "sonner";
 
-import { getShareByAlias } from "@/http/endpoints/index";
-import type { Share } from "@/http/endpoints/shares/types";
-import { getCachedDownloadUrl } from "@/lib/download-url-cache";
+import { get分享ByAlias } from "@/http/endpoints/index";
+import type { 分享 } from "@/http/endpoints/shares/types";
+import { getCached下载Url } from "@/lib/download-url-cache";
 
 const createSlug = (name: string): string => {
   return name
@@ -54,7 +54,7 @@ const findFolderByPathSlug = (folders: any[], pathSlug: string): any | null => {
   return currentFolder;
 };
 
-interface ShareBrowseState {
+interface 分享BrowseState {
   folders: any[];
   files: any[];
   path: any[];
@@ -62,19 +62,19 @@ interface ShareBrowseState {
   error: string | null;
 }
 
-export function usePublicShare() {
+export function use公开分享() {
   const t = useTranslations();
   const params = useParams();
-  const searchParams = useSearchParams();
+  const searchParams = use搜索Params();
   const router = useRouter();
   const alias = params?.alias as string;
-  const [share, setShare] = useState<Share | null>(null);
+  const [share, set分享] = useState<分享 | null>(null);
   const [isLoading, setIsLoading] = useState(true);
-  const [password, setPassword] = useState("");
-  const [isPasswordModalOpen, setIsPasswordModalOpen] = useState(false);
-  const [isPasswordError, setIsPasswordError] = useState(false);
+  const [password, set密码] = useState("");
+  const [is密码ModalOpen, setIs密码ModalOpen] = useState(false);
+  const [is密码Error, setIs密码Error] = useState(false);
 
-  const [browseState, setBrowseState] = useState<ShareBrowseState>({
+  const [browseState, setBrowseState] = useState<分享BrowseState>({
     folders: [],
     files: [],
     path: [],
@@ -83,7 +83,7 @@ export function usePublicShare() {
   });
   const urlFolderSlug = searchParams.get("folder") || null;
   const [currentFolderId, setCurrentFolderId] = useState<string | null>(null);
-  const [searchQuery, setSearchQuery] = useState("");
+  const [searchQuery, set搜索Query] = useState("");
 
   const getFolderIdFromPathSlug = useCallback((pathSlug: string | null, folders: any[]): string | null => {
     if (!pathSlug) return null;
@@ -96,17 +96,17 @@ export function usePublicShare() {
     return createFolderPathSlug(folders, folderId);
   }, []);
 
-  const loadShare = useCallback(
-    async (sharePassword?: string) => {
+  const load分享 = useCallback(
+    async (share密码?: string) => {
       if (!alias) return;
 
-      const handleShareError = (error: any) => {
-        if (error.response?.data?.error === "Password required") {
-          setIsPasswordModalOpen(true);
-          setShare(null);
+      const handle分享Error = (error: any) => {
+        if (error.response?.data?.error === "密码 required") {
+          setIs密码ModalOpen(true);
+          set分享(null);
         } else if (error.response?.data?.error === "Invalid password") {
-          setIsPasswordError(true);
-          toast.error(t("share.errors.invalidPassword"));
+          setIs密码Error(true);
+          toast.error(t("share.errors.invalid密码"));
         } else {
           toast.error(t("share.errors.loadFailed"));
         }
@@ -114,13 +114,13 @@ export function usePublicShare() {
 
       try {
         setIsLoading(true);
-        const response = await getShareByAlias(alias, sharePassword ? { password: sharePassword } : undefined);
+        const response = await get分享ByAlias(alias, share密码 ? { password: share密码 } : undefined);
 
-        setShare(response.data.share);
-        setIsPasswordModalOpen(false);
-        setIsPasswordError(false);
+        set分享(response.data.share);
+        setIs密码ModalOpen(false);
+        setIs密码Error(false);
       } catch (error: any) {
-        handleShareError(error);
+        handle分享Error(error);
       } finally {
         setIsLoading(false);
       }
@@ -195,7 +195,7 @@ export function usePublicShare() {
       setCurrentFolderId(targetFolderId);
       loadFolderContents(targetFolderId);
 
-      const params = new URLSearchParams(searchParams);
+      const params = new URL搜索Params(searchParams);
       if (targetFolderId && share?.folders) {
         const folderPathSlug = getFolderPathSlugFromId(targetFolderId, share.folders);
         if (folderPathSlug) {
@@ -211,18 +211,18 @@ export function usePublicShare() {
     [loadFolderContents, searchParams, router, alias, share?.folders, getFolderPathSlugFromId]
   );
 
-  const handleSearch = useCallback((query: string) => {
-    setSearchQuery(query);
+  const handle搜索 = useCallback((query: string) => {
+    set搜索Query(query);
   }, []);
 
-  const handlePasswordSubmit = async () => {
-    await loadShare(password);
+  const handle密码提交 = async () => {
+    await load分享(password);
   };
 
-  const handleFolderDownload = async (folderId: string, folderName: string) => {
+  const handleFolder下载 = async (folderId: string, folder名称: string) => {
     try {
       if (!share) {
-        throw new Error("Share data not available");
+        throw new Error("分享 data not available");
       }
 
       // Get all files in this folder and subfolders with their paths
@@ -251,7 +251,7 @@ export function usePublicShare() {
       const folderFilesWithPath = getFolderFilesWithPath(folderId);
 
       if (folderFilesWithPath.length === 0) {
-        toast.error(t("shareManager.noFilesToDownload"));
+        toast.error(t("shareManager.noFilesTo下载"));
         return;
       }
 
@@ -261,8 +261,8 @@ export function usePublicShare() {
         // Get presigned URLs for all files with their relative paths
         const downloadItems = await Promise.all(
           folderFilesWithPath.map(async ({ file, path }) => {
-            const url = await getCachedDownloadUrl(
-              file.objectName,
+            const url = await getCached下载Url(
+              file.object名称,
               password ? { headers: { "x-share-password": password } } : undefined
             );
             return {
@@ -272,16 +272,16 @@ export function usePublicShare() {
           })
         );
 
-        // Create ZIP with all files
+        // 创建 ZIP with all files
         const { downloadFilesAsZip } = await import("@/utils/zip-download");
-        const zipName = `${folderName}.zip`;
-        await downloadFilesAsZip(downloadItems, zipName);
+        const zip名称 = `${folder名称}.zip`;
+        await downloadFilesAsZip(downloadItems, zip名称);
 
         toast.dismiss(loadingToast);
-        toast.success(t("shareManager.zipDownloadSuccess"));
+        toast.success(t("shareManager.zip下载Success"));
       } catch (error) {
         toast.dismiss(loadingToast);
-        toast.error(t("shareManager.zipDownloadError"));
+        toast.error(t("shareManager.zip下载Error"));
         throw error;
       }
     } catch (error) {
@@ -290,24 +290,24 @@ export function usePublicShare() {
     }
   };
 
-  const handleDownload = async (objectName: string, fileName: string) => {
+  const handle下载 = async (object名称: string, file名称: string) => {
     try {
-      if (objectName.startsWith("folder:")) {
-        const folderId = objectName.replace("folder:", "");
-        await handleFolderDownload(folderId, fileName);
+      if (object名称.startsWith("folder:")) {
+        const folderId = object名称.replace("folder:", "");
+        await handleFolder下载(folderId, file名称);
         return;
       }
 
       const loadingToast = toast.loading(t("share.messages.downloadStarted"));
 
-      const url = await getCachedDownloadUrl(
-        objectName,
+      const url = await getCached下载Url(
+        object名称,
         password ? { headers: { "x-share-password": password } } : undefined
       );
 
       const link = document.createElement("a");
       link.href = url;
-      link.download = fileName;
+      link.download = file名称;
       document.body.appendChild(link);
       link.click();
       document.body.removeChild(link);
@@ -320,12 +320,12 @@ export function usePublicShare() {
     }
   };
 
-  const handleBulkDownload = async () => {
+  const handleBulk下载 = async () => {
     const totalFiles = share?.files?.length || 0;
     const totalFolders = share?.folders?.length || 0;
 
     if (totalFiles === 0 && totalFolders === 0) {
-      toast.error(t("shareManager.noFilesToDownload"));
+      toast.error(t("shareManager.noFilesTo下载"));
       return;
     }
 
@@ -361,14 +361,14 @@ export function usePublicShare() {
           return filesWithPath;
         };
 
-        const allFilesToDownload: Array<{ url: string; name: string }> = [];
+        const allFilesTo下载: Array<{ url: string; name: string }> = [];
 
         // Get presigned URLs for root level files (not in any folder)
         const rootFiles = share.files?.filter((f) => !f.folderId) || [];
         const rootFileItems = await Promise.all(
           rootFiles.map(async (file) => {
-            const url = await getCachedDownloadUrl(
-              file.objectName,
+            const url = await getCached下载Url(
+              file.object名称,
               password ? { headers: { "x-share-password": password } } : undefined
             );
             return {
@@ -377,7 +377,7 @@ export function usePublicShare() {
             };
           })
         );
-        allFilesToDownload.push(...rootFileItems);
+        allFilesTo下载.push(...rootFileItems);
 
         // Get presigned URLs for files in root level folders
         const rootFolders = share.folders?.filter((f) => !f.parentId) || [];
@@ -386,8 +386,8 @@ export function usePublicShare() {
 
           const folderFileItems = await Promise.all(
             folderFilesWithPath.map(async ({ file, path }) => {
-              const url = await getCachedDownloadUrl(
-                file.objectName,
+              const url = await getCached下载Url(
+                file.object名称,
                 password ? { headers: { "x-share-password": password } } : undefined
               );
               return {
@@ -396,25 +396,25 @@ export function usePublicShare() {
               };
             })
           );
-          allFilesToDownload.push(...folderFileItems);
+          allFilesTo下载.push(...folderFileItems);
         }
 
-        if (allFilesToDownload.length === 0) {
+        if (allFilesTo下载.length === 0) {
           toast.dismiss(loadingToast);
-          toast.error(t("shareManager.noFilesToDownload"));
+          toast.error(t("shareManager.noFilesTo下载"));
           return;
         }
 
-        // Create ZIP with all files
+        // 创建 ZIP with all files
         const { downloadFilesAsZip } = await import("@/utils/zip-download");
-        const zipName = `${share.name || t("shareManager.defaultShareName")}.zip`;
-        await downloadFilesAsZip(allFilesToDownload, zipName);
+        const zip名称 = `${share.name || t("shareManager.default分享名称")}.zip`;
+        await downloadFilesAsZip(allFilesTo下载, zip名称);
 
         toast.dismiss(loadingToast);
-        toast.success(t("shareManager.zipDownloadSuccess"));
+        toast.success(t("shareManager.zip下载Success"));
       } catch (error) {
         toast.dismiss(loadingToast);
-        toast.error(t("shareManager.zipDownloadError"));
+        toast.error(t("shareManager.zip下载Error"));
         throw error;
       }
     } catch (error) {
@@ -422,9 +422,9 @@ export function usePublicShare() {
     }
   };
 
-  const handleSelectedItemsBulkDownload = async (files: any[], folders: any[]) => {
+  const handleSelectedItemsBulk下载 = async (files: any[], folders: any[]) => {
     if (files.length === 0 && folders.length === 0) {
-      toast.error(t("shareManager.noFilesToDownload"));
+      toast.error(t("shareManager.noFilesTo下载"));
       return;
     }
 
@@ -460,13 +460,13 @@ export function usePublicShare() {
           return filesWithPath;
         };
 
-        const allFilesToDownload: Array<{ url: string; name: string }> = [];
+        const allFilesTo下载: Array<{ url: string; name: string }> = [];
 
         // Get presigned URLs for direct files (not in folders)
         const directFileItems = await Promise.all(
           files.map(async (file) => {
-            const url = await getCachedDownloadUrl(
-              file.objectName,
+            const url = await getCached下载Url(
+              file.object名称,
               password ? { headers: { "x-share-password": password } } : undefined
             );
             return {
@@ -475,7 +475,7 @@ export function usePublicShare() {
             };
           })
         );
-        allFilesToDownload.push(...directFileItems);
+        allFilesTo下载.push(...directFileItems);
 
         // Get presigned URLs for files in selected folders
         for (const folder of folders) {
@@ -483,8 +483,8 @@ export function usePublicShare() {
 
           const folderFileItems = await Promise.all(
             folderFilesWithPath.map(async ({ file, path }) => {
-              const url = await getCachedDownloadUrl(
-                file.objectName,
+              const url = await getCached下载Url(
+                file.object名称,
                 password ? { headers: { "x-share-password": password } } : undefined
               );
               return {
@@ -493,30 +493,30 @@ export function usePublicShare() {
               };
             })
           );
-          allFilesToDownload.push(...folderFileItems);
+          allFilesTo下载.push(...folderFileItems);
         }
 
-        if (allFilesToDownload.length === 0) {
+        if (allFilesTo下载.length === 0) {
           toast.dismiss(loadingToast);
-          toast.error(t("shareManager.noFilesToDownload"));
+          toast.error(t("shareManager.noFilesTo下载"));
           return;
         }
 
-        // Create ZIP with all files
+        // 创建 ZIP with all files
         const { downloadFilesAsZip } = await import("@/utils/zip-download");
-        const finalZipName = `${share.name || t("shareManager.defaultShareName")}-selected.zip`;
-        await downloadFilesAsZip(allFilesToDownload, finalZipName);
+        const finalZip名称 = `${share.name || t("shareManager.default分享名称")}-selected.zip`;
+        await downloadFilesAsZip(allFilesTo下载, finalZip名称);
 
         toast.dismiss(loadingToast);
-        toast.success(t("shareManager.zipDownloadSuccess"));
+        toast.success(t("shareManager.zip下载Success"));
       } catch (error) {
         toast.dismiss(loadingToast);
-        toast.error(t("shareManager.zipDownloadError"));
+        toast.error(t("shareManager.zip下载Error"));
         throw error;
       }
     } catch (error) {
       console.error("Error creating ZIP:", error);
-      toast.error(t("shareManager.zipDownloadError"));
+      toast.error(t("shareManager.zip下载Error"));
     }
   };
 
@@ -531,7 +531,7 @@ export function usePublicShare() {
 
   useEffect(() => {
     if (alias) {
-      loadShare();
+      load分享();
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [alias]);
@@ -549,13 +549,13 @@ export function usePublicShare() {
     isLoading,
     share,
     password,
-    isPasswordModalOpen,
-    isPasswordError,
-    setPassword,
-    handlePasswordSubmit,
-    handleDownload,
-    handleBulkDownload,
-    handleSelectedItemsBulkDownload,
+    is密码ModalOpen,
+    is密码Error,
+    set密码,
+    handle密码提交,
+    handle下载,
+    handleBulk下载,
+    handleSelectedItemsBulk下载,
 
     // Browse functionality
     folders: filteredFolders,
@@ -566,7 +566,7 @@ export function usePublicShare() {
     currentFolderId,
     searchQuery,
     navigateToFolder,
-    handleSearch,
+    handle搜索,
     reload: () => loadFolderContents(currentFolderId),
   };
 }

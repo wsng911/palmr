@@ -2,8 +2,8 @@ import type { AxiosResponse } from "axios";
 
 export interface User {
   id: string;
-  firstName: string;
-  lastName: string;
+  first名称: string;
+  last名称: string;
   username: string;
   email: string;
   image: string | null;
@@ -23,8 +23,8 @@ export interface ListUsers200 {
 }
 
 export interface RegisterUserBody {
-  firstName: string;
-  lastName: string;
+  first名称: string;
+  last名称: string;
   username: string;
   email: string;
   image?: string;
@@ -33,8 +33,8 @@ export interface RegisterUserBody {
 
 export interface UpdateUserBody {
   id: string;
-  firstName?: string;
-  lastName?: string;
+  first名称?: string;
+  last名称?: string;
   username?: string;
   email?: string;
   image?: string;
@@ -46,27 +46,27 @@ export interface UpdateUserImageBody {
   image: string;
 }
 
-export interface UploadAvatarBody {
+export interface 上传AvatarBody {
   file?: unknown;
 }
 
 export type ActivateUser200 = User;
 export type DeactivateUser200 = User;
-export type DeleteUser200 = User;
+export type 删除User200 = User;
 export type GetUserById200 = User;
 export type UpdateUser200 = User;
-export type RemoveAvatar200 = User;
+export type 移除Avatar200 = User;
 export type UpdateUserImage200 = User;
-export type UploadAvatar200 = User;
+export type 上传Avatar200 = User;
 export type RegisterUser201 = UserWithMessageResponse;
 
 export type RegisterUserResult = AxiosResponse<RegisterUser201>;
 export type ListUsersResult = AxiosResponse<User[]>;
 export type UpdateUserResult = AxiosResponse<UpdateUser200>;
 export type GetUserByIdResult = AxiosResponse<GetUserById200>;
-export type DeleteUserResult = AxiosResponse<DeleteUser200>;
+export type 删除UserResult = AxiosResponse<删除User200>;
 export type ActivateUserResult = AxiosResponse<ActivateUser200>;
 export type DeactivateUserResult = AxiosResponse<DeactivateUser200>;
 export type UpdateUserImageResult = AxiosResponse<UpdateUserImage200>;
-export type UploadAvatarResult = AxiosResponse<UploadAvatar200>;
-export type RemoveAvatarResult = AxiosResponse<RemoveAvatar200>;
+export type 上传AvatarResult = AxiosResponse<上传Avatar200>;
+export type 移除AvatarResult = AxiosResponse<移除Avatar200>;

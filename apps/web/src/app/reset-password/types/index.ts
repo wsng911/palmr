@@ -1,12 +1,12 @@
 import { UseFormReturn } from "react-hook-form";
 
-import { ResetPasswordFormData } from "../hooks/use-reset-password";
+import { Reset密码FormData } from "../hooks/use-reset-password";
 
-export interface ResetPasswordFormProps {
-  form: UseFormReturn<ResetPasswordFormData>;
-  isPasswordVisible: boolean;
-  isConfirmPasswordVisible: boolean;
-  onTogglePassword: () => void;
-  onToggleConfirmPassword: () => void;
-  onSubmit: (data: ResetPasswordFormData) => Promise<void>;
+export interface Reset密码FormProps {
+  form: UseFormReturn<Reset密码FormData>;
+  is密码Visible: boolean;
+  is确认密码Visible: boolean;
+  onToggle密码: () => void;
+  onToggle确认密码: () => void;
+  on提交: (data: Reset密码FormData) => Promise<void>;
 }

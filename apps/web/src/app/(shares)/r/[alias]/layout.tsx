@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { headers } from "next/headers";
 import { getTranslations } from "next-intl/server";
 
-async function getReverseShareMetadata(alias: string) {
+async function getReverse分享Metadata(alias: string) {
   try {
     const API_BASE_URL = process.env.API_BASE_URL || "http://localhost:3333";
     const response = await fetch(`${API_BASE_URL}/reverse-shares/alias/${alias}/metadata`, {
@@ -28,13 +28,13 @@ async function getAppInfo() {
     });
 
     if (!response.ok) {
-      return { appName: "Palmr", appDescription: "File sharing platform", appLogo: null };
+      return { app名称: "Palmr", app描述: "File sharing platform", appLogo: null };
     }
 
     return await response.json();
   } catch (error) {
     console.error("Error fetching app info:", error);
-    return { appName: "Palmr", appDescription: "File sharing platform", appLogo: null };
+    return { app名称: "Palmr", app描述: "File sharing platform", appLogo: null };
   }
 }
 
@@ -48,15 +48,15 @@ async function getBaseUrl(): Promise<string> {
 export async function generateMetadata({ params }: { params: Promise<{ alias: string }> }): Promise<Metadata> {
   const t = await getTranslations();
   const resolvedParams = await params;
-  const metadata = await getReverseShareMetadata(resolvedParams.alias);
+  const metadata = await getReverse分享Metadata(resolvedParams.alias);
   const appInfo = await getAppInfo();
 
-  const title = metadata?.name || t("reverseShares.upload.metadata.title");
+  const title = metadata?.name || t("reverse分享s.upload.metadata.title");
   const description =
     metadata?.description ||
     (metadata?.maxFiles
-      ? t("reverseShares.upload.metadata.descriptionWithLimit", { limit: metadata.maxFiles })
-      : t("reverseShares.upload.metadata.description"));
+      ? t("reverse分享s.upload.metadata.descriptionWithLimit", { limit: metadata.maxFiles })
+      : t("reverse分享s.upload.metadata.description"));
 
   const baseUrl = await getBaseUrl();
   const shareUrl = `${baseUrl}/r/${resolvedParams.alias}`;
@@ -68,7 +68,7 @@ export async function generateMetadata({ params }: { params: Promise<{ alias: st
       title,
       description,
       url: shareUrl,
-      siteName: appInfo.appName || "Palmr",
+      site名称: appInfo.app名称 || "Palmr",
       type: "website",
       images: appInfo.appLogo
         ? [
@@ -76,7 +76,7 @@ export async function generateMetadata({ params }: { params: Promise<{ alias: st
               url: appInfo.appLogo,
               width: 1200,
               height: 630,
-              alt: appInfo.appName || "Palmr",
+              alt: appInfo.app名称 || "Palmr",
             },
           ]
         : [],
@@ -90,6 +90,6 @@ export async function generateMetadata({ params }: { params: Promise<{ alias: st
   };
 }
 
-export default function ReverseShareLayout({ children }: { children: React.ReactNode }) {
+export default function Reverse分享Layout({ children }: { children: React.ReactNode }) {
   return children;
 }

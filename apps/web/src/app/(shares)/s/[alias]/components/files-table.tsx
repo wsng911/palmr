@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { IconDownload, IconEye, IconFolder, IconFolderOpen } from "@tabler/icons-react";
+import { Icon下载, IconEye, IconFolder, IconFolderOpen } from "@tabler/icons-react";
 import { useTranslations } from "next-intl";
 
 import { FilePreviewModal } from "@/components/modals/file-preview-modal";
@@ -8,43 +8,43 @@ import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@
 import { getFileIcon } from "@/utils/file-icons";
 import { formatFileSize } from "@/utils/format-file-size";
 
-interface ShareFile {
+interface 分享File {
   id: string;
   name: string;
   size: string | number;
-  objectName: string;
+  object名称: string;
   createdAt: string;
 }
 
-interface ShareFolder {
+interface 分享Folder {
   id: string;
   name: string;
   totalSize?: string | number | null;
   createdAt: string;
 }
 
-interface ShareFilesTableProps {
-  files?: ShareFile[];
-  folders?: ShareFolder[];
-  onDownload: (objectName: string, fileName: string) => Promise<void>;
-  onDownloadFolder?: (folderId: string, folderName: string) => Promise<void>;
+interface 分享FilesTableProps {
+  files?: 分享File[];
+  folders?: 分享Folder[];
+  on下载: (object名称: string, file名称: string) => Promise<void>;
+  on下载Folder?: (folderId: string, folder名称: string) => Promise<void>;
   onNavigateToFolder?: (folderId: string) => void;
   enableNavigation?: boolean;
-  sharePassword?: string;
+  share密码?: string;
 }
 
-export function ShareFilesTable({
+export function 分享FilesTable({
   files = [],
   folders = [],
-  onDownload,
-  onDownloadFolder,
+  on下载,
+  on下载Folder,
   onNavigateToFolder,
   enableNavigation = false,
-  sharePassword,
-}: ShareFilesTableProps) {
+  share密码,
+}: 分享FilesTableProps) {
   const t = useTranslations();
   const [isPreviewOpen, setIsPreviewOpen] = useState(false);
-  const [selectedFile, setSelectedFile] = useState<{ name: string; objectName: string; type?: string } | null>(null);
+  const [selectedFile, setSelectedFile] = useState<{ name: string; object名称: string; type?: string } | null>(null);
 
   const formatDateTime = (dateString: string) => {
     const date = new Date(dateString);
@@ -58,12 +58,12 @@ export function ShareFilesTable({
     }).format(date);
   };
 
-  const handlePreview = (file: { name: string; objectName: string }) => {
+  const handlePreview = (file: { name: string; object名称: string }) => {
     setSelectedFile(file);
     setIsPreviewOpen(true);
   };
 
-  const handleClosePreview = () => {
+  const handle关闭Preview = () => {
     setIsPreviewOpen(false);
     setSelectedFile(null);
   };
@@ -74,11 +74,11 @@ export function ShareFilesTable({
     }
   };
 
-  const handleFolderDownload = async (folderId: string, folderName: string) => {
-    if (enableNavigation && onDownloadFolder) {
-      await onDownloadFolder(folderId, folderName);
+  const handleFolder下载 = async (folderId: string, folder名称: string) => {
+    if (enableNavigation && on下载Folder) {
+      await on下载Folder(folderId, folder名称);
     } else {
-      await onDownload(`folder:${folderId}`, folderName);
+      await on下载(`folder:${folderId}`, folder名称);
     }
   };
 
@@ -88,21 +88,21 @@ export function ShareFilesTable({
   ];
 
   return (
-    <div className="flex flex-col gap-4">
-      <div className="rounded-lg border shadow-sm overflow-hidden">
+    <div class名称="flex flex-col gap-4">
+      <div class名称="rounded-lg border shadow-sm overflow-hidden">
         <Table>
           <TableHeader>
-            <TableRow className="border-b-0">
-              <TableHead className="h-10 text-xs font-bold text-muted-foreground bg-muted/50 px-4">
+            <TableRow class名称="border-b-0">
+              <TableHead class名称="h-10 text-xs font-bold text-muted-foreground bg-muted/50 px-4">
                 {t("filesTable.columns.name")}
               </TableHead>
-              <TableHead className="h-10 text-xs font-bold text-muted-foreground bg-muted/50 px-4">
+              <TableHead class名称="h-10 text-xs font-bold text-muted-foreground bg-muted/50 px-4">
                 {t("filesTable.columns.size")}
               </TableHead>
-              <TableHead className="h-10 text-xs font-bold text-muted-foreground bg-muted/50 px-4">
+              <TableHead class名称="h-10 text-xs font-bold text-muted-foreground bg-muted/50 px-4">
                 {t("filesTable.columns.createdAt")}
               </TableHead>
-              <TableHead className="h-10 w-[110px] text-xs font-bold text-muted-foreground bg-muted/50 px-4">
+              <TableHead class名称="h-10 w-[110px] text-xs font-bold text-muted-foreground bg-muted/50 px-4">
                 {t("filesTable.columns.actions")}
               </TableHead>
             </TableRow>
@@ -110,13 +110,13 @@ export function ShareFilesTable({
           <TableBody>
             {allItems.length === 0 ? (
               <TableRow>
-                <TableCell colSpan={4} className="h-32 text-center text-muted-foreground">
-                  <div className="flex flex-col items-center gap-2">
-                    <IconFolderOpen className="h-16 w-16 text-muted-foreground/50" />
-                    <p className="font-medium">
+                <TableCell colSpan={4} class名称="h-32 text-center text-muted-foreground">
+                  <div class名称="flex flex-col items-center gap-2">
+                    <IconFolderOpen class名称="h-16 w-16 text-muted-foreground/50" />
+                    <p class名称="font-medium">
                       {enableNavigation ? "No files or folders" : "No files or folders shared"}
                     </p>
-                    <p className="text-sm">{enableNavigation ? "This location is empty" : "This share is empty"}</p>
+                    <p class名称="text-sm">{enableNavigation ? "This location is empty" : "This share is empty"}</p>
                   </div>
                 </TableCell>
               </TableRow>
@@ -124,49 +124,49 @@ export function ShareFilesTable({
               allItems.map((item) => {
                 if (item.type === "folder") {
                   return (
-                    <TableRow key={`folder-${item.id}`} className="hover:bg-muted/50 transition-colors border-0">
-                      <TableCell className="h-12 px-4 border-0">
-                        <div className="flex items-center gap-2">
-                          <IconFolder className="h-5 w-5 text-blue-600" />
+                    <TableRow key={`folder-${item.id}`} class名称="hover:bg-muted/50 transition-colors border-0">
+                      <TableCell class名称="h-12 px-4 border-0">
+                        <div class名称="flex items-center gap-2">
+                          <IconFolder class名称="h-5 w-5 text-blue-600" />
                           {enableNavigation ? (
                             <button
-                              className="truncate max-w-[250px] font-medium text-left hover:underline"
+                              class名称="truncate max-w-[250px] font-medium text-left hover:underline"
                               onClick={() => handleFolderClick(item.id)}
                             >
                               {item.name}
                             </button>
                           ) : (
-                            <span className="truncate max-w-[250px] font-medium">{item.name}</span>
+                            <span class名称="truncate max-w-[250px] font-medium">{item.name}</span>
                           )}
                         </div>
                       </TableCell>
-                      <TableCell className="h-12 px-4">
+                      <TableCell class名称="h-12 px-4">
                         {item.totalSize ? formatFileSize(Number(item.totalSize)) : "—"}
                       </TableCell>
-                      <TableCell className="h-12 px-4">{formatDateTime(item.createdAt)}</TableCell>
-                      <TableCell className="h-12 px-4">
-                        <div className="flex items-center gap-1">
+                      <TableCell class名称="h-12 px-4">{formatDateTime(item.createdAt)}</TableCell>
+                      <TableCell class名称="h-12 px-4">
+                        <div class名称="flex items-center gap-1">
                           {enableNavigation && (
                             <Button
                               size="icon"
                               variant="ghost"
-                              className="h-8 w-8 hover:bg-muted"
+                              class名称="h-8 w-8 hover:bg-muted"
                               onClick={() => handleFolderClick(item.id)}
                               title={t("files.openFolder")}
                             >
-                              <IconFolder className="h-4 w-4" />
-                              <span className="sr-only">{t("files.openFolder")}</span>
+                              <IconFolder class名称="h-4 w-4" />
+                              <span class名称="sr-only">{t("files.openFolder")}</span>
                             </Button>
                           )}
                           <Button
                             size="icon"
                             variant="ghost"
-                            className="h-8 w-8 hover:bg-muted"
-                            onClick={() => handleFolderDownload(item.id, item.name)}
+                            class名称="h-8 w-8 hover:bg-muted"
+                            onClick={() => handleFolder下载(item.id, item.name)}
                             title={t("filesTable.actions.download")}
                           >
-                            <IconDownload className="h-4 w-4" />
-                            <span className="sr-only">Download folder</span>
+                            <Icon下载 class名称="h-4 w-4" />
+                            <span class名称="sr-only">下载 folder</span>
                           </Button>
                         </div>
                       </TableCell>
@@ -175,34 +175,34 @@ export function ShareFilesTable({
                 } else {
                   const { icon: FileIcon, color } = getFileIcon(item.name);
                   return (
-                    <TableRow key={`file-${item.id}`} className="hover:bg-muted/50 transition-colors border-0">
-                      <TableCell className="h-12 px-4 border-0">
-                        <div className="flex items-center gap-2">
-                          <FileIcon className={`h-5 w-5 ${color}`} />
-                          <span className="truncate max-w-[250px] font-medium">{item.name}</span>
+                    <TableRow key={`file-${item.id}`} class名称="hover:bg-muted/50 transition-colors border-0">
+                      <TableCell class名称="h-12 px-4 border-0">
+                        <div class名称="flex items-center gap-2">
+                          <FileIcon class名称={`h-5 w-5 ${color}`} />
+                          <span class名称="truncate max-w-[250px] font-medium">{item.name}</span>
                         </div>
                       </TableCell>
-                      <TableCell className="h-12 px-4">{formatFileSize(Number(item.size))}</TableCell>
-                      <TableCell className="h-12 px-4">{formatDateTime(item.createdAt)}</TableCell>
-                      <TableCell className="h-12 px-4">
-                        <div className="flex items-center gap-1">
+                      <TableCell class名称="h-12 px-4">{formatFileSize(Number(item.size))}</TableCell>
+                      <TableCell class名称="h-12 px-4">{formatDateTime(item.createdAt)}</TableCell>
+                      <TableCell class名称="h-12 px-4">
+                        <div class名称="flex items-center gap-1">
                           <Button
                             size="icon"
                             variant="ghost"
-                            className="h-8 w-8 hover:bg-muted"
-                            onClick={() => handlePreview({ name: item.name, objectName: item.objectName })}
+                            class名称="h-8 w-8 hover:bg-muted"
+                            onClick={() => handlePreview({ name: item.name, object名称: item.object名称 })}
                           >
-                            <IconEye className="h-4 w-4" />
-                            <span className="sr-only">{t("filesTable.actions.preview")}</span>
+                            <IconEye class名称="h-4 w-4" />
+                            <span class名称="sr-only">{t("filesTable.actions.preview")}</span>
                           </Button>
                           <Button
                             size="icon"
                             variant="ghost"
-                            className="h-8 w-8 hover:bg-muted"
-                            onClick={() => onDownload(item.objectName, item.name)}
+                            class名称="h-8 w-8 hover:bg-muted"
+                            onClick={() => on下载(item.object名称, item.name)}
                           >
-                            <IconDownload className="h-4 w-4" />
-                            <span className="sr-only">{t("filesTable.actions.download")}</span>
+                            <Icon下载 class名称="h-4 w-4" />
+                            <span class名称="sr-only">{t("filesTable.actions.download")}</span>
                           </Button>
                         </div>
                       </TableCell>
@@ -218,13 +218,13 @@ export function ShareFilesTable({
       {selectedFile && (
         <FilePreviewModal
           isOpen={isPreviewOpen}
-          onClose={handleClosePreview}
+          on关闭={handle关闭Preview}
           file={selectedFile}
-          sharePassword={sharePassword}
+          share密码={share密码}
         />
       )}
     </div>
   );
 }
 
-export const ShareContentTable = ShareFilesTable;
+export const 分享ContentTable = 分享FilesTable;

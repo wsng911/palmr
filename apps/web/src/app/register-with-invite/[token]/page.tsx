@@ -8,7 +8,7 @@ import { useTranslations } from "next-intl";
 import { useForm } from "react-hook-form";
 import { toast } from "sonner";
 
-import { StaticBackgroundLights } from "@/app/login/components/static-background-lights";
+import { Static返回groundLights } from "@/app/login/components/static-background-lights";
 import { LanguageSwitcher } from "@/components/general/language-switcher";
 import { LoadingScreen } from "@/components/layout/loading-screen";
 import { Button } from "@/components/ui/button";
@@ -18,12 +18,12 @@ import { Label } from "@/components/ui/label";
 import { registerWithInvite, validateInviteToken } from "@/http/endpoints/invite";
 
 interface RegisterFormData {
-  firstName: string;
-  lastName: string;
+  first名称: string;
+  last名称: string;
   username: string;
   email: string;
   password: string;
-  confirmPassword: string;
+  confirm密码: string;
 }
 
 export default function RegisterWithInvitePage() {
@@ -35,13 +35,13 @@ export default function RegisterWithInvitePage() {
   const [isValidating, setIsValidating] = useState(true);
   const [tokenValid, setTokenValid] = useState(false);
   const [tokenError, setTokenError] = useState<string | null>(null);
-  const [isSubmitting, setIsSubmitting] = useState(false);
-  const [showPassword, setShowPassword] = useState(false);
-  const [showConfirmPassword, setShowConfirmPassword] = useState(false);
+  const [is提交ting, setIs提交ting] = useState(false);
+  const [show密码, setShow密码] = useState(false);
+  const [show确认密码, setShow确认密码] = useState(false);
 
   const {
     register,
-    handleSubmit,
+    handle提交,
     formState: { errors },
     watch,
   } = useForm<RegisterFormData>();
@@ -79,19 +79,19 @@ export default function RegisterWithInvitePage() {
     }
   }, [token, t]);
 
-  const onSubmit = async (data: RegisterFormData) => {
-    if (data.password !== data.confirmPassword) {
+  const on提交 = async (data: RegisterFormData) => {
+    if (data.password !== data.confirm密码) {
       toast.error(t("registerWithInvite.validation.passwordsMatch"));
       return;
     }
 
-    setIsSubmitting(true);
+    setIs提交ting(true);
 
     try {
       await registerWithInvite({
         token,
-        firstName: data.firstName,
-        lastName: data.lastName,
+        first名称: data.first名称,
+        last名称: data.last名称,
         username: data.username,
         email: data.email,
         password: data.password,
@@ -110,15 +110,15 @@ export default function RegisterWithInvitePage() {
         toast.error(t("registerWithInvite.errors.tokenUsed"));
       } else if (errorMessage?.includes("expired")) {
         toast.error(t("registerWithInvite.errors.tokenExpired"));
-      } else if (errorMessage?.includes("Username already exists")) {
+      } else if (errorMessage?.includes("用户名 already exists")) {
         toast.error(t("registerWithInvite.errors.usernameExists"));
-      } else if (errorMessage?.includes("Email already exists")) {
+      } else if (errorMessage?.includes("邮箱 already exists")) {
         toast.error(t("registerWithInvite.errors.emailExists"));
       } else {
         toast.error(t("registerWithInvite.errors.createFailed"));
       }
     } finally {
-      setIsSubmitting(false);
+      setIs提交ting(false);
     }
   };
 
@@ -128,23 +128,23 @@ export default function RegisterWithInvitePage() {
 
   if (!tokenValid) {
     return (
-      <div className="relative flex flex-col h-screen">
-        <div className="fixed top-4 right-4 z-50">
+      <div class名称="relative flex flex-col h-screen">
+        <div class名称="fixed top-4 right-4 z-50">
           <LanguageSwitcher />
         </div>
-        <div className="container mx-auto max-w-7xl px-6 flex-grow">
-          <StaticBackgroundLights />
-          <div className="relative flex h-full w-full items-center justify-center">
+        <div class名称="container mx-auto max-w-7xl px-6 flex-grow">
+          <Static返回groundLights />
+          <div class名称="relative flex h-full w-full items-center justify-center">
             <motion.div
               animate={{ opacity: 1, y: 0 }}
-              className="flex w-full max-w-sm flex-col gap-4 rounded-lg bg-background/60 backdrop-blur-md px-8 pb-10 pt-6 shadow-lg border"
+              class名称="flex w-full max-w-sm flex-col gap-4 rounded-lg bg-background/60 backdrop-blur-md px-8 pb-10 pt-6 shadow-lg border"
               initial={{ opacity: 0, y: 20 }}
               transition={{ duration: 0.5 }}
             >
-              <div className="text-center">
-                <h1 className="text-2xl font-bold mb-2">{t("registerWithInvite.errors.invalidToken")}</h1>
-                <p className="text-muted-foreground mb-4">{tokenError}</p>
-                <Button onClick={() => router.push("/login")}>{t("forgotPassword.backToLogin")}</Button>
+              <div class名称="text-center">
+                <h1 class名称="text-2xl font-bold mb-2">{t("registerWithInvite.errors.invalidToken")}</h1>
+                <p class名称="text-muted-foreground mb-4">{tokenError}</p>
+                <Button onClick={() => router.push("/login")}>{t("forgot密码.backTo登录")}</Button>
               </div>
             </motion.div>
           </div>
@@ -155,53 +155,53 @@ export default function RegisterWithInvitePage() {
   }
 
   return (
-    <div className="relative flex flex-col h-screen">
-      <div className="fixed top-4 right-4 z-50">
+    <div class名称="relative flex flex-col h-screen">
+      <div class名称="fixed top-4 right-4 z-50">
         <LanguageSwitcher />
       </div>
 
-      <div className="container mx-auto max-w-7xl px-6 flex-grow">
-        <StaticBackgroundLights />
-        <div className="relative flex h-full w-full items-center justify-center">
+      <div class名称="container mx-auto max-w-7xl px-6 flex-grow">
+        <Static返回groundLights />
+        <div class名称="relative flex h-full w-full items-center justify-center">
           <motion.div
             animate={{ opacity: 1, y: 0 }}
-            className="flex w-full max-w-md flex-col gap-6 rounded-lg bg-background/60 backdrop-blur-md px-8 pb-10 pt-6 shadow-lg border"
+            class名称="flex w-full max-w-md flex-col gap-6 rounded-lg bg-background/60 backdrop-blur-md px-8 pb-10 pt-6 shadow-lg border"
             initial={{ opacity: 0, y: 20 }}
             transition={{ duration: 0.5 }}
           >
-            <div className="text-center">
-              <h1 className="text-2xl font-bold">{t("registerWithInvite.title")}</h1>
-              <p className="text-muted-foreground text-sm mt-2">{t("registerWithInvite.description")}</p>
+            <div class名称="text-center">
+              <h1 class名称="text-2xl font-bold">{t("registerWithInvite.title")}</h1>
+              <p class名称="text-muted-foreground text-sm mt-2">{t("registerWithInvite.description")}</p>
             </div>
 
-            <form onSubmit={handleSubmit(onSubmit)} className="space-y-4">
-              <div className="grid grid-cols-2 gap-4">
-                <div className="space-y-2">
-                  <Label htmlFor="firstName">{t("registerWithInvite.labels.firstName")}</Label>
+            <form on提交={handle提交(on提交)} class名称="space-y-4">
+              <div class名称="grid grid-cols-2 gap-4">
+                <div class名称="space-y-2">
+                  <Label htmlFor="first名称">{t("registerWithInvite.labels.first名称")}</Label>
                   <Input
-                    id="firstName"
-                    placeholder={t("registerWithInvite.labels.firstNamePlaceholder")}
-                    {...register("firstName", {
-                      required: t("registerWithInvite.validation.firstNameRequired"),
+                    id="first名称"
+                    placeholder={t("registerWithInvite.labels.first名称Placeholder")}
+                    {...register("first名称", {
+                      required: t("registerWithInvite.validation.first名称Required"),
                     })}
                   />
-                  {errors.firstName && <p className="text-destructive text-sm">{errors.firstName.message}</p>}
+                  {errors.first名称 && <p class名称="text-destructive text-sm">{errors.first名称.message}</p>}
                 </div>
 
-                <div className="space-y-2">
-                  <Label htmlFor="lastName">{t("registerWithInvite.labels.lastName")}</Label>
+                <div class名称="space-y-2">
+                  <Label htmlFor="last名称">{t("registerWithInvite.labels.last名称")}</Label>
                   <Input
-                    id="lastName"
-                    placeholder={t("registerWithInvite.labels.lastNamePlaceholder")}
-                    {...register("lastName", {
-                      required: t("registerWithInvite.validation.lastNameRequired"),
+                    id="last名称"
+                    placeholder={t("registerWithInvite.labels.last名称Placeholder")}
+                    {...register("last名称", {
+                      required: t("registerWithInvite.validation.last名称Required"),
                     })}
                   />
-                  {errors.lastName && <p className="text-destructive text-sm">{errors.lastName.message}</p>}
+                  {errors.last名称 && <p class名称="text-destructive text-sm">{errors.last名称.message}</p>}
                 </div>
               </div>
 
-              <div className="space-y-2">
+              <div class名称="space-y-2">
                 <Label htmlFor="username">{t("registerWithInvite.labels.username")}</Label>
                 <Input
                   id="username"
@@ -214,32 +214,32 @@ export default function RegisterWithInvitePage() {
                     },
                   })}
                 />
-                {errors.username && <p className="text-destructive text-sm">{errors.username.message}</p>}
+                {errors.username && <p class名称="text-destructive text-sm">{errors.username.message}</p>}
               </div>
 
-              <div className="space-y-2">
+              <div class名称="space-y-2">
                 <Label htmlFor="email">{t("registerWithInvite.labels.email")}</Label>
                 <Input
                   id="email"
                   type="email"
                   placeholder={t("registerWithInvite.labels.emailPlaceholder")}
                   {...register("email", {
-                    required: t("registerWithInvite.validation.invalidEmail"),
+                    required: t("registerWithInvite.validation.invalid邮箱"),
                     pattern: {
                       value: /^[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}$/i,
-                      message: t("registerWithInvite.validation.invalidEmail"),
+                      message: t("registerWithInvite.validation.invalid邮箱"),
                     },
                   })}
                 />
-                {errors.email && <p className="text-destructive text-sm">{errors.email.message}</p>}
+                {errors.email && <p class名称="text-destructive text-sm">{errors.email.message}</p>}
               </div>
 
-              <div className="space-y-2">
+              <div class名称="space-y-2">
                 <Label htmlFor="password">{t("registerWithInvite.labels.password")}</Label>
-                <div className="relative">
+                <div class名称="relative">
                   <Input
                     id="password"
-                    type={showPassword ? "text" : "password"}
+                    type={show密码 ? "text" : "password"}
                     placeholder={t("registerWithInvite.labels.passwordPlaceholder")}
                     {...register("password", {
                       required: t("registerWithInvite.validation.passwordMinLength"),
@@ -251,40 +251,40 @@ export default function RegisterWithInvitePage() {
                   />
                   <button
                     type="button"
-                    onClick={() => setShowPassword(!showPassword)}
-                    className="absolute right-3 top-1/2 -translate-y-1/2 text-muted-foreground hover:text-foreground"
+                    onClick={() => setShow密码(!show密码)}
+                    class名称="absolute right-3 top-1/2 -translate-y-1/2 text-muted-foreground hover:text-foreground"
                   >
-                    {showPassword ? <IconEyeOff size={18} /> : <IconEye size={18} />}
+                    {show密码 ? <IconEyeOff size={18} /> : <IconEye size={18} />}
                   </button>
                 </div>
-                {errors.password && <p className="text-destructive text-sm">{errors.password.message}</p>}
+                {errors.password && <p class名称="text-destructive text-sm">{errors.password.message}</p>}
               </div>
 
-              <div className="space-y-2">
-                <Label htmlFor="confirmPassword">{t("registerWithInvite.labels.confirmPassword")}</Label>
-                <div className="relative">
+              <div class名称="space-y-2">
+                <Label htmlFor="confirm密码">{t("registerWithInvite.labels.confirm密码")}</Label>
+                <div class名称="relative">
                   <Input
-                    id="confirmPassword"
-                    type={showConfirmPassword ? "text" : "password"}
-                    placeholder={t("registerWithInvite.labels.confirmPasswordPlaceholder")}
-                    {...register("confirmPassword", {
+                    id="confirm密码"
+                    type={show确认密码 ? "text" : "password"}
+                    placeholder={t("registerWithInvite.labels.confirm密码Placeholder")}
+                    {...register("confirm密码", {
                       required: t("registerWithInvite.validation.passwordsMatch"),
                       validate: (value) => value === password || t("registerWithInvite.validation.passwordsMatch"),
                     })}
                   />
                   <button
                     type="button"
-                    onClick={() => setShowConfirmPassword(!showConfirmPassword)}
-                    className="absolute right-3 top-1/2 -translate-y-1/2 text-muted-foreground hover:text-foreground"
+                    onClick={() => setShow确认密码(!show确认密码)}
+                    class名称="absolute right-3 top-1/2 -translate-y-1/2 text-muted-foreground hover:text-foreground"
                   >
-                    {showConfirmPassword ? <IconEyeOff size={18} /> : <IconEye size={18} />}
+                    {show确认密码 ? <IconEyeOff size={18} /> : <IconEye size={18} />}
                   </button>
                 </div>
-                {errors.confirmPassword && <p className="text-destructive text-sm">{errors.confirmPassword.message}</p>}
+                {errors.confirm密码 && <p class名称="text-destructive text-sm">{errors.confirm密码.message}</p>}
               </div>
 
-              <Button type="submit" className="w-full" disabled={isSubmitting}>
-                {isSubmitting
+              <Button type="submit" class名称="w-full" disabled={is提交ting}>
+                {is提交ting
                   ? t("registerWithInvite.buttons.creating")
                   : t("registerWithInvite.buttons.createAccount")}
               </Button>

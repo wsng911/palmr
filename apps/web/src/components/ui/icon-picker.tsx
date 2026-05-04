@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useCallback, useEffect, useMemo, useRef, useState } from "react";
-import { ChevronDown, Search, X } from "lucide-react";
+import { ChevronDown, 搜索, X } from "lucide-react";
 import { useTranslations } from "next-intl";
 import * as AiIcons from "react-icons/ai";
 import * as BiIcons from "react-icons/bi";
@@ -61,13 +61,13 @@ if (typeof document !== "undefined") {
 
 interface IconData {
   name: string;
-  component: React.ComponentType<{ className?: string }>;
+  component: React.ComponentType<{ class名称?: string }>;
   category: string;
 }
 
 interface IconPickerProps {
   value?: string;
-  onChange: (iconName: string) => void;
+  onChange: (icon名称: string) => void;
   placeholder?: string;
 }
 
@@ -76,8 +76,8 @@ const SCROLL_THRESHOLD = 200;
 
 interface VirtualizedIconGridProps {
   icons: IconData[];
-  onIconSelect: (iconName: string) => void;
-  renderIcon: (icon: IconData, className?: string, size?: number) => React.ReactNode;
+  onIconSelect: (icon名称: string) => void;
+  renderIcon: (icon: IconData, class名称?: string, size?: number) => React.ReactNode;
   showCategories?: boolean;
 }
 
@@ -141,21 +141,21 @@ function VirtualizedIconGrid({ icons, onIconSelect, renderIcon, showCategories =
 
   if (showCategories) {
     return (
-      <div ref={scrollRef} className="max-h-[600px] overflow-y-auto overflow-x-hidden pr-2">
-        <div className="space-y-6">
+      <div ref={scrollRef} class名称="max-h-[600px] overflow-y-auto overflow-x-hidden pr-2">
+        <div class名称="space-y-6">
           {iconsByCategory.map(([category, categoryIcons]) => (
             <div key={category}>
-              <Badge variant="secondary" className="text-xs mb-3">
+              <Badge variant="secondary" class名称="text-xs mb-3">
                 {t("iconPicker.categoryBadge", {
                   category,
                   count: icons.filter((icon) => icon.category === category).length,
                 })}
               </Badge>
-              <div className="grid grid-cols-8 sm:grid-cols-12 lg:grid-cols-16 xl:grid-cols-20 gap-2 sm:gap-3">
+              <div class名称="grid grid-cols-8 sm:grid-cols-12 lg:grid-cols-16 xl:grid-cols-20 gap-2 sm:gap-3">
                 {categoryIcons.map((icon) => (
                   <button
                     key={`${icon.category}-${icon.name}`}
-                    className="h-12 w-12 sm:h-14 sm:w-14 p-0 hover:bg-muted transition-colors flex-shrink-0 rounded-md flex items-center justify-center cursor-pointer"
+                    class名称="h-12 w-12 sm:h-14 sm:w-14 p-0 hover:bg-muted transition-colors flex-shrink-0 rounded-md flex items-center justify-center cursor-pointer"
                     onClick={() => onIconSelect(icon.name)}
                     title={icon.name}
                   >
@@ -167,10 +167,10 @@ function VirtualizedIconGrid({ icons, onIconSelect, renderIcon, showCategories =
           ))}
 
           {/* Loading indicator and sentinel */}
-          <div ref={sentinelRef} className="flex justify-center py-4">
-            {isLoading && <div className="text-sm text-muted-foreground">{t("iconPicker.loadingMore")}</div>}
+          <div ref={sentinelRef} class名称="flex justify-center py-4">
+            {isLoading && <div class名称="text-sm text-muted-foreground">{t("iconPicker.loadingMore")}</div>}
             {visibleCount >= icons.length && icons.length > 0 && (
-              <div className="text-sm text-muted-foreground">
+              <div class名称="text-sm text-muted-foreground">
                 {t("iconPicker.allIconsLoaded", { count: icons.length.toLocaleString() })}
               </div>
             )}
@@ -181,12 +181,12 @@ function VirtualizedIconGrid({ icons, onIconSelect, renderIcon, showCategories =
   }
 
   return (
-    <div ref={scrollRef} className="max-h-[600px] overflow-y-auto overflow-x-hidden pr-2">
-      <div className="grid grid-cols-8 sm:grid-cols-12 lg:grid-cols-16 xl:grid-cols-20 gap-2 sm:gap-3">
+    <div ref={scrollRef} class名称="max-h-[600px] overflow-y-auto overflow-x-hidden pr-2">
+      <div class名称="grid grid-cols-8 sm:grid-cols-12 lg:grid-cols-16 xl:grid-cols-20 gap-2 sm:gap-3">
         {visibleIcons.map((icon) => (
           <button
             key={`${icon.category}-${icon.name}`}
-            className="h-12 w-12 sm:h-14 sm:w-14 p-0 hover:bg-muted transition-colors flex-shrink-0 rounded-md flex items-center justify-center cursor-pointer"
+            class名称="h-12 w-12 sm:h-14 sm:w-14 p-0 hover:bg-muted transition-colors flex-shrink-0 rounded-md flex items-center justify-center cursor-pointer"
             onClick={() => onIconSelect(icon.name)}
             title={`${icon.name} (${icon.category})`}
           >
@@ -195,10 +195,10 @@ function VirtualizedIconGrid({ icons, onIconSelect, renderIcon, showCategories =
         ))}
       </div>
 
-      <div ref={sentinelRef} className="flex justify-center py-4">
-        {isLoading && <div className="text-sm text-muted-foreground">{t("iconPicker.loadingMore")}</div>}
+      <div ref={sentinelRef} class名称="flex justify-center py-4">
+        {isLoading && <div class名称="text-sm text-muted-foreground">{t("iconPicker.loadingMore")}</div>}
         {visibleCount >= icons.length && icons.length > 0 && (
-          <div className="text-sm text-muted-foreground">
+          <div class名称="text-sm text-muted-foreground">
             {t("iconPicker.allIconsLoaded", { count: icons.length.toLocaleString() })}
           </div>
         )}
@@ -258,7 +258,7 @@ const AUTH_PROVIDER_ICONS = [
   "BsShieldCheck",
   "HiShieldCheck",
   "MdSecurity",
-  "RiLockPasswordLine",
+  "RiLock密码Line",
   "TbShieldCheck",
   "AiOutlineSecurityScan",
 ];
@@ -266,7 +266,7 @@ const AUTH_PROVIDER_ICONS = [
 export function IconPicker({ value, onChange, placeholder }: IconPickerProps) {
   const t = useTranslations();
   const [open, setOpen] = useState(false);
-  const [search, setSearch] = useState("");
+  const [search, set搜索] = useState("");
 
   const displayPlaceholder = placeholder || t("iconPicker.placeholder");
 
@@ -306,19 +306,19 @@ export function IconPicker({ value, onChange, placeholder }: IconPickerProps) {
     ];
 
     const icons: IconData[] = [];
-    const seenNames = new Set<string>();
+    const seen名称s = new Set<string>();
 
     iconSets.forEach(({ icons: iconSet, prefix, category }) => {
       Object.entries(iconSet).forEach(([name, component]) => {
         if (typeof component === "function" && name.startsWith(prefix)) {
-          if (seenNames.has(name)) {
+          if (seen名称s.has(name)) {
             return;
           }
-          seenNames.add(name);
+          seen名称s.add(name);
 
           icons.push({
             name,
-            component: component as React.ComponentType<{ className?: string }>,
+            component: component as React.ComponentType<{ class名称?: string }>,
             category,
           });
         }
@@ -347,17 +347,17 @@ export function IconPicker({ value, onChange, placeholder }: IconPickerProps) {
   }, [value, allIcons]);
 
   const handleIconSelect = useCallback(
-    (iconName: string) => {
-      onChange(iconName);
+    (icon名称: string) => {
+      onChange(icon名称);
       setOpen(false);
-      setSearch("");
+      set搜索("");
     },
     [onChange]
   );
 
-  const renderIcon = useCallback((icon: IconData, className = "w-7 h-7", size?: number) => {
+  const renderIcon = useCallback((icon: IconData, class名称 = "w-7 h-7", size?: number) => {
     const IconComponent = icon.component as any;
-    return <IconComponent className={className} size={size || 32} />;
+    return <IconComponent class名称={class名称} size={size || 32} />;
   }, []);
 
   const categories = useMemo(() => {
@@ -368,25 +368,25 @@ export function IconPicker({ value, onChange, placeholder }: IconPickerProps) {
   return (
     <Dialog open={open} onOpenChange={setOpen}>
       <DialogTrigger asChild>
-        <Button variant="outline" className="w-full justify-between">
-          <div className="flex items-center gap-2">
+        <Button variant="outline" class名称="w-full justify-between">
+          <div class名称="flex items-center gap-2">
             {currentIcon ? (
               <>
                 {renderIcon(currentIcon, "", 18)}
-                <span className="text-sm">{currentIcon.name}</span>
+                <span class名称="text-sm">{currentIcon.name}</span>
               </>
             ) : (
-              <span className="text-muted-foreground">{displayPlaceholder}</span>
+              <span class名称="text-muted-foreground">{displayPlaceholder}</span>
             )}
           </div>
-          <ChevronDown className="ml-2 h-4 w-4 shrink-0 opacity-50" />
+          <ChevronDown class名称="ml-2 h-4 w-4 shrink-0 opacity-50" />
         </Button>
       </DialogTrigger>
-      <DialogContent className="max-w-5xl xl:max-w-6xl max-h-[90vh] overflow-hidden">
-        <div className="space-y-4 overflow-hidden">
-          <div className="flex items-center justify-between">
+      <DialogContent class名称="max-w-5xl xl:max-w-6xl max-h-[90vh] overflow-hidden">
+        <div class名称="space-y-4 overflow-hidden">
+          <div class名称="flex items-center justify-between">
             <DialogTitle>{t("iconPicker.title")}</DialogTitle>
-            <div className="text-sm text-muted-foreground">
+            <div class名称="text-sm text-muted-foreground">
               {t("iconPicker.stats", {
                 iconCount: allIcons.length.toLocaleString(),
                 libraryCount: categories.length,
@@ -394,36 +394,36 @@ export function IconPicker({ value, onChange, placeholder }: IconPickerProps) {
             </div>
           </div>
 
-          {/* Search */}
-          <div className="relative">
-            <Search className="absolute left-2 top-2.5 h-4 w-4 text-muted-foreground" />
+          {/* 搜索 */}
+          <div class名称="relative">
+            <搜索 class名称="absolute left-2 top-2.5 h-4 w-4 text-muted-foreground" />
             <Input
               placeholder={t("iconPicker.searchPlaceholder")}
               value={search}
-              onChange={(e) => setSearch(e.target.value)}
-              className="pl-8"
+              onChange={(e) => set搜索(e.target.value)}
+              class名称="pl-8"
             />
             {search && (
               <Button
                 variant="ghost"
                 size="sm"
-                className="absolute right-1 top-1 h-6 w-6 p-0"
-                onClick={() => setSearch("")}
+                class名称="absolute right-1 top-1 h-6 w-6 p-0"
+                onClick={() => set搜索("")}
               >
-                <X className="h-3 w-3" />
+                <X class名称="h-3 w-3" />
               </Button>
             )}
           </div>
 
-          <Tabs defaultValue="all" className="w-full overflow-hidden">
-            <TabsList className="grid w-full grid-cols-3">
+          <Tabs defaultValue="all" class名称="w-full overflow-hidden">
+            <TabsList class名称="grid w-full grid-cols-3">
               <TabsTrigger value="all">{t("iconPicker.tabs.all")}</TabsTrigger>
               <TabsTrigger value="popular">{t("iconPicker.tabs.popular")}</TabsTrigger>
               <TabsTrigger value="auth">{t("iconPicker.tabs.auth")}</TabsTrigger>
             </TabsList>
 
             {/* All Icons */}
-            <TabsContent value="all" className="mt-4 overflow-hidden">
+            <TabsContent value="all" class名称="mt-4 overflow-hidden">
               {search ? (
                 <VirtualizedIconGrid
                   key={`search-${search}`}
@@ -444,7 +444,7 @@ export function IconPicker({ value, onChange, placeholder }: IconPickerProps) {
             </TabsContent>
 
             {/* Popular Icons */}
-            <TabsContent value="popular" className="mt-4 overflow-hidden">
+            <TabsContent value="popular" class名称="mt-4 overflow-hidden">
               <VirtualizedIconGrid
                 key="popular"
                 icons={popularIcons}
@@ -455,7 +455,7 @@ export function IconPicker({ value, onChange, placeholder }: IconPickerProps) {
             </TabsContent>
 
             {/* Auth Provider Icons */}
-            <TabsContent value="auth" className="mt-4 overflow-hidden">
+            <TabsContent value="auth" class名称="mt-4 overflow-hidden">
               <VirtualizedIconGrid
                 key="auth"
                 icons={authProviderIcons}
@@ -467,8 +467,8 @@ export function IconPicker({ value, onChange, placeholder }: IconPickerProps) {
           </Tabs>
 
           {search && filteredIcons.length === 0 && (
-            <div className="text-center py-8 text-muted-foreground">
-              <Search className="mx-auto h-12 w-12 opacity-50 mb-2" />
+            <div class名称="text-center py-8 text-muted-foreground">
+              <搜索 class名称="mx-auto h-12 w-12 opacity-50 mb-2" />
               <p>{t("iconPicker.noIconsFound", { search })}</p>
             </div>
           )}
@@ -478,7 +478,7 @@ export function IconPicker({ value, onChange, placeholder }: IconPickerProps) {
   );
 }
 
-export function renderIconByName(iconName: string, className = "w-5 h-5") {
+export function renderIconBy名称(icon名称: string, class名称 = "w-5 h-5") {
   const iconSets = [
     AiIcons,
     BiIcons,
@@ -514,11 +514,11 @@ export function renderIconByName(iconName: string, className = "w-5 h-5") {
   ];
 
   for (const iconSet of iconSets) {
-    const IconComponent = (iconSet as any)[iconName];
+    const IconComponent = (iconSet as any)[icon名称];
     if (IconComponent && typeof IconComponent === "function") {
-      return React.createElement(IconComponent, { className });
+      return React.createElement(IconComponent, { class名称 });
     }
   }
 
-  return React.createElement(FaIcons.FaCog, { className });
+  return React.createElement(FaIcons.FaCog, { class名称 });
 }

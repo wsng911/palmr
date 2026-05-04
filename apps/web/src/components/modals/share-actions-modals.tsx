@@ -10,7 +10,7 @@ import { Button } from "@/components/ui/button";
 import {
   Dialog,
   DialogContent,
-  DialogDescription,
+  Dialog描述,
   DialogFooter,
   DialogHeader,
   DialogTitle,
@@ -18,40 +18,40 @@ import {
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Switch } from "@/components/ui/switch";
-import { addFiles, addFolders, removeFiles, removeFolders, updateSharePassword } from "@/http/endpoints";
+import { addFiles, addFolders, removeFiles, removeFolders, update分享密码 } from "@/http/endpoints";
 import { listFolders } from "@/http/endpoints/folders";
 
-export interface ShareActionsModalsProps {
-  shareToDelete: any;
-  shareToEdit: any;
+export interface 分享操作ModalsProps {
+  shareTo删除: any;
+  shareTo编辑: any;
   shareToManageFiles: any;
   shareToManageRecipients: any;
-  onCloseDelete: () => void;
-  onCloseEdit: () => void;
-  onCloseManageFiles: () => void;
-  onCloseManageRecipients: () => void;
-  onDelete: (shareId: string) => Promise<void>;
-  onEdit: (shareId: string, data: any) => Promise<void>;
+  on关闭删除: () => void;
+  on关闭编辑: () => void;
+  on关闭ManageFiles: () => void;
+  on关闭ManageRecipients: () => void;
+  on删除: (shareId: string) => Promise<void>;
+  on编辑: (shareId: string, data: any) => Promise<void>;
   onManageFiles: (shareId: string, files: string[], folders: string[]) => Promise<void>;
   onManageRecipients: (shareId: string, recipients: string[]) => Promise<void>;
-  onEditFile?: (fileId: string, newName: string, description?: string) => Promise<void>;
-  onEditFolder?: (folderId: string, newName: string, description?: string) => Promise<void>;
+  on编辑File?: (fileId: string, new名称: string, description?: string) => Promise<void>;
+  on编辑Folder?: (folderId: string, new名称: string, description?: string) => Promise<void>;
   onSuccess: () => void;
 }
 
-export function ShareActionsModals({
-  shareToDelete,
-  shareToEdit,
+export function 分享操作Modals({
+  shareTo删除,
+  shareTo编辑,
   shareToManageFiles,
   shareToManageRecipients,
-  onCloseDelete,
-  onCloseEdit,
-  onCloseManageFiles,
-  onCloseManageRecipients,
-  onDelete,
-  onEdit,
+  on关闭删除,
+  on关闭编辑,
+  on关闭ManageFiles,
+  on关闭ManageRecipients,
+  on删除,
+  on编辑,
   onSuccess,
-}: ShareActionsModalsProps) {
+}: 分享操作ModalsProps) {
   const t = useTranslations();
   const [isLoading, setIsLoading] = useState(false);
   const [allFiles, setAllFiles] = useState<any[]>([]);
@@ -62,7 +62,7 @@ export function ShareActionsModals({
   const [manageFilesTreeFolders, setManageFilesTreeFolders] = useState<TreeFolder[]>([]);
   const [isManageFilesLoading, setIsManageFilesLoading] = useState(false);
   const [isManageFilesSaving, setIsManageFilesSaving] = useState(false);
-  const [manageFilesSearchQuery, setManageFilesSearchQuery] = useState("");
+  const [manageFiles搜索Query, setManageFiles搜索Query] = useState("");
 
   React.useEffect(() => {
     const loadAllData = async () => {
@@ -83,27 +83,27 @@ export function ShareActionsModals({
     loadAllData();
   }, []);
 
-  const [editForm, setEditForm] = useState({
+  const [editForm, set编辑Form] = useState({
     name: "",
     description: "",
     expiresAt: "",
-    isPasswordProtected: false,
+    is密码Protected: false,
     password: "",
     maxViews: "",
   });
 
   useEffect(() => {
-    if (shareToEdit) {
-      setEditForm({
-        name: shareToEdit.name || "",
-        description: shareToEdit.description || "",
-        expiresAt: shareToEdit.expiration ? new Date(shareToEdit.expiration).toISOString().slice(0, 16) : "",
-        isPasswordProtected: Boolean(shareToEdit.security?.hasPassword),
+    if (shareTo编辑) {
+      set编辑Form({
+        name: shareTo编辑.name || "",
+        description: shareTo编辑.description || "",
+        expiresAt: shareTo编辑.expiration ? new Date(shareTo编辑.expiration).toISOString().slice(0, 16) : "",
+        is密码Protected: Boolean(shareTo编辑.security?.has密码),
         password: "",
-        maxViews: shareToEdit.security?.maxViews?.toString() || "",
+        maxViews: shareTo编辑.security?.maxViews?.toString() || "",
       });
     }
-  }, [shareToEdit]);
+  }, [shareTo编辑]);
 
   const loadManageFilesData = useCallback(async () => {
     try {
@@ -144,15 +144,15 @@ export function ShareActionsModals({
     }
   }, [shareToManageFiles, loadManageFilesData]);
 
-  const handleDelete = async () => {
-    if (!shareToDelete) return;
+  const handle删除 = async () => {
+    if (!shareTo删除) return;
     setIsLoading(true);
-    await onDelete(shareToDelete.id);
+    await on删除(shareTo删除.id);
     setIsLoading(false);
   };
 
-  const handleEdit = async () => {
-    if (!shareToEdit) return;
+  const handle编辑 = async () => {
+    if (!shareTo编辑) return;
     setIsLoading(true);
 
     try {
@@ -163,25 +163,25 @@ export function ShareActionsModals({
         maxViews: editForm.maxViews ? parseInt(editForm.maxViews) : null,
       };
 
-      await onEdit(shareToEdit.id, updateData);
+      await on编辑(shareTo编辑.id, updateData);
 
-      if (!editForm.isPasswordProtected && shareToEdit.security.hasPassword) {
-        await updateSharePassword(shareToEdit.id, { password: "" });
-      } else if (editForm.isPasswordProtected && editForm.password) {
-        await updateSharePassword(shareToEdit.id, { password: editForm.password });
+      if (!editForm.is密码Protected && shareTo编辑.security.has密码) {
+        await update分享密码(shareTo编辑.id, { password: "" });
+      } else if (editForm.is密码Protected && editForm.password) {
+        await update分享密码(shareTo编辑.id, { password: editForm.password });
       }
 
       onSuccess();
-      onCloseEdit();
-      toast.success(t("shareActions.editSuccess"));
+      on关闭编辑();
+      toast.success(t("share操作.editSuccess"));
     } catch {
-      toast.error(t("shareActions.editError"));
+      toast.error(t("share操作.editError"));
     } finally {
       setIsLoading(false);
     }
   };
 
-  const handleManageFilesSave = async () => {
+  const handleManageFiles保存 = async () => {
     if (!shareToManageFiles?.id) return;
 
     try {
@@ -197,181 +197,181 @@ export function ShareActionsModals({
       const currentFileIds = shareToManageFiles.files?.map((f: any) => f.id) || [];
       const currentFolderIds = shareToManageFiles.folders?.map((f: any) => f.id) || [];
 
-      const filesToAdd = selectedFiles.filter((id: string) => !currentFileIds.includes(id));
-      const filesToRemove = currentFileIds.filter((id: string) => !selectedFiles.includes(id));
+      const filesTo添加 = selectedFiles.filter((id: string) => !currentFileIds.includes(id));
+      const filesTo移除 = currentFileIds.filter((id: string) => !selectedFiles.includes(id));
 
-      const foldersToAdd = selectedFolders.filter((id: string) => !currentFolderIds.includes(id));
-      const foldersToRemove = currentFolderIds.filter((id: string) => !selectedFolders.includes(id));
+      const foldersTo添加 = selectedFolders.filter((id: string) => !currentFolderIds.includes(id));
+      const foldersTo移除 = currentFolderIds.filter((id: string) => !selectedFolders.includes(id));
 
       const promises = [];
 
-      if (filesToAdd.length > 0) {
-        promises.push(addFiles(shareToManageFiles.id, { files: filesToAdd }));
+      if (filesTo添加.length > 0) {
+        promises.push(addFiles(shareToManageFiles.id, { files: filesTo添加 }));
       }
-      if (filesToRemove.length > 0) {
-        promises.push(removeFiles(shareToManageFiles.id, { files: filesToRemove }));
+      if (filesTo移除.length > 0) {
+        promises.push(removeFiles(shareToManageFiles.id, { files: filesTo移除 }));
       }
-      if (foldersToAdd.length > 0) {
-        promises.push(addFolders(shareToManageFiles.id, { folders: foldersToAdd }));
+      if (foldersTo添加.length > 0) {
+        promises.push(addFolders(shareToManageFiles.id, { folders: foldersTo添加 }));
       }
-      if (foldersToRemove.length > 0) {
-        promises.push(removeFolders(shareToManageFiles.id, { folders: foldersToRemove }));
+      if (foldersTo移除.length > 0) {
+        promises.push(removeFolders(shareToManageFiles.id, { folders: foldersTo移除 }));
       }
 
       await Promise.all(promises);
       onSuccess();
-      onCloseManageFiles();
-      toast.success(t("shareActions.editSuccess"));
+      on关闭ManageFiles();
+      toast.success(t("share操作.editSuccess"));
     } catch (error) {
       console.error("Error updating share files:", error);
-      toast.error(t("shareActions.editError"));
+      toast.error(t("share操作.editError"));
       throw error;
     } finally {
       setIsManageFilesSaving(false);
     }
   };
 
-  const handleManageFilesClose = () => {
+  const handleManageFiles关闭 = () => {
     if (!isManageFilesSaving) {
       setManageFilesSelectedItems([]);
-      setManageFilesSearchQuery("");
-      onCloseManageFiles();
+      setManageFiles搜索Query("");
+      on关闭ManageFiles();
     }
   };
 
   return (
     <>
-      <Dialog open={!!shareToDelete} onOpenChange={() => onCloseDelete()}>
+      <Dialog open={!!shareTo删除} onOpenChange={() => on关闭删除()}>
         <DialogContent>
           <DialogHeader>
-            <DialogTitle>{t("shareActions.deleteTitle")}</DialogTitle>
-            <DialogDescription>{t("shareActions.deleteConfirmation")}</DialogDescription>
+            <DialogTitle>{t("share操作.deleteTitle")}</DialogTitle>
+            <Dialog描述>{t("share操作.delete确认ation")}</Dialog描述>
           </DialogHeader>
           <DialogFooter>
-            <Button variant="outline" onClick={onCloseDelete}>
+            <Button variant="outline" onClick={on关闭删除}>
               {t("common.cancel")}
             </Button>
-            <Button variant="destructive" disabled={isLoading} onClick={handleDelete}>
+            <Button variant="destructive" disabled={isLoading} onClick={handle删除}>
               {t("common.delete")}
             </Button>
           </DialogFooter>
         </DialogContent>
       </Dialog>
 
-      <Dialog open={!!shareToEdit} onOpenChange={() => onCloseEdit()}>
+      <Dialog open={!!shareTo编辑} onOpenChange={() => on关闭编辑()}>
         <DialogContent>
           <DialogHeader>
-            <DialogTitle>{t("shareActions.editTitle")}</DialogTitle>
+            <DialogTitle>{t("share操作.editTitle")}</DialogTitle>
           </DialogHeader>
-          <div className="flex flex-col gap-4">
-            <div className="grid w-full items-center gap-1.5">
-              <Label>{t("createShare.nameLabel")}</Label>
-              <Input value={editForm.name} onChange={(e) => setEditForm({ ...editForm, name: e.target.value })} />
+          <div class名称="flex flex-col gap-4">
+            <div class名称="grid w-full items-center gap-1.5">
+              <Label>{t("create分享.nameLabel")}</Label>
+              <Input value={editForm.name} onChange={(e) => set编辑Form({ ...editForm, name: e.target.value })} />
             </div>
-            <div className="grid w-full items-center gap-1.5">
-              <Label>{t("createShare.descriptionLabel")}</Label>
+            <div class名称="grid w-full items-center gap-1.5">
+              <Label>{t("create分享.descriptionLabel")}</Label>
               <Input
                 value={editForm.description}
-                onChange={(e) => setEditForm({ ...editForm, description: e.target.value })}
-                placeholder={t("createShare.descriptionPlaceholder")}
+                onChange={(e) => set编辑Form({ ...editForm, description: e.target.value })}
+                placeholder={t("create分享.descriptionPlaceholder")}
               />
             </div>
-            <div className="grid w-full items-center gap-1.5">
-              <Label>{t("createShare.expirationLabel")}</Label>
+            <div class名称="grid w-full items-center gap-1.5">
+              <Label>{t("create分享.expirationLabel")}</Label>
               <Input
-                placeholder={t("createShare.expirationPlaceholder")}
+                placeholder={t("create分享.expirationPlaceholder")}
                 type="datetime-local"
                 value={editForm.expiresAt}
-                onChange={(e) => setEditForm({ ...editForm, expiresAt: e.target.value })}
+                onChange={(e) => set编辑Form({ ...editForm, expiresAt: e.target.value })}
               />
             </div>
-            <div className="grid w-full items-center gap-1.5">
-              <Label>{t("createShare.maxViewsLabel")}</Label>
+            <div class名称="grid w-full items-center gap-1.5">
+              <Label>{t("create分享.maxViewsLabel")}</Label>
               <Input
                 min="1"
-                placeholder={t("createShare.maxViewsPlaceholder")}
+                placeholder={t("create分享.maxViewsPlaceholder")}
                 type="number"
                 value={editForm.maxViews}
-                onChange={(e) => setEditForm({ ...editForm, maxViews: e.target.value })}
+                onChange={(e) => set编辑Form({ ...editForm, maxViews: e.target.value })}
               />
             </div>
-            <div className="flex items-center space-x-2">
+            <div class名称="flex items-center space-x-2">
               <Switch
-                checked={editForm.isPasswordProtected}
+                checked={editForm.is密码Protected}
                 onCheckedChange={(checked) =>
-                  setEditForm({
+                  set编辑Form({
                     ...editForm,
-                    isPasswordProtected: checked,
+                    is密码Protected: checked,
                     password: "",
                   })
                 }
               />
-              <Label>{t("createShare.passwordProtection")}</Label>
+              <Label>{t("create分享.passwordProtection")}</Label>
             </div>
-            {editForm.isPasswordProtected && (
-              <div className="grid w-full items-center gap-1.5">
+            {editForm.is密码Protected && (
+              <div class名称="grid w-full items-center gap-1.5">
                 <Label>
-                  {shareToEdit?.security?.hasPassword
-                    ? t("shareActions.newPasswordLabel")
-                    : t("createShare.passwordLabel")}
+                  {shareTo编辑?.security?.has密码
+                    ? t("share操作.new密码Label")
+                    : t("create分享.passwordLabel")}
                 </Label>
                 <Input
                   placeholder={
-                    shareToEdit?.security?.hasPassword
-                      ? t("shareActions.newPasswordPlaceholder")
-                      : t("createShare.passwordLabel")
+                    shareTo编辑?.security?.has密码
+                      ? t("share操作.new密码Placeholder")
+                      : t("create分享.passwordLabel")
                   }
                   type="password"
                   value={editForm.password}
-                  onChange={(e) => setEditForm({ ...editForm, password: e.target.value })}
+                  onChange={(e) => set编辑Form({ ...editForm, password: e.target.value })}
                 />
               </div>
             )}
           </div>
           <DialogFooter>
-            <Button variant="outline" onClick={onCloseEdit}>
+            <Button variant="outline" onClick={on关闭编辑}>
               {t("common.cancel")}
             </Button>
-            <Button disabled={isLoading} onClick={handleEdit}>
+            <Button disabled={isLoading} onClick={handle编辑}>
               {t("common.save")}
             </Button>
           </DialogFooter>
         </DialogContent>
       </Dialog>
 
-      <Dialog open={!!shareToManageFiles} onOpenChange={handleManageFilesClose}>
-        <DialogContent className="max-w-2xl max-h-[80vh] w-full">
+      <Dialog open={!!shareToManageFiles} onOpenChange={handleManageFiles关闭}>
+        <DialogContent class名称="max-w-2xl max-h-[80vh] w-full">
           <DialogHeader>
-            <DialogTitle>{t("shareActions.manageFilesTitle")}</DialogTitle>
-            <DialogDescription>{t("shareActions.manageFilesDescription")}</DialogDescription>
+            <DialogTitle>{t("share操作.manageFilesTitle")}</DialogTitle>
+            <Dialog描述>{t("share操作.manageFiles描述")}</Dialog描述>
           </DialogHeader>
 
-          <div className="flex flex-col gap-4 flex-1 min-h-0 w-full overflow-hidden">
-            {/* Search */}
-            <div className="space-y-2">
+          <div class名称="flex flex-col gap-4 flex-1 min-h-0 w-full overflow-hidden">
+            {/* 搜索 */}
+            <div class名称="space-y-2">
               <Label htmlFor="manage-files-search">{t("common.search")}</Label>
               <Input
                 id="manage-files-search"
                 type="search"
                 placeholder={t("searchBar.placeholder")}
-                value={manageFilesSearchQuery}
-                onChange={(e) => setManageFilesSearchQuery(e.target.value)}
+                value={manageFiles搜索Query}
+                onChange={(e) => setManageFiles搜索Query(e.target.value)}
                 disabled={isManageFilesLoading}
               />
             </div>
 
             {/* Selection Count */}
-            <div className="text-sm text-muted-foreground">
+            <div class名称="text-sm text-muted-foreground">
               {manageFilesSelectedItems.length > 0 && (
-                <span>{t("shareActions.itemsSelected", { count: manageFilesSelectedItems.length })}</span>
+                <span>{t("share操作.itemsSelected", { count: manageFilesSelectedItems.length })}</span>
               )}
             </div>
 
             {/* File Tree */}
-            <div className="flex-1 min-h-0 w-full overflow-hidden">
+            <div class名称="flex-1 min-h-0 w-full overflow-hidden">
               {isManageFilesLoading ? (
-                <div className="flex items-center justify-center py-8">
-                  <div className="text-sm text-muted-foreground">{t("common.loadingSimple")}</div>
+                <div class名称="flex items-center justify-center py-8">
+                  <div class名称="text-sm text-muted-foreground">{t("common.loadingSimple")}</div>
                 </div>
               ) : (
                 <FileTree
@@ -381,7 +381,7 @@ export function ShareActionsModals({
                     description: "",
                     extension: "",
                     size: file.size?.toString() || "0",
-                    objectName: "",
+                    object名称: "",
                     userId: "",
                     folderId: file.parentId,
                     createdAt: "",
@@ -402,18 +402,18 @@ export function ShareActionsModals({
                   showFiles={true}
                   showFolders={true}
                   maxHeight="400px"
-                  searchQuery={manageFilesSearchQuery}
+                  searchQuery={manageFiles搜索Query}
                 />
               )}
             </div>
           </div>
 
           <DialogFooter>
-            <Button variant="outline" onClick={handleManageFilesClose} disabled={isManageFilesSaving}>
+            <Button variant="outline" onClick={handleManageFiles关闭} disabled={isManageFilesSaving}>
               {t("common.cancel")}
             </Button>
             <Button
-              onClick={handleManageFilesSave}
+              onClick={handleManageFiles保存}
               disabled={isManageFilesLoading || isManageFilesSaving || manageFilesSelectedItems.length === 0}
             >
               {isManageFilesSaving ? t("common.saving") : t("common.save")}
@@ -422,15 +422,15 @@ export function ShareActionsModals({
         </DialogContent>
       </Dialog>
 
-      <Dialog open={!!shareToManageRecipients} onOpenChange={() => onCloseManageRecipients()}>
-        <DialogContent className="sm:max-w-[500px] md:max-w-[650px] max-h-[85vh] overflow-hidden">
-          <DialogHeader className="space-y-3">
-            <DialogTitle className="text-xl font-semibold">{t("shareActions.manageRecipientsTitle")}</DialogTitle>
-            <DialogDescription className="text-muted-foreground">
-              {t("recipientSelector.modalDescription")}
-            </DialogDescription>
+      <Dialog open={!!shareToManageRecipients} onOpenChange={() => on关闭ManageRecipients()}>
+        <DialogContent class名称="sm:max-w-[500px] md:max-w-[650px] max-h-[85vh] overflow-hidden">
+          <DialogHeader class名称="space-y-3">
+            <DialogTitle class名称="text-xl font-semibold">{t("share操作.manageRecipientsTitle")}</DialogTitle>
+            <Dialog描述 class名称="text-muted-foreground">
+              {t("recipientSelector.modal描述")}
+            </Dialog描述>
           </DialogHeader>
-          <div className="overflow-y-auto max-h-[calc(85vh-140px)] py-2">
+          <div class名称="overflow-y-auto max-h-[calc(85vh-140px)] py-2">
             <RecipientSelector
               selectedRecipients={shareToManageRecipients?.recipients || []}
               shareAlias={shareToManageRecipients?.alias?.alias}

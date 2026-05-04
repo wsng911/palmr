@@ -1,17 +1,17 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { IconCheck, IconEdit, IconX } from "@tabler/icons-react";
+import { IconCheck, Icon编辑, IconX } from "@tabler/icons-react";
 
 import { Button } from "@/components/ui/button";
 import { Checkbox } from "@/components/ui/checkbox";
 import { Input } from "@/components/ui/input";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 
-interface EditableFieldProps {
+interface 编辑ableFieldProps {
   label: string;
   value: any;
-  onSave: (value: any) => void;
+  on保存: (value: any) => void;
   type?: "text" | "select" | "datetime-local" | "number";
   placeholder?: string;
   options?: { value: string; label: string }[];
@@ -20,17 +20,17 @@ interface EditableFieldProps {
   checkboxLabel?: string;
   checkboxCondition?: (value: any) => boolean;
   onCheckboxChange?: (checked: boolean, setValue: (value: any) => void) => void;
-  customEditor?: (props: {
+  custom编辑or?: (props: {
     value: string;
     onChange: (value: string) => void;
     onKeyDown: (e: React.KeyboardEvent) => void;
   }) => React.ReactNode;
 }
 
-export function EditableField({
+export function 编辑ableField({
   label,
   value,
-  onSave,
+  on保存,
   type = "text",
   placeholder,
   options,
@@ -39,22 +39,22 @@ export function EditableField({
   checkboxLabel,
   checkboxCondition,
   onCheckboxChange,
-  customEditor,
-}: EditableFieldProps) {
-  const [isEditing, setIsEditing] = useState(false);
-  const [editValue, setEditValue] = useState("");
+  custom编辑or,
+}: 编辑ableFieldProps) {
+  const [is编辑ing, setIs编辑ing] = useState(false);
+  const [editValue, set编辑Value] = useState("");
   const [checkboxChecked, setCheckboxChecked] = useState(false);
   const inputRef = useRef<HTMLInputElement>(null);
 
   useEffect(() => {
-    if (isEditing && inputRef.current) {
+    if (is编辑ing && inputRef.current) {
       inputRef.current.focus();
       inputRef.current.select();
     }
-  }, [isEditing]);
+  }, [is编辑ing]);
 
-  const startEdit = () => {
-    setIsEditing(true);
+  const start编辑 = () => {
+    setIs编辑ing(true);
 
     if (checkboxCondition) {
       const isChecked = checkboxCondition(value);
@@ -62,13 +62,13 @@ export function EditableField({
     }
 
     if (type === "datetime-local" && value) {
-      setEditValue(new Date(value).toISOString().slice(0, 16));
+      set编辑Value(new Date(value).toISOString().slice(0, 16));
     } else {
-      setEditValue(value?.toString() || "");
+      set编辑Value(value?.toString() || "");
     }
   };
 
-  const handleSave = async () => {
+  const handle保存 = async () => {
     let processedValue: any = editValue;
 
     if (type === "number") {
@@ -77,27 +77,27 @@ export function EditableField({
       processedValue = editValue ? new Date(editValue).toISOString() : null;
     }
 
-    await onSave(processedValue);
-    setIsEditing(false);
+    await on保存(processedValue);
+    setIs编辑ing(false);
   };
 
-  const handleCancel = () => {
-    setIsEditing(false);
-    setEditValue("");
+  const handle取消 = () => {
+    setIs编辑ing(false);
+    set编辑Value("");
   };
 
   const handleKeyDown = (e: React.KeyboardEvent) => {
     if (e.key === "Enter") {
-      handleSave();
+      handle保存();
     } else if (e.key === "Escape") {
-      handleCancel();
+      handle取消();
     }
   };
 
   const handleCheckboxChange = (checked: boolean) => {
     setCheckboxChecked(checked);
     if (onCheckboxChange) {
-      onCheckboxChange(checked, setEditValue);
+      onCheckboxChange(checked, set编辑Value);
     }
   };
 
@@ -105,40 +105,40 @@ export function EditableField({
 
   return (
     <div>
-      <div className="flex items-center gap-2 mb-1">
-        <label className="text-sm font-medium text-muted-foreground">{label}</label>
-        {!disabled && !isEditing && (
+      <div class名称="flex items-center gap-2 mb-1">
+        <label class名称="text-sm font-medium text-muted-foreground">{label}</label>
+        {!disabled && !is编辑ing && (
           <Button
             size="icon"
             variant="ghost"
-            className="h-5 w-5 text-muted-foreground hover:text-foreground"
-            onClick={startEdit}
+            class名称="h-5 w-5 text-muted-foreground hover:text-foreground"
+            onClick={start编辑}
           >
-            <IconEdit className="h-3 w-3" />
+            <Icon编辑 class名称="h-3 w-3" />
           </Button>
         )}
       </div>
 
-      {isEditing ? (
-        <div className="space-y-2">
+      {is编辑ing ? (
+        <div class名称="space-y-2">
           {checkboxLabel && (
-            <div className="flex items-center gap-2">
+            <div class名称="flex items-center gap-2">
               <Checkbox checked={checkboxChecked} onCheckedChange={handleCheckboxChange} />
-              <label className="text-xs text-muted-foreground cursor-pointer">{checkboxLabel}</label>
+              <label class名称="text-xs text-muted-foreground cursor-pointer">{checkboxLabel}</label>
             </div>
           )}
 
           {(!checkboxLabel || !checkboxChecked) && (
             <>
-              {customEditor ? (
-                customEditor({
+              {custom编辑or ? (
+                custom编辑or({
                   value: editValue,
-                  onChange: setEditValue,
+                  onChange: set编辑Value,
                   onKeyDown: handleKeyDown,
                 })
               ) : type === "select" ? (
-                <Select value={editValue} onValueChange={setEditValue}>
-                  <SelectTrigger className="h-8 flex-1 text-sm">
+                <Select value={editValue} onValueChange={set编辑Value}>
+                  <SelectTrigger class名称="h-8 flex-1 text-sm">
                     <SelectValue />
                   </SelectTrigger>
                   <SelectContent>
@@ -154,9 +154,9 @@ export function EditableField({
                   ref={inputRef}
                   type={type}
                   value={editValue}
-                  onChange={(e) => setEditValue(e.target.value)}
+                  onChange={(e) => set编辑Value(e.target.value)}
                   onKeyDown={handleKeyDown}
-                  className="h-8 flex-1 text-sm"
+                  class名称="h-8 flex-1 text-sm"
                   placeholder={placeholder}
                   min={type === "number" ? "1" : undefined}
                 />
@@ -164,27 +164,27 @@ export function EditableField({
             </>
           )}
 
-          <div className="flex items-center gap-2">
+          <div class名称="flex items-center gap-2">
             <Button
               size="icon"
               variant="ghost"
-              className="h-6 w-6 text-green-600 hover:text-green-700"
-              onClick={handleSave}
+              class名称="h-6 w-6 text-green-600 hover:text-green-700"
+              onClick={handle保存}
             >
-              <IconCheck className="h-3 w-3" />
+              <IconCheck class名称="h-3 w-3" />
             </Button>
             <Button
               size="icon"
               variant="ghost"
-              className="h-6 w-6 text-red-600 hover:text-red-700"
-              onClick={handleCancel}
+              class名称="h-6 w-6 text-red-600 hover:text-red-700"
+              onClick={handle取消}
             >
-              <IconX className="h-3 w-3" />
+              <IconX class名称="h-3 w-3" />
             </Button>
           </div>
         </div>
       ) : (
-        <div className="text-sm">{displayValue}</div>
+        <div class名称="text-sm">{displayValue}</div>
       )}
     </div>
   );

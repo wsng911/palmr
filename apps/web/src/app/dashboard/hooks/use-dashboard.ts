@@ -6,11 +6,11 @@ import { toast } from "sonner";
 
 import { useEnhancedFileManager } from "@/hooks/use-enhanced-file-manager";
 import { useSecureConfigValue } from "@/hooks/use-secure-configs";
-import { useShareManager } from "@/hooks/use-share-manager";
-import { getDiskSpace, listFiles, listUserShares } from "@/http/endpoints";
-import { Share } from "@/http/endpoints/shares/types";
+import { use分享Manager } from "@/hooks/use-share-manager";
+import { getDiskSpace, listFiles, listUser分享s } from "@/http/endpoints";
+import { 分享 } from "@/http/endpoints/shares/types";
 
-export function useDashboard() {
+export function use仪表盘() {
   const t = useTranslations();
   const [diskSpace, setDiskSpace] = useState<{
     diskSizeGB: number;
@@ -20,20 +20,20 @@ export function useDashboard() {
   } | null>(null);
   const [diskSpaceError, setDiskSpaceError] = useState<string | null>(null);
   const [recentFiles, setRecentFiles] = useState<any[]>([]);
-  const [recentShares, setRecentShares] = useState<any[]>([]);
+  const [recent分享s, setRecent分享s] = useState<any[]>([]);
   const [isLoading, setIsLoading] = useState(true);
 
   const { value: smtpEnabled } = useSecureConfigValue("smtpEnabled");
 
-  const [isUploadModalOpen, setIsUploadModalOpen] = useState(false);
-  const [isCreateModalOpen, setIsCreateModalOpen] = useState(false);
+  const [is上传ModalOpen, setIs上传ModalOpen] = useState(false);
+  const [is创建ModalOpen, setIs创建ModalOpen] = useState(false);
 
-  const onOpenUploadModal = () => setIsUploadModalOpen(true);
-  const onCloseUploadModal = () => setIsUploadModalOpen(false);
-  const onOpenCreateModal = () => setIsCreateModalOpen(true);
-  const onCloseCreateModal = () => setIsCreateModalOpen(false);
+  const onOpen上传Modal = () => setIs上传ModalOpen(true);
+  const on关闭上传Modal = () => setIs上传ModalOpen(false);
+  const onOpen创建Modal = () => setIs创建ModalOpen(true);
+  const on关闭创建Modal = () => setIs创建ModalOpen(false);
 
-  const loadDashboardData = useCallback(async () => {
+  const load仪表盘Data = useCallback(async () => {
     try {
       const loadDiskSpace = async () => {
         try {
@@ -54,8 +54,8 @@ export function useDashboard() {
         }
       };
 
-      const loadFilesAndShares = async () => {
-        const [filesRes, sharesRes] = await Promise.all([listFiles(), listUserShares()]);
+      const loadFilesAnd分享s = async () => {
+        const [filesRes, sharesRes] = await Promise.all([listFiles(), listUser分享s()]);
 
         const allFiles = filesRes.data.files || [];
         const sortedFiles = [...allFiles].sort(
@@ -63,14 +63,14 @@ export function useDashboard() {
         );
         setRecentFiles(sortedFiles.slice(0, 5));
 
-        const allShares = sharesRes.data.shares || [];
-        const sortedShares = [...allShares].sort(
+        const all分享s = sharesRes.data.shares || [];
+        const sorted分享s = [...all分享s].sort(
           (a, b) => new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime()
         );
-        setRecentShares(sortedShares.slice(0, 5));
+        setRecent分享s(sorted分享s.slice(0, 5));
       };
 
-      await Promise.allSettled([loadDiskSpace(), loadFilesAndShares()]);
+      await Promise.allSettled([loadDiskSpace(), loadFilesAnd分享s()]);
     } catch (error) {
       console.error("Critical dashboard error:", error);
       toast.error(t("dashboard.loadError"));
@@ -79,10 +79,10 @@ export function useDashboard() {
     }
   }, [t]);
 
-  const fileManager = useEnhancedFileManager(loadDashboardData);
-  const shareManager = useShareManager(loadDashboardData);
+  const fileManager = useEnhancedFileManager(load仪表盘Data);
+  const shareManager = use分享Manager(load仪表盘Data);
 
-  const handleCopyLink = (share: Share) => {
+  const handle复制Link = (share: 分享) => {
     if (!share.alias?.alias) return;
     const link = `${window.location.origin}/s/${share.alias.alias}`;
 
@@ -91,27 +91,27 @@ export function useDashboard() {
   };
 
   useEffect(() => {
-    loadDashboardData();
-  }, [loadDashboardData]);
+    load仪表盘Data();
+  }, [load仪表盘Data]);
 
   return {
     isLoading,
     diskSpace,
     diskSpaceError,
     recentFiles,
-    recentShares,
+    recent分享s,
     modals: {
-      isUploadModalOpen,
-      isCreateModalOpen,
-      onOpenUploadModal,
-      onCloseUploadModal,
-      onOpenCreateModal,
-      onCloseCreateModal,
+      is上传ModalOpen,
+      is创建ModalOpen,
+      onOpen上传Modal,
+      on关闭上传Modal,
+      onOpen创建Modal,
+      on关闭创建Modal,
     },
     fileManager,
     shareManager,
-    handleCopyLink,
-    loadDashboardData,
+    handle复制Link,
+    load仪表盘Data,
     smtpEnabled: smtpEnabled || "false",
   };
 }

@@ -1,42 +1,42 @@
-import { Share } from "@/http/endpoints/shares/types";
+import { 分享 } from "@/http/endpoints/shares/types";
 
-export interface ShareFile {
+export interface 分享File {
   id: string;
   name: string;
   size: string;
-  objectName: string;
+  object名称: string;
   createdAt: string;
 }
 
-export interface ShareFolder {
+export interface 分享Folder {
   id: string;
   name: string;
   totalSize: string | null;
   createdAt: string;
 }
 
-export interface ShareFilesTableProps {
-  files?: ShareFile[];
-  folders?: ShareFolder[];
-  onDownload: (objectName: string, fileName: string) => Promise<void>;
-  onDownloadFolder?: (folderId: string, folderName: string) => Promise<void>;
+export interface 分享FilesTableProps {
+  files?: 分享File[];
+  folders?: 分享Folder[];
+  on下载: (object名称: string, file名称: string) => Promise<void>;
+  on下载Folder?: (folderId: string, folder名称: string) => Promise<void>;
   onNavigateToFolder?: (folderId: string) => void;
   enableNavigation?: boolean;
 }
 
-export type ShareContentTableProps = ShareFilesTableProps;
+export type 分享ContentTableProps = 分享FilesTableProps;
 
-export interface PasswordModalProps {
+export interface 密码ModalProps {
   isOpen: boolean;
   password: string;
   isError: boolean;
-  onPasswordChange: (value: string) => void;
-  onSubmit: () => Promise<void>;
+  on密码Change: (value: string) => void;
+  on提交: () => Promise<void>;
 }
 
-export interface ShareDetailsProps {
-  share: Share;
+export interface 分享DetailsProps {
+  share: 分享;
   password?: string;
-  onDownload: (objectName: string, fileName: string) => Promise<void>;
-  onBulkDownload?: () => Promise<void>;
+  on下载: (object名称: string, file名称: string) => Promise<void>;
+  onBulk下载?: () => Promise<void>;
 }

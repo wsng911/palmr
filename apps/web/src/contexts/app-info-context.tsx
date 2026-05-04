@@ -3,11 +3,11 @@ import { create } from "zustand";
 import { getAppInfo } from "@/http/endpoints";
 
 interface AppInfoStore {
-  appName: string;
+  app名称: string;
   appLogo: string;
   firstAccess: boolean | null;
   isLoading: boolean;
-  setAppName: (name: string) => void;
+  setApp名称: (name: string) => void;
   setAppLogo: (logo: string) => void;
   refreshAppInfo: () => Promise<void>;
 }
@@ -18,7 +18,7 @@ const updateTitle = (name: string) => {
 
 export const useAppInfo = create<AppInfoStore>((set) => {
   const initialState = {
-    appName: "",
+    app名称: "",
     appLogo: "",
     firstAccess: null,
     isLoading: true,
@@ -29,12 +29,12 @@ export const useAppInfo = create<AppInfoStore>((set) => {
       try {
         const response = await getAppInfo();
         set({
-          appName: response.data.appName,
+          app名称: response.data.app名称,
           appLogo: response.data.appLogo,
           firstAccess: response.data.firstUserAccess,
           isLoading: false,
         });
-        updateTitle(response.data.appName);
+        updateTitle(response.data.app名称);
       } catch (error) {
         console.error("Failed to fetch app info:", error);
         set({ isLoading: false });
@@ -46,8 +46,8 @@ export const useAppInfo = create<AppInfoStore>((set) => {
 
   return {
     ...initialState,
-    setAppName: (name: string) => {
-      set({ appName: name });
+    setApp名称: (name: string) => {
+      set({ app名称: name });
       updateTitle(name);
     },
     setAppLogo: (logo: string) => {
@@ -58,12 +58,12 @@ export const useAppInfo = create<AppInfoStore>((set) => {
       try {
         const response = await getAppInfo();
         set({
-          appName: response.data.appName,
+          app名称: response.data.app名称,
           appLogo: response.data.appLogo,
           firstAccess: response.data.firstUserAccess,
           isLoading: false,
         });
-        updateTitle(response.data.appName);
+        updateTitle(response.data.app名称);
       } catch (error) {
         console.error("Failed to fetch app info:", error);
         set({ isLoading: false });

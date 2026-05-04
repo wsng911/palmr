@@ -1,16 +1,16 @@
 import { UserManagementModalsProps } from "../types";
-import { UserDeleteModal } from "./user-delete-modal";
+import { User删除Modal } from "./user-delete-modal";
 import { UserFormModal } from "./user-form-modal";
-import { UserStatusModal } from "./user-status-modal";
+import { User状态Modal } from "./user-status-modal";
 
 export function UserManagementModals({
   modals,
   selectedUser,
   deleteModalUser,
   statusModalUser,
-  onSubmit,
-  onDelete,
-  onToggleStatus,
+  on提交,
+  on删除,
+  onToggle状态,
   formMethods,
 }: UserManagementModalsProps) {
   return (
@@ -20,22 +20,22 @@ export function UserManagementModals({
         isOpen={modals.isOpen}
         modalMode={modals.modalMode}
         selectedUser={selectedUser}
-        onClose={modals.onClose}
-        onSubmit={onSubmit}
+        on关闭={modals.on关闭}
+        on提交={on提交}
       />
 
-      <UserDeleteModal
-        isOpen={modals.isDeleteModalOpen}
+      <User删除Modal
+        isOpen={modals.is删除ModalOpen}
         user={deleteModalUser}
-        onClose={modals.onDeleteModalClose}
-        onConfirm={onDelete}
+        on关闭={modals.on删除Modal关闭}
+        on确认={on删除}
       />
 
-      <UserStatusModal
-        isOpen={modals.isStatusModalOpen}
+      <User状态Modal
+        isOpen={modals.is状态ModalOpen}
         user={statusModalUser}
-        onClose={modals.onStatusModalClose}
-        onConfirm={onToggleStatus}
+        on关闭={modals.on状态Modal关闭}
+        on确认={onToggle状态}
       />
     </>
   );

@@ -1,7 +1,7 @@
 export type FileType = "pdf" | "image" | "audio" | "video" | "text" | "other";
 
-export function getFileType(fileName: string): FileType {
-  const extension = fileName.split(".").pop()?.toLowerCase();
+export function getFileType(file名称: string): FileType {
+  const extension = file名称.split(".").pop()?.toLowerCase();
 
   if (extension === "pdf") return "pdf";
 
@@ -214,7 +214,7 @@ export function getFileType(fileName: string): FileType {
     "vcxproj",
     "xcodeproj",
 
-    // Additional programming languages
+    // 添加itional programming languages
     "lua",
     "rb",
     "php",
@@ -369,6 +369,6 @@ export function getFileType(fileName: string): FileType {
   return "other";
 }
 
-export function getFileExtension(fileName: string): string {
-  return fileName.split(".").pop()?.toLowerCase() || "";
+export function getFileExtension(file名称: string): string {
+  return file名称.split(".").pop()?.toLowerCase() || "";
 }

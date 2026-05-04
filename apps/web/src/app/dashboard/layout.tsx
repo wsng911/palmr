@@ -13,6 +13,6 @@ export async function generateMetadata(): Promise<Metadata> {
   };
 }
 
-export default function DashboardLayout({ children }: LayoutProps) {
+export default function 仪表盘Layout({ children }: LayoutProps) {
   return <>{children}</>;
 }

@@ -12,27 +12,27 @@ import { getCurrentUser, removeAvatar, updateUser, uploadAvatar } from "@/http/e
 
 const createSchemas = (t: (key: string) => string) => ({
   profileSchema: z.object({
-    firstName: z.string().min(1, t("validation.firstNameRequired")),
-    lastName: z.string().min(1, t("validation.lastNameRequired")),
+    first名称: z.string().min(1, t("validation.first名称Required")),
+    last名称: z.string().min(1, t("validation.last名称Required")),
     username: z
       .string()
       .min(3, t("validation.usernameLength"))
       .regex(/^[^\s]+$/, t("validation.usernameSpaces")),
-    email: z.string().email(t("validation.invalidEmail")),
+    email: z.string().email(t("validation.invalid邮箱")),
   }),
 
   passwordSchema: z
     .object({
-      newPassword: z.string().min(8, t("validation.passwordLength")),
-      confirmPassword: z.string().min(8, t("validation.passwordLength")),
+      new密码: z.string().min(8, t("validation.passwordLength")),
+      confirm密码: z.string().min(8, t("validation.passwordLength")),
     })
-    .refine((data) => data.newPassword === data.confirmPassword, {
+    .refine((data) => data.new密码 === data.confirm密码, {
       message: t("validation.passwordsMatch"),
-      path: ["confirmPassword"],
+      path: ["confirm密码"],
     }),
 });
 
-export type PasswordFormData = z.infer<ReturnType<typeof createSchemas>["passwordSchema"]>;
+export type 密码FormData = z.infer<ReturnType<typeof createSchemas>["passwordSchema"]>;
 export type ProfileFormData = z.infer<ReturnType<typeof createSchemas>["profileSchema"]>;
 
 export function useProfile() {
@@ -42,8 +42,8 @@ export function useProfile() {
   const { setUser } = useAuth();
   const [isLoading, setIsLoading] = useState(true);
   const [userData, setUserData] = useState<any>(null);
-  const [isNewPasswordVisible, setIsNewPasswordVisible] = useState(false);
-  const [isConfirmPasswordVisible, setIsConfirmPasswordVisible] = useState(false);
+  const [isNew密码Visible, setIsNew密码Visible] = useState(false);
+  const [is确认密码Visible, setIs确认密码Visible] = useState(false);
 
   const profileForm = useForm<z.infer<typeof profileSchema>>({
     resolver: zodResolver(profileSchema),
@@ -59,8 +59,8 @@ export function useProfile() {
 
       setUserData(response.data.user);
       profileForm.reset({
-        firstName: response.data.user.firstName,
-        lastName: response.data.user.lastName,
+        first名称: response.data.user.first名称,
+        last名称: response.data.user.last名称,
         username: response.data.user.username,
         email: response.data.user.email,
       });
@@ -71,7 +71,7 @@ export function useProfile() {
     }
   }, [t, profileForm]);
 
-  const onProfileSubmit = async (data: z.infer<typeof profileSchema>) => {
+  const onProfile提交 = async (data: z.infer<typeof profileSchema>) => {
     const hasChanges = Object.keys(data).some((key) => data[key as keyof typeof data] !== userData[key]);
 
     if (!hasChanges) {
@@ -92,9 +92,9 @@ export function useProfile() {
     }
   };
 
-  const onPasswordSubmit = async (data: z.infer<typeof passwordSchema>) => {
-    if (!data.newPassword || !data.confirmPassword) {
-      toast.info(t("profile.messages.fillPasswords"));
+  const on密码提交 = async (data: z.infer<typeof passwordSchema>) => {
+    if (!data.new密码 || !data.confirm密码) {
+      toast.info(t("profile.messages.fill密码s"));
 
       return;
     }
@@ -102,7 +102,7 @@ export function useProfile() {
     try {
       await updateUser({
         id: userData.id,
-        password: data.newPassword,
+        password: data.new密码,
       });
       toast.success(t("profile.messages.passwordSuccess"));
       passwordForm.reset();
@@ -126,7 +126,7 @@ export function useProfile() {
     }
   };
 
-  const handleImageRemove = async () => {
+  const handleImage移除 = async () => {
     if (!userData?.id) return;
 
     try {
@@ -135,9 +135,9 @@ export function useProfile() {
 
       setUserData(updatedUser);
       setUser(updatedUser);
-      toast.success(t("profile.messages.imageRemoved"));
+      toast.success(t("profile.messages.image移除d"));
     } catch {
-      toast.error(t("profile.errors.imageRemoveFailed"));
+      toast.error(t("profile.errors.image移除Failed"));
     }
   };
 
@@ -150,13 +150,13 @@ export function useProfile() {
     userData,
     profileForm,
     passwordForm,
-    isNewPasswordVisible,
-    isConfirmPasswordVisible,
-    setIsNewPasswordVisible,
-    setIsConfirmPasswordVisible,
-    onProfileSubmit,
-    onPasswordSubmit,
+    isNew密码Visible,
+    is确认密码Visible,
+    setIsNew密码Visible,
+    setIs确认密码Visible,
+    onProfile提交,
+    on密码提交,
     handleImageChange,
-    handleImageRemove,
+    handleImage移除,
   };
 }

@@ -1,7 +1,7 @@
 "use client";
 
 import { useCallback, useState } from "react";
-import { IconCheck, IconFile, IconMail, IconUpload, IconUser, IconX } from "@tabler/icons-react";
+import { IconCheck, IconFile, IconMail, Icon上传, IconUser, IconX } from "@tabler/icons-react";
 import { useTranslations } from "next-intl";
 import { useDropzone } from "react-dropzone";
 import { toast } from "sonner";
@@ -12,133 +12,133 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Progress } from "@/components/ui/progress";
 import { Textarea } from "@/components/ui/textarea";
-import { useUppyUpload } from "@/hooks/useUppyUpload";
+import { useUppy上传 } from "@/hooks/useUppy上传";
 import {
-  abortMultipartUploadByAlias,
-  completeMultipartUploadByAlias,
-  createMultipartUploadByAlias,
+  abortMultipart上传ByAlias,
+  completeMultipart上传ByAlias,
+  createMultipart上传ByAlias,
   getMultipartPartUrlByAlias,
-  getPresignedUrlForUploadByAlias,
-  registerFileUploadByAlias,
+  getPresignedUrlFor上传ByAlias,
+  registerFile上传ByAlias,
 } from "@/http/endpoints";
 import { formatFileSize } from "@/utils/format-file-size";
 import { UPLOAD_CONFIG } from "../constants";
-import { FileUploadSectionProps } from "../types";
+import { File上传SectionProps } from "../types";
 
-export function FileUploadSection({ reverseShare, password, alias, onUploadSuccess }: FileUploadSectionProps) {
-  const [uploaderName, setUploaderName] = useState("");
-  const [uploaderEmail, setUploaderEmail] = useState("");
-  const [description, setDescription] = useState("");
+export function File上传Section({ reverse分享, password, alias, on上传Success }: File上传SectionProps) {
+  const [uploader名称, set上传er名称] = useState("");
+  const [uploader邮箱, set上传er邮箱] = useState("");
+  const [description, set描述] = useState("");
 
   const t = useTranslations();
 
-  const { addFiles, startUpload, removeFile, retryUpload, fileUploads, isUploading } = useUppyUpload({
+  const { addFiles, start上传, removeFile, retry上传, file上传s, is上传ing } = useUppy上传({
     onValidate: async (file) => {
       // Client-side validations
-      if (reverseShare.maxFileSize && file.size > reverseShare.maxFileSize) {
-        const error = t("reverseShares.upload.errors.fileTooLarge", {
-          maxSize: formatFileSize(reverseShare.maxFileSize),
+      if (reverse分享.maxFileSize && file.size > reverse分享.maxFileSize) {
+        const error = t("reverse分享s.upload.errors.fileTooLarge", {
+          maxSize: formatFileSize(reverse分享.maxFileSize),
         });
         toast.error(error);
         throw new Error(error);
       }
 
-      if (reverseShare.allowedFileTypes) {
+      if (reverse分享.allowedFileTypes) {
         const extension = file.name.split(".").pop()?.toLowerCase();
-        const allowed = reverseShare.allowedFileTypes.split(",").map((t) => t.trim().toLowerCase());
+        const allowed = reverse分享.allowedFileTypes.split(",").map((t) => t.trim().toLowerCase());
         if (extension && !allowed.includes(extension)) {
-          const error = t("reverseShares.upload.errors.fileTypeNotAllowed", {
-            allowedTypes: reverseShare.allowedFileTypes,
+          const error = t("reverse分享s.upload.errors.fileTypeNotAllowed", {
+            allowedTypes: reverse分享.allowedFileTypes,
           });
           toast.error(error);
           throw new Error(error);
         }
       }
 
-      if (reverseShare.maxFiles) {
-        const totalFiles = fileUploads.length + 1 + reverseShare.currentFileCount;
-        if (totalFiles > reverseShare.maxFiles) {
-          const error = t("reverseShares.upload.errors.maxFilesExceeded", {
-            maxFiles: reverseShare.maxFiles,
+      if (reverse分享.maxFiles) {
+        const totalFiles = file上传s.length + 1 + reverse分享.currentFileCount;
+        if (totalFiles > reverse分享.maxFiles) {
+          const error = t("reverse分享s.upload.errors.maxFilesExceeded", {
+            maxFiles: reverse分享.maxFiles,
           });
           toast.error(error);
           throw new Error(error);
         }
       }
     },
-    onBeforeUpload: async (file) => {
+    onBefore上传: async (file) => {
       const timestamp = Date.now();
-      const sanitizedFileName = file.name.replace(/[^a-zA-Z0-9.-]/g, "_");
-      return `reverse-shares/${alias}/${timestamp}-${sanitizedFileName}`;
+      const sanitizedFile名称 = file.name.replace(/[^a-zA-Z0-9.-]/g, "_");
+      return `reverse-shares/${alias}/${timestamp}-${sanitizedFile名称}`;
     },
-    getPresignedUrl: async (objectName) => {
-      const response = await getPresignedUrlForUploadByAlias(
+    getPresignedUrl: async (object名称) => {
+      const response = await getPresignedUrlFor上传ByAlias(
         alias,
-        { objectName },
+        { object名称 },
         password ? { password } : undefined
       );
       return { url: response.data.url, method: "PUT" };
     },
-    onAfterUpload: async (fileId, file, objectName) => {
+    onAfter上传: async (fileId, file, object名称) => {
       const fileExtension = file.name.split(".").pop() || "";
 
-      await registerFileUploadByAlias(
+      await registerFile上传ByAlias(
         alias,
         {
           name: file.name,
           description: description || undefined,
           extension: fileExtension,
           size: file.size,
-          objectName,
-          uploaderEmail: uploaderEmail || undefined,
-          uploaderName: uploaderName || undefined,
+          object名称,
+          uploader邮箱: uploader邮箱 || undefined,
+          uploader名称: uploader名称 || undefined,
         },
         password ? { password } : undefined
       );
     },
     onSuccess: () => {
-      const successCount = fileUploads.filter((u) => u.status === "success").length;
+      const successCount = file上传s.filter((u) => u.status === "success").length;
 
       if (successCount > 0) {
         toast.success(
-          t("reverseShares.upload.success.countMessage", {
+          t("reverse分享s.upload.success.countMessage", {
             count: successCount,
           })
         );
 
-        onUploadSuccess?.();
+        on上传Success?.();
       }
     },
     // Custom multipart functions for reverse share uploads (no auth required)
     customMultipartFunctions: {
-      createMultipartUpload: async (filename: string, extension: string) => {
-        const response = await createMultipartUploadByAlias(
+      createMultipart上传: async (filename: string, extension: string) => {
+        const response = await createMultipart上传ByAlias(
           alias,
           { filename, extension },
           password ? { password } : undefined
         );
         return response.data;
       },
-      getMultipartPartUrl: async (uploadId: string, objectName: string, partNumber: string) => {
-        const response = await getMultipartPartUrlByAlias(alias, { uploadId, objectName, partNumber, password });
+      getMultipartPartUrl: async (uploadId: string, object名称: string, partNumber: string) => {
+        const response = await getMultipartPartUrlByAlias(alias, { uploadId, object名称, partNumber, password });
         return response.data;
       },
-      completeMultipartUpload: async (
+      completeMultipart上传: async (
         uploadId: string,
-        objectName: string,
+        object名称: string,
         parts: Array<{ PartNumber: number; ETag: string }>
       ) => {
-        const response = await completeMultipartUploadByAlias(
+        const response = await completeMultipart上传ByAlias(
           alias,
-          { uploadId, objectName, parts },
+          { uploadId, object名称, parts },
           password ? { password } : undefined
         );
         return response.data;
       },
-      abortMultipartUpload: async (uploadId: string, objectName: string) => {
-        const response = await abortMultipartUploadByAlias(
+      abortMultipart上传: async (uploadId: string, object名称: string) => {
+        const response = await abortMultipart上传ByAlias(
           alias,
-          { uploadId, objectName },
+          { uploadId, object名称 },
           password ? { password } : undefined
         );
         return response.data;
@@ -156,56 +156,56 @@ export function FileUploadSection({ reverseShare, password, alias, onUploadSucce
   const { getRootProps, getInputProps, isDragActive } = useDropzone({
     onDrop,
     multiple: true,
-    disabled: isUploading,
+    disabled: is上传ing,
   });
 
-  const validateUploadRequirements = (): boolean => {
-    if (fileUploads.length === 0) {
-      toast.error(t("reverseShares.upload.errors.selectAtLeastOneFile"));
+  const validate上传Requirements = (): boolean => {
+    if (file上传s.length === 0) {
+      toast.error(t("reverse分享s.upload.errors.selectAtLeastOneFile"));
       return false;
     }
 
-    const nameRequired = reverseShare.nameFieldRequired === "REQUIRED";
-    const emailRequired = reverseShare.emailFieldRequired === "REQUIRED";
+    const nameRequired = reverse分享.nameFieldRequired === "REQUIRED";
+    const emailRequired = reverse分享.emailFieldRequired === "REQUIRED";
 
-    if (nameRequired && !uploaderName.trim()) {
-      toast.error(t("reverseShares.upload.errors.provideNameRequired"));
+    if (nameRequired && !uploader名称.trim()) {
+      toast.error(t("reverse分享s.upload.errors.provide名称Required"));
       return false;
     }
 
-    if (emailRequired && !uploaderEmail.trim()) {
-      toast.error(t("reverseShares.upload.errors.provideEmailRequired"));
+    if (emailRequired && !uploader邮箱.trim()) {
+      toast.error(t("reverse分享s.upload.errors.provide邮箱Required"));
       return false;
     }
 
     return true;
   };
 
-  const handleUpload = async () => {
-    if (!validateUploadRequirements()) return;
-    startUpload();
+  const handle上传 = async () => {
+    if (!validate上传Requirements()) return;
+    start上传();
   };
 
-  const getCanUpload = (): boolean => {
-    if (fileUploads.length === 0 || isUploading) return false;
+  const getCan上传 = (): boolean => {
+    if (file上传s.length === 0 || is上传ing) return false;
 
-    const nameRequired = reverseShare.nameFieldRequired === "REQUIRED";
-    const emailRequired = reverseShare.emailFieldRequired === "REQUIRED";
-    const nameHidden = reverseShare.nameFieldRequired === "HIDDEN";
-    const emailHidden = reverseShare.emailFieldRequired === "HIDDEN";
+    const nameRequired = reverse分享.nameFieldRequired === "REQUIRED";
+    const emailRequired = reverse分享.emailFieldRequired === "REQUIRED";
+    const nameHidden = reverse分享.nameFieldRequired === "HIDDEN";
+    const emailHidden = reverse分享.emailFieldRequired === "HIDDEN";
 
     if (nameHidden && emailHidden) return true;
 
-    if (nameRequired && !uploaderName.trim()) return false;
+    if (nameRequired && !uploader名称.trim()) return false;
 
-    if (emailRequired && !uploaderEmail.trim()) return false;
+    if (emailRequired && !uploader邮箱.trim()) return false;
 
     return true;
   };
 
-  const canUpload = getCanUpload();
-  const allFilesProcessed = fileUploads.every((file) => file.status === "success" || file.status === "error");
-  const hasSuccessfulUploads = fileUploads.some((file) => file.status === "success");
+  const can上传 = getCan上传();
+  const allFilesProcessed = file上传s.every((file) => file.status === "success" || file.status === "error");
+  const hasSuccessful上传s = file上传s.some((file) => file.status === "success");
 
   const getDragActiveStyles = () => {
     if (isDragActive) {
@@ -217,40 +217,40 @@ export function FileUploadSection({ reverseShare, password, alias, onUploadSucce
   const getDropzoneStyles = () => {
     const baseStyles = "border-2 border-dashed rounded-lg p-8 text-center cursor-pointer transition-colors";
     const dragStyles = getDragActiveStyles();
-    const disabledStyles = isUploading ? "opacity-50 cursor-not-allowed" : "";
+    const disabledStyles = is上传ing ? "opacity-50 cursor-not-allowed" : "";
 
     return `${baseStyles} ${dragStyles} ${disabledStyles}`.trim();
   };
 
   const renderFileRestrictions = () => {
     const calculateRemainingFiles = (): number => {
-      if (!reverseShare.maxFiles) return 0;
-      const currentTotal = reverseShare.currentFileCount + fileUploads.length;
-      const remaining = reverseShare.maxFiles - currentTotal;
+      if (!reverse分享.maxFiles) return 0;
+      const currentTotal = reverse分享.currentFileCount + file上传s.length;
+      const remaining = reverse分享.maxFiles - currentTotal;
       return Math.max(0, remaining);
     };
 
     const remainingFiles = calculateRemainingFiles();
 
     return (
-      <p className="text-sm text-gray-500 dark:text-gray-400">
-        {reverseShare.allowedFileTypes && (
+      <p class名称="text-sm text-gray-500 dark:text-gray-400">
+        {reverse分享.allowedFileTypes && (
           <>
-            {t("reverseShares.upload.fileDropzone.acceptedTypes", { types: reverseShare.allowedFileTypes })}
+            {t("reverse分享s.upload.fileDropzone.acceptedTypes", { types: reverse分享.allowedFileTypes })}
             <br />
           </>
         )}
-        {reverseShare.maxFileSize && (
+        {reverse分享.maxFileSize && (
           <>
-            {t("reverseShares.upload.fileDropzone.maxFileSize", { size: formatFileSize(reverseShare.maxFileSize) })}
+            {t("reverse分享s.upload.fileDropzone.maxFileSize", { size: formatFileSize(reverse分享.maxFileSize) })}
             <br />
           </>
         )}
-        {reverseShare.maxFiles && (
+        {reverse分享.maxFiles && (
           <>
-            {t("reverseShares.upload.fileDropzone.remainingFiles", {
+            {t("reverse分享s.upload.fileDropzone.remainingFiles", {
               remaining: remainingFiles,
-              max: reverseShare.maxFiles,
+              max: reverse分享.maxFiles,
             })}
           </>
         )}
@@ -258,52 +258,52 @@ export function FileUploadSection({ reverseShare, password, alias, onUploadSucce
     );
   };
 
-  const renderFileStatusBadge = (fileStatus: string) => {
-    if (fileStatus === "success") {
+  const renderFile状态Badge = (file状态: string) => {
+    if (file状态 === "success") {
       return (
-        <Badge variant="default" className="bg-green-100 text-green-800 dark:bg-green-900 dark:text-green-200">
-          <IconCheck className="h-3 w-3 mr-1" />
-          {t("reverseShares.upload.fileList.statusUploaded")}
+        <Badge variant="default" class名称="bg-green-100 text-green-800 dark:bg-green-900 dark:text-green-200">
+          <IconCheck class名称="h-3 w-3 mr-1" />
+          {t("reverse分享s.upload.fileList.status上传ed")}
         </Badge>
       );
     }
 
-    if (fileStatus === "error") {
-      return <Badge variant="destructive">{t("reverseShares.upload.fileList.statusError")}</Badge>;
+    if (file状态 === "error") {
+      return <Badge variant="destructive">{t("reverse分享s.upload.fileList.statusError")}</Badge>;
     }
 
     return null;
   };
 
   const renderFileItem = (upload: any) => (
-    <div key={upload.id} className="flex items-center gap-3 p-3 bg-gray-50 dark:bg-gray-800 rounded-lg">
-      <IconFile className="h-5 w-5 text-gray-500 flex-shrink-0" />
-      <div className="flex-1 min-w-0">
-        <p className="text-sm font-medium text-gray-900 dark:text-white truncate">{upload.file.name}</p>
-        <p className="text-xs text-gray-500">{formatFileSize(upload.file.size)}</p>
-        {upload.status === "uploading" && <Progress value={upload.progress} className="mt-2 h-2" />}
-        {upload.status === "error" && upload.error && <p className="text-xs text-red-500 mt-1">{upload.error}</p>}
+    <div key={upload.id} class名称="flex items-center gap-3 p-3 bg-gray-50 dark:bg-gray-800 rounded-lg">
+      <IconFile class名称="h-5 w-5 text-gray-500 flex-shrink-0" />
+      <div class名称="flex-1 min-w-0">
+        <p class名称="text-sm font-medium text-gray-900 dark:text-white truncate">{upload.file.name}</p>
+        <p class名称="text-xs text-gray-500">{formatFileSize(upload.file.size)}</p>
+        {upload.status === "uploading" && <Progress value={upload.progress} class名称="mt-2 h-2" />}
+        {upload.status === "error" && upload.error && <p class名称="text-xs text-red-500 mt-1">{upload.error}</p>}
       </div>
-      <div className="flex items-center gap-2">
-        {renderFileStatusBadge(upload.status)}
+      <div class名称="flex items-center gap-2">
+        {renderFile状态Badge(upload.status)}
         {upload.status === "pending" && (
-          <Button size="sm" variant="ghost" onClick={() => removeFile(upload.id)} disabled={isUploading}>
-            <IconX className="h-4 w-4" />
+          <Button size="sm" variant="ghost" onClick={() => removeFile(upload.id)} disabled={is上传ing}>
+            <IconX class名称="h-4 w-4" />
           </Button>
         )}
         {upload.status === "error" && (
-          <div className="flex gap-1">
+          <div class名称="flex gap-1">
             <Button
               size="sm"
               variant="ghost"
-              onClick={() => retryUpload(upload.id)}
-              disabled={isUploading}
-              title={t("reverseShares.upload.errors.retry")}
+              onClick={() => retry上传(upload.id)}
+              disabled={is上传ing}
+              title={t("reverse分享s.upload.errors.retry")}
             >
-              <IconUpload className="h-4 w-4" />
+              <Icon上传 class名称="h-4 w-4" />
             </Button>
-            <Button size="sm" variant="ghost" onClick={() => removeFile(upload.id)} disabled={isUploading}>
-              <IconX className="h-4 w-4" />
+            <Button size="sm" variant="ghost" onClick={() => removeFile(upload.id)} disabled={is上传ing}>
+              <IconX class名称="h-4 w-4" />
             </Button>
           </div>
         )}
@@ -312,91 +312,91 @@ export function FileUploadSection({ reverseShare, password, alias, onUploadSucce
   );
 
   return (
-    <div className="space-y-6">
-      <div {...getRootProps()} className={getDropzoneStyles()}>
+    <div class名称="space-y-6">
+      <div {...getRootProps()} class名称={getDropzoneStyles()}>
         <input {...getInputProps()} />
-        <IconUpload className="mx-auto h-12 w-12 text-gray-400 mb-4" />
-        <h3 className="text-lg font-medium text-gray-900 dark:text-white mb-2">
+        <Icon上传 class名称="mx-auto h-12 w-12 text-gray-400 mb-4" />
+        <h3 class名称="text-lg font-medium text-gray-900 dark:text-white mb-2">
           {isDragActive
-            ? t("reverseShares.upload.fileDropzone.dragActive")
-            : t("reverseShares.upload.fileDropzone.dragInactive")}
+            ? t("reverse分享s.upload.fileDropzone.dragActive")
+            : t("reverse分享s.upload.fileDropzone.dragInactive")}
         </h3>
         {renderFileRestrictions()}
       </div>
 
-      {fileUploads.length > 0 && (
-        <div className="space-y-2">
-          <h4 className="font-medium text-gray-900 dark:text-white">{t("reverseShares.upload.fileList.title")}</h4>
-          {fileUploads.map(renderFileItem)}
+      {file上传s.length > 0 && (
+        <div class名称="space-y-2">
+          <h4 class名称="font-medium text-gray-900 dark:text-white">{t("reverse分享s.upload.fileList.title")}</h4>
+          {file上传s.map(renderFileItem)}
         </div>
       )}
 
-      <div className="space-y-4">
-        <div className="grid grid-cols-1 gap-4">
-          {reverseShare.nameFieldRequired !== "HIDDEN" && (
-            <div className="space-y-2">
+      <div class名称="space-y-4">
+        <div class名称="grid grid-cols-1 gap-4">
+          {reverse分享.nameFieldRequired !== "HIDDEN" && (
+            <div class名称="space-y-2">
               <Label htmlFor="name">
-                <IconUser className="inline h-4 w-4" />
-                {reverseShare.nameFieldRequired === "OPTIONAL"
-                  ? t("reverseShares.upload.form.nameLabelOptional")
-                  : t("reverseShares.upload.form.nameLabel")}
-                {reverseShare.nameFieldRequired === "REQUIRED" && <span className="text-red-500 ml-1">*</span>}
+                <IconUser class名称="inline h-4 w-4" />
+                {reverse分享.nameFieldRequired === "OPTIONAL"
+                  ? t("reverse分享s.upload.form.nameLabelOptional")
+                  : t("reverse分享s.upload.form.nameLabel")}
+                {reverse分享.nameFieldRequired === "REQUIRED" && <span class名称="text-red-500 ml-1">*</span>}
               </Label>
               <Input
                 id="name"
-                placeholder={t("reverseShares.upload.form.namePlaceholder")}
-                value={uploaderName}
-                onChange={(e) => setUploaderName(e.target.value)}
-                disabled={isUploading}
-                required={reverseShare.nameFieldRequired === "REQUIRED"}
+                placeholder={t("reverse分享s.upload.form.namePlaceholder")}
+                value={uploader名称}
+                onChange={(e) => set上传er名称(e.target.value)}
+                disabled={is上传ing}
+                required={reverse分享.nameFieldRequired === "REQUIRED"}
               />
             </div>
           )}
-          {reverseShare.emailFieldRequired !== "HIDDEN" && (
-            <div className="space-y-2">
+          {reverse分享.emailFieldRequired !== "HIDDEN" && (
+            <div class名称="space-y-2">
               <Label htmlFor="email">
-                <IconMail className="inline h-4 w-4" />
-                {reverseShare.emailFieldRequired === "OPTIONAL"
-                  ? t("reverseShares.upload.form.emailLabelOptional")
-                  : t("reverseShares.upload.form.emailLabel")}
-                {reverseShare.emailFieldRequired === "REQUIRED" && <span className="text-red-500 ml-1">*</span>}
+                <IconMail class名称="inline h-4 w-4" />
+                {reverse分享.emailFieldRequired === "OPTIONAL"
+                  ? t("reverse分享s.upload.form.emailLabelOptional")
+                  : t("reverse分享s.upload.form.emailLabel")}
+                {reverse分享.emailFieldRequired === "REQUIRED" && <span class名称="text-red-500 ml-1">*</span>}
               </Label>
               <Input
                 id="email"
                 type="email"
-                placeholder={t("reverseShares.upload.form.emailPlaceholder")}
-                value={uploaderEmail}
-                onChange={(e) => setUploaderEmail(e.target.value)}
-                disabled={isUploading}
-                required={reverseShare.emailFieldRequired === "REQUIRED"}
+                placeholder={t("reverse分享s.upload.form.emailPlaceholder")}
+                value={uploader邮箱}
+                onChange={(e) => set上传er邮箱(e.target.value)}
+                disabled={is上传ing}
+                required={reverse分享.emailFieldRequired === "REQUIRED"}
               />
             </div>
           )}
         </div>
-        <div className="space-y-2">
-          <Label htmlFor="description">{t("reverseShares.upload.form.descriptionLabel")}</Label>
+        <div class名称="space-y-2">
+          <Label htmlFor="description">{t("reverse分享s.upload.form.descriptionLabel")}</Label>
           <Textarea
             id="description"
-            placeholder={t("reverseShares.upload.form.descriptionPlaceholder")}
+            placeholder={t("reverse分享s.upload.form.descriptionPlaceholder")}
             value={description}
-            onChange={(e) => setDescription(e.target.value)}
-            disabled={isUploading}
+            onChange={(e) => set描述(e.target.value)}
+            disabled={is上传ing}
             rows={UPLOAD_CONFIG.TEXTAREA_ROWS}
           />
         </div>
       </div>
 
-      <Button onClick={handleUpload} disabled={!canUpload} className="w-full text-white" size="lg" variant="default">
-        {isUploading
-          ? t("reverseShares.upload.form.uploading")
-          : t("reverseShares.upload.form.uploadButton", { count: fileUploads.length })}
+      <Button onClick={handle上传} disabled={!can上传} class名称="w-full text-white" size="lg" variant="default">
+        {is上传ing
+          ? t("reverse分享s.upload.form.uploading")
+          : t("reverse分享s.upload.form.uploadButton", { count: file上传s.length })}
       </Button>
 
-      {allFilesProcessed && hasSuccessfulUploads && (
-        <div className="text-center p-4 bg-green-50 dark:bg-green-950/20 rounded-lg">
-          <p className="text-green-800 dark:text-green-200 font-medium">{t("reverseShares.upload.success.title")}</p>
-          <p className="text-sm text-green-600 dark:text-green-300 mt-1">
-            {t("reverseShares.upload.success.description")}
+      {allFilesProcessed && hasSuccessful上传s && (
+        <div class名称="text-center p-4 bg-green-50 dark:bg-green-950/20 rounded-lg">
+          <p class名称="text-green-800 dark:text-green-200 font-medium">{t("reverse分享s.upload.success.title")}</p>
+          <p class名称="text-sm text-green-600 dark:text-green-300 mt-1">
+            {t("reverse分享s.upload.success.description")}
           </p>
         </div>
       )}

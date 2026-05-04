@@ -1,8 +1,8 @@
 import { UseFormReturn } from "react-hook-form";
 
-import { ForgotPasswordFormData } from "../hooks/use-forgot-password";
+import { Forgot密码FormData } from "../hooks/use-forgot-password";
 
-export interface ForgotPasswordFormProps {
-  form: UseFormReturn<ForgotPasswordFormData>;
-  onSubmit: (data: ForgotPasswordFormData) => Promise<void>;
+export interface Forgot密码FormProps {
+  form: UseFormReturn<Forgot密码FormData>;
+  on提交: (data: Forgot密码FormData) => Promise<void>;
 }

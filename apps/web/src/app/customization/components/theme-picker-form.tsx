@@ -30,48 +30,48 @@ export function ThemePickerForm() {
   };
 
   return (
-    <Card className="p-6 gap-0">
+    <Card class名称="p-6 gap-0">
       <CardHeader
-        className="flex flex-row items-center justify-between cursor-pointer p-0"
+        class名称="flex flex-row items-center justify-between cursor-pointer p-0"
         onClick={() => setIsCollapsed(!isCollapsed)}
       >
-        <div className="flex flex-row items-center gap-8">
-          <IconSunMoon className="text-xl text-muted-foreground" />
-          <div className="flex flex-col gap-1">
-            <h2 className="text-xl font-semibold">{t("customization.theme.title")}</h2>
-            <p className="text-sm text-muted-foreground">{t("customization.theme.description")}</p>
+        <div class名称="flex flex-row items-center gap-8">
+          <IconSunMoon class名称="text-xl text-muted-foreground" />
+          <div class名称="flex flex-col gap-1">
+            <h2 class名称="text-xl font-semibold">{t("customization.theme.title")}</h2>
+            <p class名称="text-sm text-muted-foreground">{t("customization.theme.description")}</p>
           </div>
         </div>
         {isCollapsed ? (
-          <IconChevronDown className="text-muted-foreground" />
+          <IconChevronDown class名称="text-muted-foreground" />
         ) : (
-          <IconChevronUp className="text-muted-foreground" />
+          <IconChevronUp class名称="text-muted-foreground" />
         )}
       </CardHeader>
-      <CardContent className={`${isCollapsed ? "hidden" : "block"} px-0`}>
-        <Separator className="my-6" />
-        <div className="flex flex-col gap-6">
-          <div className="space-y-2 mb-3">
-            <Label className="text-sm font-medium mb-6">{t("customization.theme.selectTheme")}</Label>
-            <div className="grid grid-cols-3 gap-4">
+      <CardContent class名称={`${isCollapsed ? "hidden" : "block"} px-0`}>
+        <Separator class名称="my-6" />
+        <div class名称="flex flex-col gap-6">
+          <div class名称="space-y-2 mb-3">
+            <Label class名称="text-sm font-medium mb-6">{t("customization.theme.selectTheme")}</Label>
+            <div class名称="grid grid-cols-3 gap-4">
               {THEME_OPTIONS.map((themeOption) => {
                 const IconComponent = themeOption.icon;
                 return (
                   <button
                     key={themeOption.value}
                     onClick={() => handleThemeSelect(themeOption.value)}
-                    className={`relative p-4 rounded-xl border-2 transition-all hover:shadow-md text-center group ${
+                    class名称={`relative p-4 rounded-xl border-2 transition-all hover:shadow-md text-center group ${
                       theme === themeOption.value
                         ? "border-primary ring-2 ring-primary ring-offset-2 bg-primary/5"
                         : "border-gray-200 dark:border-gray-600 hover:border-gray-300 dark:hover:border-gray-500 hover:bg-muted/30"
                     }`}
                     type="button"
                   >
-                    <div className="flex flex-col items-center gap-3">
-                      <div className="flex flex-col items-center gap-2">
-                        <IconComponent className="w-6 h-6 text-muted-foreground" />
-                        <span className="font-medium text-base">{themeOption.name}</span>
-                        <span className="text-xs text-muted-foreground">{themeOption.description}</span>
+                    <div class名称="flex flex-col items-center gap-3">
+                      <div class名称="flex flex-col items-center gap-2">
+                        <IconComponent class名称="w-6 h-6 text-muted-foreground" />
+                        <span class名称="font-medium text-base">{themeOption.name}</span>
+                        <span class名称="text-xs text-muted-foreground">{themeOption.description}</span>
                       </div>
                     </div>
                   </button>
@@ -80,12 +80,12 @@ export function ThemePickerForm() {
             </div>
           </div>
 
-          <p className="text-xs text-muted-foreground ml-1 mt-6">{t("customization.theme.availableDescription")}</p>
+          <p class名称="text-xs text-muted-foreground ml-1 mt-6">{t("customization.theme.available描述")}</p>
         </div>
-        <div className="flex justify-between items-center mt-4">
-          <div className="flex"></div>
-          <div className="flex">
-            <Button variant="outline" onClick={resetToDefault} className="text-sm">
+        <div class名称="flex justify-between items-center mt-4">
+          <div class名称="flex"></div>
+          <div class名称="flex">
+            <Button variant="outline" onClick={resetToDefault} class名称="text-sm">
               {t("customization.theme.reset")}
             </Button>
           </div>

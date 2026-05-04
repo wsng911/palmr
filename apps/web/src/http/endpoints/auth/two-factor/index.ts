@@ -1,12 +1,12 @@
 import apiInstance from "@/config/api";
 import type {
-  CompleteTwoFactorLoginRequest,
+  CompleteTwoFactor登录Request,
   DisableTwoFactorRequest,
   DisableTwoFactorResponse,
-  GenerateBackupCodesResponse,
+  Generate返回upCodesResponse,
   TwoFactorSetupRequest,
   TwoFactorSetupResponse,
-  TwoFactorStatus,
+  TwoFactor状态,
   VerifySetupRequest,
   VerifySetupResponse,
   VerifyTokenRequest,
@@ -29,14 +29,14 @@ export const disableTwoFactor = async (data: DisableTwoFactorRequest) => {
   return apiInstance.post<DisableTwoFactorResponse>("/api/auth/2fa/disable", data);
 };
 
-export const generateBackupCodes = async () => {
-  return apiInstance.post<GenerateBackupCodesResponse>("/api/auth/2fa/backup-codes");
+export const generate返回upCodes = async () => {
+  return apiInstance.post<Generate返回upCodesResponse>("/api/auth/2fa/backup-codes");
 };
 
-export const getTwoFactorStatus = async () => {
-  return apiInstance.get<TwoFactorStatus>("/api/auth/2fa/status");
+export const getTwoFactor状态 = async () => {
+  return apiInstance.get<TwoFactor状态>("/api/auth/2fa/status");
 };
 
-export const completeTwoFactorLogin = async (data: CompleteTwoFactorLoginRequest) => {
+export const completeTwoFactor登录 = async (data: CompleteTwoFactor登录Request) => {
   return apiInstance.post("/api/auth/2fa/login", data);
 };

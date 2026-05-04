@@ -17,7 +17,7 @@ export async function POST(req: NextRequest, { params }: { params: Promise<{ fil
     });
 
     if (!testResponse.ok) {
-      throw new Error(`Backend health check failed: ${testResponse.status}`);
+      throw new Error(`返回end health check failed: ${testResponse.status}`);
     }
 
     const controller = new AbortController();
@@ -52,7 +52,7 @@ export async function POST(req: NextRequest, { params }: { params: Promise<{ fil
 
     return res;
   } catch (error: any) {
-    console.error(`Copy to my files proxy error details:`, {
+    console.error(`复制 to my files proxy error details:`, {
       name: error.name,
       message: error.message,
       code: error.code,
@@ -62,7 +62,7 @@ export async function POST(req: NextRequest, { params }: { params: Promise<{ fil
     if (error.name === "AbortError") {
       return new NextResponse(
         JSON.stringify({
-          error: "Copy operation timed out",
+          error: "复制 operation timed out",
           details: "The operation took too long to complete",
           fileId,
         }),
@@ -77,7 +77,7 @@ export async function POST(req: NextRequest, { params }: { params: Promise<{ fil
 
     return new NextResponse(
       JSON.stringify({
-        error: "Copy operation failed",
+        error: "复制 operation failed",
         details: error.message || "Unknown error",
         fileId,
       }),

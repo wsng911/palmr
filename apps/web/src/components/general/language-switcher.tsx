@@ -66,9 +66,9 @@ export function LanguageSwitcher() {
   return (
     <DropdownMenu>
       <DropdownMenuTrigger asChild>
-        <Button variant="ghost" size="icon" className="h-9 w-9 p-0">
-          <IconLanguage className="h-5 w-5" />
-          <span className="sr-only">Change language</span>
+        <Button variant="ghost" size="icon" class名称="h-9 w-9 p-0">
+          <IconLanguage class名称="h-5 w-5" />
+          <span class名称="sr-only">Change language</span>
         </Button>
       </DropdownMenuTrigger>
       <DropdownMenuContent align="end">
@@ -79,7 +79,7 @@ export function LanguageSwitcher() {
             <DropdownMenuItem
               key={code}
               onClick={() => changeLanguage(code)}
-              className={isCurrentLocale ? "bg-accent" : ""}
+              class名称={isCurrentLocale ? "bg-accent" : ""}
             >
               <ReactCountryFlag
                 svg

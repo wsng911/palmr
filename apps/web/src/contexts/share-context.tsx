@@ -4,17 +4,17 @@ import { createContext, useContext, useEffect, useState } from "react";
 
 import { useSecureConfigValue } from "@/hooks/use-secure-configs";
 
-interface ShareContextType {
+interface 分享ContextType {
   smtpEnabled: string;
-  refreshShareContext: () => Promise<void>;
+  refresh分享Context: () => Promise<void>;
 }
 
-const ShareContext = createContext<ShareContextType>({
+const 分享Context = createContext<分享ContextType>({
   smtpEnabled: "false",
-  refreshShareContext: async () => {},
+  refresh分享Context: async () => {},
 });
 
-export function ShareProvider({ children }: { children: React.ReactNode }) {
+export function 分享Provider({ children }: { children: React.ReactNode }) {
   const [smtpEnabled, setSmtpEnabled] = useState("false");
   const { value: smtpValue, reload: reloadSmtpConfig } = useSecureConfigValue("smtpEnabled");
 
@@ -24,11 +24,11 @@ export function ShareProvider({ children }: { children: React.ReactNode }) {
     }
   }, [smtpValue]);
 
-  const refreshShareContext = async () => {
+  const refresh分享Context = async () => {
     await reloadSmtpConfig();
   };
 
-  return <ShareContext.Provider value={{ smtpEnabled, refreshShareContext }}>{children}</ShareContext.Provider>;
+  return <分享Context.Provider value={{ smtpEnabled, refresh分享Context }}>{children}</分享Context.Provider>;
 }
 
-export const useShareContext = () => useContext(ShareContext);
+export const use分享Context = () => useContext(分享Context);

@@ -1,6 +1,6 @@
 import { ReactNode } from "react";
 import Link from "next/link";
-import { IconLayoutDashboard } from "@tabler/icons-react";
+import { IconLayout仪表盘 } from "@tabler/icons-react";
 import { useTranslations } from "next-intl";
 
 import { Navbar } from "@/components/layout/navbar";
@@ -32,14 +32,14 @@ export function FileManagerLayout({
   const t = useTranslations();
 
   return (
-    <div className="w-full min-h-screen flex flex-col">
+    <div class名称="w-full min-h-screen flex flex-col">
       <Navbar />
-      <div className="flex-1 max-w-7xl mx-auto w-full p-6 py-8">
-        <div className="flex flex-col gap-6">
-          <div className="flex flex-col gap-4">
-            <div className="flex flex-row items-center gap-2">
+      <div class名称="flex-1 max-w-7xl mx-auto w-full p-6 py-8">
+        <div class名称="flex flex-col gap-6">
+          <div class名称="flex flex-col gap-4">
+            <div class名称="flex flex-row items-center gap-2">
               {icon}
-              <h1 className="text-2xl font-bold">{title}</h1>
+              <h1 class名称="text-2xl font-bold">{title}</h1>
             </div>
             <Separator />
             {showBreadcrumb && breadcrumbLabel && (
@@ -47,15 +47,15 @@ export function FileManagerLayout({
                 <BreadcrumbList>
                   <BreadcrumbItem>
                     <BreadcrumbLink asChild>
-                      <Link href="/dashboard" className="flex items-center">
-                        <IconLayoutDashboard size={20} className="mr-2" />
+                      <Link href="/dashboard" class名称="flex items-center">
+                        <IconLayout仪表盘 size={20} class名称="mr-2" />
                         {t("navigation.dashboard")}
                       </Link>
                     </BreadcrumbLink>
                   </BreadcrumbItem>
                   <BreadcrumbSeparator />
                   <BreadcrumbItem>
-                    <span className="flex items-center gap-2">
+                    <span class名称="flex items-center gap-2">
                       {icon} {breadcrumbLabel}
                     </span>
                   </BreadcrumbItem>

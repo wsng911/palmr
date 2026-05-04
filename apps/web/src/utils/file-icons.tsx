@@ -27,7 +27,7 @@ import {
   IconDeviceDesktop,
   IconFile,
   IconFileCode,
-  IconFileDescription,
+  IconFile描述,
   IconFileMusic,
   IconFileSpreadsheet,
   IconFileText,
@@ -40,7 +40,7 @@ import {
   IconPalette,
   IconPhoto,
   IconPresentation,
-  IconSettings,
+  Icon设置,
   IconTerminal,
   IconTool,
   IconVideo,
@@ -279,12 +279,12 @@ const fileIcons: FileIconMapping[] = [
   },
   {
     extensions: ["yaml", "yml"],
-    icon: IconSettings,
+    icon: Icon设置,
     color: "text-purple-600",
   },
   {
     extensions: ["toml"],
-    icon: IconSettings,
+    icon: Icon设置,
     color: "text-orange-600",
   },
   {
@@ -294,7 +294,7 @@ const fileIcons: FileIconMapping[] = [
   },
   {
     extensions: ["ini", "cfg", "conf", "config"],
-    icon: IconSettings,
+    icon: Icon设置,
     color: "text-gray-600",
   },
   {
@@ -304,7 +304,7 @@ const fileIcons: FileIconMapping[] = [
   },
   {
     extensions: ["properties"],
-    icon: IconSettings,
+    icon: Icon设置,
     color: "text-blue-600",
   },
 
@@ -392,7 +392,7 @@ const fileIcons: FileIconMapping[] = [
   },
   {
     extensions: ["rst", "txt"],
-    icon: IconFileDescription,
+    icon: IconFile描述,
     color: "text-gray-500",
   },
   {
@@ -474,12 +474,12 @@ const fileIcons: FileIconMapping[] = [
   },
   {
     extensions: ["eslintrc", "prettierrc", "babelrc"],
-    icon: IconSettings,
+    icon: Icon设置,
     color: "text-yellow-700",
   },
   {
     extensions: ["tsconfig", "jsconfig"],
-    icon: IconSettings,
+    icon: Icon设置,
     color: "text-blue-700",
   },
   {

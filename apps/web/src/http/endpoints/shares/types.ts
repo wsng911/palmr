@@ -1,6 +1,6 @@
 import type { AxiosResponse } from "axios";
 
-export type ShareAlias = {
+export type 分享Alias = {
   id: string;
   alias: string;
   shareId: string;
@@ -8,20 +8,20 @@ export type ShareAlias = {
   updatedAt: string;
 } | null;
 
-export interface ShareFile {
+export interface 分享File {
   id: string;
   name: string;
   description: string | null;
   extension: string;
   size: string;
-  objectName: string;
+  object名称: string;
   userId: string;
   folderId: string | null;
   createdAt: string;
   updatedAt: string;
 }
 
-export interface ShareFolder {
+export interface 分享Folder {
   id: string;
   name: string;
   description: string | null;
@@ -35,19 +35,19 @@ export interface ShareFolder {
   };
 }
 
-export interface ShareRecipient {
+export interface 分享Recipient {
   id: string;
   email: string;
   createdAt: string;
   updatedAt: string;
 }
 
-export interface ShareSecurity {
+export interface 分享Security {
   maxViews: number | null;
-  hasPassword: boolean;
+  has密码: boolean;
 }
 
-export interface Share {
+export interface 分享 {
   id: string;
   name: string | null;
   description: string | null;
@@ -56,64 +56,64 @@ export interface Share {
   createdAt: string;
   updatedAt: string;
   creatorId: string;
-  security: ShareSecurity;
-  files: ShareFile[];
-  folders: ShareFolder[];
-  recipients: ShareRecipient[];
-  alias: ShareAlias;
+  security: 分享Security;
+  files: 分享File[];
+  folders: 分享Folder[];
+  recipients: 分享Recipient[];
+  alias: 分享Alias;
 }
 
-export interface SimpleShare {
+export interface Simple分享 {
   id: string;
   name: string;
   description: string | null;
 }
 
-export interface CreateShare201 {
-  share: Share;
+export interface 创建分享201 {
+  share: 分享;
 }
 
-export interface UpdateShare200 {
-  share: Share;
+export interface Update分享200 {
+  share: 分享;
 }
 
-export interface UpdateSharePassword200 {
-  share: Share;
+export interface Update分享密码200 {
+  share: 分享;
 }
 
-export interface GetShare200 {
-  share: Share;
+export interface Get分享200 {
+  share: 分享;
 }
 
-export interface GetShareByAlias200 {
-  share: Share;
+export interface Get分享ByAlias200 {
+  share: 分享;
 }
 
-export interface DeleteShare200 {
-  share: Share;
+export interface 删除分享200 {
+  share: 分享;
 }
 
-export interface RemoveRecipients200 {
-  share: Share;
+export interface 移除Recipients200 {
+  share: 分享;
 }
 
-export interface RemoveFiles200 {
-  share: Share;
+export interface 移除Files200 {
+  share: 分享;
 }
 
-export interface AddRecipients200 {
-  share: Share;
+export interface 添加Recipients200 {
+  share: 分享;
 }
 
-export interface AddFiles200 {
-  share: SimpleShare;
+export interface 添加Files200 {
+  share: Simple分享;
 }
 
-export interface ListUserShares200 {
-  shares: Share[];
+export interface ListUser分享s200 {
+  shares: 分享[];
 }
 
-export interface CreateShareAlias200 {
+export interface 创建分享Alias200 {
   alias: {
     id: string;
     alias: string;
@@ -128,7 +128,7 @@ export interface NotifyRecipients200 {
   notifiedRecipients: string[];
 }
 
-export interface CreateShareBody {
+export interface 创建分享Body {
   name?: string;
   description?: string;
   expiration?: string;
@@ -139,7 +139,7 @@ export interface CreateShareBody {
   recipients?: string[];
 }
 
-export interface UpdateShareBody {
+export interface Update分享Body {
   id: string;
   name?: string;
   description?: string;
@@ -149,27 +149,27 @@ export interface UpdateShareBody {
   recipients?: string[];
 }
 
-export interface UpdateSharePasswordBody {
+export interface Update分享密码Body {
   password: string | null;
 }
 
-export interface AddFilesBody {
+export interface 添加FilesBody {
   files: string[];
 }
 
-export interface RemoveFilesBody {
+export interface 移除FilesBody {
   files: string[];
 }
 
-export interface AddRecipientsBody {
+export interface 添加RecipientsBody {
   emails: string[];
 }
 
-export interface RemoveRecipientsBody {
+export interface 移除RecipientsBody {
   emails: string[];
 }
 
-export interface CreateShareAliasBody {
+export interface 创建分享AliasBody {
   alias: string;
 }
 
@@ -177,24 +177,24 @@ export interface NotifyRecipientsBody {
   shareLink: string;
 }
 
-export interface GetShareParams {
+export interface Get分享Params {
   password?: string;
 }
 
-export interface GetShareByAliasParams {
+export interface Get分享ByAliasParams {
   password?: string;
 }
 
-export type CreateShareResult = AxiosResponse<CreateShare201>;
-export type UpdateShareResult = AxiosResponse<UpdateShare200>;
-export type ListUserSharesResult = AxiosResponse<ListUserShares200>;
-export type GetShareResult = AxiosResponse<GetShare200>;
-export type DeleteShareResult = AxiosResponse<DeleteShare200>;
-export type UpdateSharePasswordResult = AxiosResponse<UpdateSharePassword200>;
-export type AddFilesResult = AxiosResponse<AddFiles200>;
-export type RemoveFilesResult = AxiosResponse<RemoveFiles200>;
-export type AddRecipientsResult = AxiosResponse<AddRecipients200>;
-export type RemoveRecipientsResult = AxiosResponse<RemoveRecipients200>;
-export type CreateShareAliasResult = AxiosResponse<CreateShareAlias200>;
-export type GetShareByAliasResult = AxiosResponse<GetShareByAlias200>;
+export type 创建分享Result = AxiosResponse<创建分享201>;
+export type Update分享Result = AxiosResponse<Update分享200>;
+export type ListUser分享sResult = AxiosResponse<ListUser分享s200>;
+export type Get分享Result = AxiosResponse<Get分享200>;
+export type 删除分享Result = AxiosResponse<删除分享200>;
+export type Update分享密码Result = AxiosResponse<Update分享密码200>;
+export type 添加FilesResult = AxiosResponse<添加Files200>;
+export type 移除FilesResult = AxiosResponse<移除Files200>;
+export type 添加RecipientsResult = AxiosResponse<添加Recipients200>;
+export type 移除RecipientsResult = AxiosResponse<移除Recipients200>;
+export type 创建分享AliasResult = AxiosResponse<创建分享Alias200>;
+export type Get分享ByAliasResult = AxiosResponse<Get分享ByAlias200>;
 export type NotifyRecipientsResult = AxiosResponse<NotifyRecipients200>;

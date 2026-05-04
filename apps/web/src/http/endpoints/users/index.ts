@@ -4,18 +4,18 @@ import apiInstance from "@/config/api";
 import type {
   ActivateUserResult,
   DeactivateUserResult,
-  DeleteUserResult,
+  删除UserResult,
   GetUserByIdResult,
   ListUsersResult,
   RegisterUserBody,
   RegisterUserResult,
-  RemoveAvatarResult,
+  移除AvatarResult,
   UpdateUserBody,
   UpdateUserImageBody,
   UpdateUserImageResult,
   UpdateUserResult,
-  UploadAvatarBody,
-  UploadAvatarResult,
+  上传AvatarBody,
+  上传AvatarResult,
 } from "./types";
 
 /**
@@ -57,10 +57,10 @@ export const getUserById = <TData = GetUserByIdResult>(id: string, options?: Axi
 };
 
 /**
- * Delete a user (admin only)
- * @summary Delete User
+ * 删除 a user (admin only)
+ * @summary 删除 User
  */
-export const deleteUser = <TData = DeleteUserResult>(id: string, options?: AxiosRequestConfig): Promise<TData> => {
+export const deleteUser = <TData = 删除UserResult>(id: string, options?: AxiosRequestConfig): Promise<TData> => {
   return apiInstance.delete(`/api/users/delete/${id}`, options);
 };
 
@@ -96,11 +96,11 @@ export const updateUserImage = <TData = UpdateUserImageResult>(
 };
 
 /**
- * Upload and update user profile image
- * @summary Upload user avatar
+ * 上传 and update user profile image
+ * @summary 上传 user avatar
  */
-export const uploadAvatar = <TData = UploadAvatarResult>(
-  uploadAvatarBody: UploadAvatarBody,
+export const uploadAvatar = <TData = 上传AvatarResult>(
+  uploadAvatarBody: 上传AvatarBody,
   options?: AxiosRequestConfig
 ): Promise<TData> => {
   const formData = new FormData();
@@ -119,9 +119,9 @@ export const uploadAvatar = <TData = UploadAvatarResult>(
 };
 
 /**
- * Remove user profile image
- * @summary Remove user avatar
+ * 移除 user profile image
+ * @summary 移除 user avatar
  */
-export const removeAvatar = <TData = RemoveAvatarResult>(options?: AxiosRequestConfig): Promise<TData> => {
+export const removeAvatar = <TData = 移除AvatarResult>(options?: AxiosRequestConfig): Promise<TData> => {
   return apiInstance.delete(`/api/users/avatar/remove`, options);
 };

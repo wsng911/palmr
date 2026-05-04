@@ -14,13 +14,13 @@ import { User } from "@/http/endpoints/auth/types";
 
 const createSchemas = (t: (key: string) => string) => ({
   userSchema: z.object({
-    firstName: z.string().min(1, t("validation.firstNameRequired")),
-    lastName: z.string().min(1, t("validation.lastNameRequired")),
+    first名称: z.string().min(1, t("validation.first名称Required")),
+    last名称: z.string().min(1, t("validation.last名称Required")),
     username: z
       .string()
       .min(3, t("validation.usernameLength"))
       .regex(/^[^\s]+$/, t("validation.usernameSpaces")),
-    email: z.string().email(t("validation.invalidEmail")),
+    email: z.string().email(t("validation.invalid邮箱")),
     password: z.string().min(8, t("validation.passwordLength")).or(z.literal("")),
     isAdmin: z
       .union([z.enum(["true", "false"]), z.boolean()])
@@ -39,13 +39,13 @@ export function useUserManagement() {
   const [isLoading, setIsLoading] = useState(true);
   const [selectedUser, setSelectedUser] = useState<User | null>(null);
   const [modalMode, setModalMode] = useState<"create" | "edit">("create");
-  const [deleteModalUser, setDeleteModalUser] = useState<User | null>(null);
-  const [statusModalUser, setStatusModalUser] = useState<User | null>(null);
+  const [deleteModalUser, set删除ModalUser] = useState<User | null>(null);
+  const [statusModalUser, set状态ModalUser] = useState<User | null>(null);
 
   const { user: currentUser } = useAuth();
-  const { isOpen, onOpen, onClose } = useDisclosure();
-  const { isOpen: isDeleteModalOpen, onOpen: onDeleteModalOpen, onClose: onDeleteModalClose } = useDisclosure();
-  const { isOpen: isStatusModalOpen, onOpen: onStatusModalOpen, onClose: onStatusModalClose } = useDisclosure();
+  const { isOpen, onOpen, on关闭 } = useDisclosure();
+  const { isOpen: is删除ModalOpen, onOpen: on删除ModalOpen, on关闭: on删除Modal关闭 } = useDisclosure();
+  const { isOpen: is状态ModalOpen, onOpen: on状态ModalOpen, on关闭: on状态Modal关闭 } = useDisclosure();
 
   const formMethods = useForm<UserFormData>({
     resolver: zodResolver(userSchema) as Resolver<UserFormData>,
@@ -67,19 +67,19 @@ export function useUserManagement() {
     loadUsers();
   }, [loadUsers]);
 
-  const handleCreateUser = () => {
+  const handle创建User = () => {
     setModalMode("create");
     setSelectedUser(null);
     formMethods.reset({});
     onOpen();
   };
 
-  const handleEditUser = (user: User) => {
+  const handle编辑User = (user: User) => {
     setModalMode("edit");
     setSelectedUser(user);
     formMethods.reset({
-      firstName: user.firstName,
-      lastName: user.lastName,
+      first名称: user.first名称,
+      last名称: user.last名称,
       username: user.username,
       email: user.email,
       isAdmin: user.isAdmin,
@@ -88,7 +88,7 @@ export function useUserManagement() {
     onOpen();
   };
 
-  const onSubmit = async (data: UserFormData) => {
+  const on提交 = async (data: UserFormData) => {
     try {
       if (modalMode === "create") {
         await registerUser(data);
@@ -107,27 +107,27 @@ export function useUserManagement() {
         await updateUser(updateData);
         toast.success(t("users.messages.updateSuccess"));
       }
-      onClose();
+      on关闭();
       loadUsers();
     } catch {
       toast.error(t("users.errors.submitFailed", { mode: t(`users.modes.${modalMode}`) }));
     }
   };
 
-  const handleDeleteUser = async () => {
+  const handle删除User = async () => {
     if (!deleteModalUser) return;
 
     try {
       await deleteUser(deleteModalUser.id);
       toast.success(t("users.messages.deleteSuccess"));
       loadUsers();
-      onDeleteModalClose();
+      on删除Modal关闭();
     } catch {
       toast.error(t("users.errors.deleteFailed"));
     }
   };
 
-  const handleToggleUserStatus = async () => {
+  const handleToggleUser状态 = async () => {
     if (!statusModalUser) return;
 
     try {
@@ -139,7 +139,7 @@ export function useUserManagement() {
         toast.success(t("users.messages.activateSuccess"));
       }
       loadUsers();
-      onStatusModalClose();
+      on状态Modal关闭();
     } catch {
       toast.error(t("users.errors.statusUpdateFailed"));
     }
@@ -155,22 +155,22 @@ export function useUserManagement() {
     modals: {
       isOpen,
       onOpen,
-      onClose,
+      on关闭,
       modalMode,
-      isDeleteModalOpen,
-      onDeleteModalOpen,
-      onDeleteModalClose,
-      isStatusModalOpen,
-      onStatusModalOpen,
-      onStatusModalClose,
-      setDeleteModalUser,
-      setStatusModalUser,
+      is删除ModalOpen,
+      on删除ModalOpen,
+      on删除Modal关闭,
+      is状态ModalOpen,
+      on状态ModalOpen,
+      on状态Modal关闭,
+      set删除ModalUser,
+      set状态ModalUser,
     },
-    handleCreateUser,
-    handleEditUser,
-    handleDeleteUser,
-    handleToggleUserStatus,
-    onSubmit,
+    handle创建User,
+    handle编辑User,
+    handle删除User,
+    handleToggleUser状态,
+    on提交,
     formMethods,
   };
 }

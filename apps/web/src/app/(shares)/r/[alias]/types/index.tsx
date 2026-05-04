@@ -1,48 +1,48 @@
-import { GetReverseShareForUploadResult } from "@/http/endpoints/reverse-shares/types";
+import { GetReverse分享For上传Result } from "@/http/endpoints/reverse-shares/types";
 import { FILE_STATUS } from "../constants";
 
-export type ReverseShareInfo = GetReverseShareForUploadResult["data"]["reverseShare"];
-export type FileStatus = (typeof FILE_STATUS)[keyof typeof FILE_STATUS];
+export type Reverse分享Info = GetReverse分享For上传Result["data"]["reverse分享"];
+export type File状态 = (typeof FILE_STATUS)[keyof typeof FILE_STATUS];
 
 export interface DefaultLayoutProps {
-  reverseShare: ReverseShareInfo | null;
+  reverse分享: Reverse分享Info | null;
   password: string;
   alias: string;
   isMaxFilesReached: boolean;
-  hasUploadedSuccessfully: boolean;
-  onUploadSuccess: () => void;
+  has上传edSuccessfully: boolean;
+  on上传Success: () => void;
   isLinkInactive: boolean;
   isLinkNotFound: boolean;
   isLinkExpired: boolean;
 }
 
-export interface FileUploadSectionProps {
-  reverseShare: ReverseShareInfo;
+export interface File上传SectionProps {
+  reverse分享: Reverse分享Info;
   password: string;
   alias: string;
-  onUploadSuccess?: () => void;
+  on上传Success?: () => void;
 }
 
 export interface FileWithProgress {
   file: File;
   progress: number;
-  status: FileStatus;
+  status: File状态;
   error?: string;
 }
 
-export interface PasswordModalProps {
+export interface 密码ModalProps {
   isOpen: boolean;
-  onSubmit: (password: string) => void;
-  onClose: () => void;
+  on提交: (password: string) => void;
+  on关闭: () => void;
 }
 
 export interface WeTransferLayoutProps {
-  reverseShare: ReverseShareInfo | null;
+  reverse分享: Reverse分享Info | null;
   password: string;
   alias: string;
   isMaxFilesReached: boolean;
-  hasUploadedSuccessfully: boolean;
-  onUploadSuccess: () => void;
+  has上传edSuccessfully: boolean;
+  on上传Success: () => void;
   isLinkInactive: boolean;
   isLinkNotFound: boolean;
   isLinkExpired: boolean;

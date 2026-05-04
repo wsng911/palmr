@@ -4,7 +4,7 @@ import { toast } from "sonner";
 
 import { deleteFile, updateFile } from "@/http/endpoints";
 import { deleteFolder, registerFolder, updateFolder } from "@/http/endpoints/folders";
-import { getCachedDownloadUrl } from "@/lib/download-url-cache";
+import { getCached下载Url } from "@/lib/download-url-cache";
 
 interface FileToRename {
   id: string;
@@ -12,23 +12,23 @@ interface FileToRename {
   description?: string;
 }
 
-interface FileToDelete {
+interface FileTo删除 {
   id: string;
   name: string;
 }
 
 interface PreviewFile {
   name: string;
-  objectName: string;
+  object名称: string;
   description?: string;
 }
 
-interface FileToShare {
+interface FileTo分享 {
   id: string;
   name: string;
   description?: string;
   size: number;
-  objectName: string;
+  object名称: string;
   createdAt: string;
   updatedAt: string;
 }
@@ -39,16 +39,16 @@ interface FolderToRename {
   description?: string;
 }
 
-interface FolderToDelete {
+interface FolderTo删除 {
   id: string;
   name: string;
 }
 
-interface FolderToShare {
+interface FolderTo分享 {
   id: string;
   name: string;
   description?: string;
-  objectName: string;
+  object名称: string;
   parentId?: string;
   userId: string;
   createdAt: string;
@@ -60,7 +60,7 @@ interface BulkFile {
   name: string;
   description?: string;
   size: number;
-  objectName: string;
+  object名称: string;
   folderId?: string;
   createdAt: string;
   updatedAt: string;
@@ -71,7 +71,7 @@ interface BulkFolder {
   id: string;
   name: string;
   description?: string;
-  objectName: string;
+  object名称: string;
   parentId?: string;
   userId: string;
   createdAt: string;
@@ -85,53 +85,53 @@ interface BulkFolder {
 
 export interface EnhancedFileManagerHook {
   previewFile: PreviewFile | null;
-  fileToDelete: any;
+  fileTo删除: any;
   fileToRename: any;
-  fileToShare: FileToShare | null;
-  filesToDelete: BulkFile[] | null;
-  filesToShare: BulkFile[] | null;
-  filesToDownload: BulkFile[] | null;
-  foldersToDelete: BulkFolder[] | null;
-  isBulkDownloadModalOpen: boolean;
+  fileTo分享: FileTo分享 | null;
+  filesTo删除: BulkFile[] | null;
+  filesTo分享: BulkFile[] | null;
+  filesTo下载: BulkFile[] | null;
+  foldersTo删除: BulkFolder[] | null;
+  isBulk下载ModalOpen: boolean;
 
-  folderToDelete: FolderToDelete | null;
+  folderTo删除: FolderTo删除 | null;
   folderToRename: FolderToRename | null;
-  folderToShare: FolderToShare | null;
-  isCreateFolderModalOpen: boolean;
+  folderTo分享: FolderTo分享 | null;
+  is创建FolderModalOpen: boolean;
 
-  foldersToShare: BulkFolder[] | null;
-  foldersToDownload: BulkFolder[] | null;
+  foldersTo分享: BulkFolder[] | null;
+  foldersTo下载: BulkFolder[] | null;
 
-  setFileToDelete: (file: any) => void;
+  setFileTo删除: (file: any) => void;
   setFileToRename: (file: any) => void;
   setPreviewFile: (file: PreviewFile | null) => void;
-  setFileToShare: (file: FileToShare | null) => void;
-  setFilesToDelete: (files: BulkFile[] | null) => void;
-  setFilesToShare: (files: BulkFile[] | null) => void;
-  setFilesToDownload: (files: BulkFile[] | null) => void;
-  setFoldersToDelete: (folders: BulkFolder[] | null) => void;
-  setBulkDownloadModalOpen: (open: boolean) => void;
+  setFileTo分享: (file: FileTo分享 | null) => void;
+  setFilesTo删除: (files: BulkFile[] | null) => void;
+  setFilesTo分享: (files: BulkFile[] | null) => void;
+  setFilesTo下载: (files: BulkFile[] | null) => void;
+  setFoldersTo删除: (folders: BulkFolder[] | null) => void;
+  setBulk下载ModalOpen: (open: boolean) => void;
 
-  setFolderToDelete: (folder: FolderToDelete | null) => void;
+  setFolderTo删除: (folder: FolderTo删除 | null) => void;
   setFolderToRename: (folder: FolderToRename | null) => void;
-  setFolderToShare: (folder: FolderToShare | null) => void;
-  setCreateFolderModalOpen: (open: boolean) => void;
-  setFoldersToShare: (folders: BulkFolder[] | null) => void;
-  setFoldersToDownload: (folders: BulkFolder[] | null) => void;
+  setFolderTo分享: (folder: FolderTo分享 | null) => void;
+  set创建FolderModalOpen: (open: boolean) => void;
+  setFoldersTo分享: (folders: BulkFolder[] | null) => void;
+  setFoldersTo下载: (folders: BulkFolder[] | null) => void;
 
-  handleDelete: (fileId: string) => Promise<void>;
-  handleDownload: (objectName: string, fileName: string) => Promise<void>;
-  handleRename: (fileId: string, newName: string, description?: string) => Promise<void>;
-  handleBulkDelete: (files: BulkFile[], folders?: BulkFolder[]) => void;
-  handleBulkShare: (files: BulkFile[], folders?: BulkFolder[]) => void;
-  handleBulkDownload: (files: BulkFile[], folders?: BulkFolder[]) => void;
-  handleBulkDownloadWithZip: (files: BulkFile[], zipName: string) => Promise<void>;
-  handleDeleteBulk: () => Promise<void>;
-  handleShareBulkSuccess: () => void;
+  handle删除: (fileId: string) => Promise<void>;
+  handle下载: (object名称: string, file名称: string) => Promise<void>;
+  handleRename: (fileId: string, new名称: string, description?: string) => Promise<void>;
+  handleBulk删除: (files: BulkFile[], folders?: BulkFolder[]) => void;
+  handleBulk分享: (files: BulkFile[], folders?: BulkFolder[]) => void;
+  handleBulk下载: (files: BulkFile[], folders?: BulkFolder[]) => void;
+  handleBulk下载WithZip: (files: BulkFile[], zip名称: string) => Promise<void>;
+  handle删除Bulk: () => Promise<void>;
+  handle分享BulkSuccess: () => void;
 
-  handleCreateFolder: (data: { name: string; description?: string }, parentId?: string) => Promise<void>;
-  handleFolderDelete: (folderId: string) => Promise<void>;
-  handleFolderRename: (folderId: string, newName: string, description?: string) => Promise<void>;
+  handle创建Folder: (data: { name: string; description?: string }, parentId?: string) => Promise<void>;
+  handleFolder删除: (folderId: string) => Promise<void>;
+  handleFolderRename: (folderId: string, new名称: string, description?: string) => Promise<void>;
 
   clearSelection?: () => void;
   setClearSelectionCallback?: (callback: () => void) => void;
@@ -148,34 +148,34 @@ export function useEnhancedFileManager(
 
   const [previewFile, setPreviewFile] = useState<PreviewFile | null>(null);
   const [fileToRename, setFileToRename] = useState<FileToRename | null>(null);
-  const [fileToDelete, setFileToDelete] = useState<FileToDelete | null>(null);
-  const [fileToShare, setFileToShare] = useState<FileToShare | null>(null);
-  const [filesToDelete, setFilesToDelete] = useState<BulkFile[] | null>(null);
-  const [filesToShare, setFilesToShare] = useState<BulkFile[] | null>(null);
-  const [filesToDownload, setFilesToDownload] = useState<BulkFile[] | null>(null);
-  const [foldersToDelete, setFoldersToDelete] = useState<BulkFolder[] | null>(null);
+  const [fileTo删除, setFileTo删除] = useState<FileTo删除 | null>(null);
+  const [fileTo分享, setFileTo分享] = useState<FileTo分享 | null>(null);
+  const [filesTo删除, setFilesTo删除] = useState<BulkFile[] | null>(null);
+  const [filesTo分享, setFilesTo分享] = useState<BulkFile[] | null>(null);
+  const [filesTo下载, setFilesTo下载] = useState<BulkFile[] | null>(null);
+  const [foldersTo删除, setFoldersTo删除] = useState<BulkFolder[] | null>(null);
 
-  const [folderToDelete, setFolderToDelete] = useState<FolderToDelete | null>(null);
+  const [folderTo删除, setFolderTo删除] = useState<FolderTo删除 | null>(null);
   const [folderToRename, setFolderToRename] = useState<FolderToRename | null>(null);
-  const [folderToShare, setFolderToShare] = useState<FolderToShare | null>(null);
-  const [isCreateFolderModalOpen, setCreateFolderModalOpen] = useState(false);
-  const [isBulkDownloadModalOpen, setBulkDownloadModalOpen] = useState(false);
+  const [folderTo分享, setFolderTo分享] = useState<FolderTo分享 | null>(null);
+  const [is创建FolderModalOpen, set创建FolderModalOpen] = useState(false);
+  const [isBulk下载ModalOpen, setBulk下载ModalOpen] = useState(false);
   const [clearSelectionCallback, setClearSelectionCallbackState] = useState<(() => void) | null>(null);
 
-  const [foldersToShare, setFoldersToShare] = useState<BulkFolder[] | null>(null);
-  const [foldersToDownload, setFoldersToDownload] = useState<BulkFolder[] | null>(null);
+  const [foldersTo分享, setFoldersTo分享] = useState<BulkFolder[] | null>(null);
+  const [foldersTo下载, setFoldersTo下载] = useState<BulkFolder[] | null>(null);
 
   const setClearSelectionCallback = useCallback((callback: () => void) => {
     setClearSelectionCallbackState(() => callback);
   }, []);
 
-  const handleDownload = async (objectName: string, fileName: string) => {
+  const handle下载 = async (object名称: string, file名称: string) => {
     try {
       const loadingToast = toast.loading(t("share.messages.downloadStarted"));
-      const url = await getCachedDownloadUrl(objectName);
+      const url = await getCached下载Url(object名称);
       const link = document.createElement("a");
       link.href = url;
-      link.download = fileName;
+      link.download = file名称;
       document.body.appendChild(link);
       link.click();
       document.body.removeChild(link);
@@ -183,15 +183,15 @@ export function useEnhancedFileManager(
       toast.dismiss(loadingToast);
       toast.success(t("shareManager.downloadSuccess"));
     } catch (error) {
-      console.error(`[FileManager] ❌ Download failed for ${fileName}:`, error);
+      console.error(`[FileManager] ❌ 下载 failed for ${file名称}:`, error);
       toast.error(t("share.errors.downloadFailed"));
     }
   };
 
-  const handleRename = async (fileId: string, newName: string, description?: string) => {
+  const handleRename = async (fileId: string, new名称: string, description?: string) => {
     try {
       await updateFile(fileId, {
-        name: newName,
+        name: new名称,
         description: description || null,
       });
       toast.success(t("files.updateSuccess"));
@@ -202,7 +202,7 @@ export function useEnhancedFileManager(
     }
   };
 
-  const handleDelete = async (fileId: string) => {
+  const handle删除 = async (fileId: string) => {
     try {
       // Optimistic update - remove from UI immediately
       if (handleImmediateUpdate) {
@@ -211,47 +211,47 @@ export function useEnhancedFileManager(
 
       await deleteFile(fileId);
       toast.success(t("files.deleteSuccess"));
-      setFileToDelete(null);
+      setFileTo删除(null);
     } catch (error) {
       console.error("Failed to delete file:", error);
       toast.error(t("files.deleteError"));
     }
   };
 
-  const handleBulkDelete = (files: BulkFile[], folders?: BulkFolder[]) => {
-    setFilesToDelete(files.length > 0 ? files : null);
-    setFoldersToDelete(folders && folders.length > 0 ? folders : null);
+  const handleBulk删除 = (files: BulkFile[], folders?: BulkFolder[]) => {
+    setFilesTo删除(files.length > 0 ? files : null);
+    setFoldersTo删除(folders && folders.length > 0 ? folders : null);
   };
 
-  const handleBulkShare = (files: BulkFile[], folders?: BulkFolder[]) => {
-    setFilesToShare(files);
-    setFoldersToShare(folders || null);
+  const handleBulk分享 = (files: BulkFile[], folders?: BulkFolder[]) => {
+    setFilesTo分享(files);
+    setFoldersTo分享(folders || null);
   };
 
-  const handleShareBulkSuccess = () => {
-    setFilesToShare(null);
-    setFoldersToShare(null);
+  const handle分享BulkSuccess = () => {
+    setFilesTo分享(null);
+    setFoldersTo分享(null);
     if (clearSelectionCallback) {
       clearSelectionCallback();
     }
   };
 
-  const handleBulkDownload = (files: BulkFile[], folders?: BulkFolder[]) => {
-    setFilesToDownload(files);
-    setFoldersToDownload(folders || null);
-    setBulkDownloadModalOpen(true);
+  const handleBulk下载 = (files: BulkFile[], folders?: BulkFolder[]) => {
+    setFilesTo下载(files);
+    setFoldersTo下载(folders || null);
+    setBulk下载ModalOpen(true);
 
     if (clearSelectionCallback) {
       clearSelectionCallback();
     }
   };
 
-  const handleBulkDownloadWithZip = async (files: BulkFile[], zipName: string) => {
+  const handleBulk下载WithZip = async (files: BulkFile[], zip名称: string) => {
     try {
-      const folders = foldersToDownload || [];
+      const folders = foldersTo下载 || [];
 
       if (files.length === 0 && folders.length === 0) {
-        toast.error(t("shareManager.noFilesToDownload"));
+        toast.error(t("shareManager.noFilesTo下载"));
         return;
       }
 
@@ -259,7 +259,7 @@ export function useEnhancedFileManager(
 
       try {
         // Collect all files including those in folders recursively
-        const allFilesToDownload: Array<{ url: string; name: string }> = [];
+        const allFilesTo下载: Array<{ url: string; name: string }> = [];
 
         // Helper function to get all files in a folder recursively with paths
         const getFolderFilesWithPath = (
@@ -289,14 +289,14 @@ export function useEnhancedFileManager(
         // Get presigned URLs for direct files (not in folders)
         const directFileItems = await Promise.all(
           files.map(async (file) => {
-            const url = await getCachedDownloadUrl(file.objectName);
+            const url = await getCached下载Url(file.object名称);
             return {
               url,
               name: file.name,
             };
           })
         );
-        allFilesToDownload.push(...directFileItems);
+        allFilesTo下载.push(...directFileItems);
 
         // Get presigned URLs for files in selected folders
         for (const folder of folders) {
@@ -304,131 +304,131 @@ export function useEnhancedFileManager(
 
           const folderFileItems = await Promise.all(
             folderFilesWithPath.map(async ({ file, path }) => {
-              const url = await getCachedDownloadUrl(file.objectName);
+              const url = await getCached下载Url(file.object名称);
               return {
                 url,
                 name: path ? `${path}/${file.name}` : file.name,
               };
             })
           );
-          allFilesToDownload.push(...folderFileItems);
+          allFilesTo下载.push(...folderFileItems);
         }
 
-        if (allFilesToDownload.length === 0) {
+        if (allFilesTo下载.length === 0) {
           toast.dismiss(loadingToast);
-          toast.error(t("shareManager.noFilesToDownload"));
+          toast.error(t("shareManager.noFilesTo下载"));
           return;
         }
 
-        // Create ZIP with all files
+        // 创建 ZIP with all files
         const { downloadFilesAsZip } = await import("@/utils/zip-download");
-        await downloadFilesAsZip(allFilesToDownload, zipName.endsWith(".zip") ? zipName : `${zipName}.zip`);
+        await downloadFilesAsZip(allFilesTo下载, zip名称.endsWith(".zip") ? zip名称 : `${zip名称}.zip`);
 
         toast.dismiss(loadingToast);
-        toast.success(t("shareManager.zipDownloadSuccess"));
+        toast.success(t("shareManager.zip下载Success"));
       } catch (error) {
         toast.dismiss(loadingToast);
-        toast.error(t("shareManager.zipDownloadError"));
+        toast.error(t("shareManager.zip下载Error"));
         throw error;
       }
 
-      setBulkDownloadModalOpen(false);
-      setFilesToDownload(null);
-      setFoldersToDownload(null);
+      setBulk下载ModalOpen(false);
+      setFilesTo下载(null);
+      setFoldersTo下载(null);
       if (clearSelectionCallback) {
         clearSelectionCallback();
       }
     } catch (error) {
       console.error("Error in bulk download:", error);
-      setBulkDownloadModalOpen(false);
-      setFilesToDownload(null);
-      setFoldersToDownload(null);
+      setBulk下载ModalOpen(false);
+      setFilesTo下载(null);
+      setFoldersTo下载(null);
     }
   };
 
-  const handleDeleteBulk = async () => {
-    if (!filesToDelete && !foldersToDelete) return;
+  const handle删除Bulk = async () => {
+    if (!filesTo删除 && !foldersTo删除) return;
 
     try {
       // Optimistic update - remove all items from UI immediately
       if (handleImmediateUpdate) {
-        filesToDelete?.forEach((file) => {
+        filesTo删除?.forEach((file) => {
           handleImmediateUpdate(file.id, "file", "__DELETE__" as any);
         });
-        foldersToDelete?.forEach((folder) => {
+        foldersTo删除?.forEach((folder) => {
           handleImmediateUpdate(folder.id, "folder", "__DELETE__" as any);
         });
       }
 
       const deletePromises = [];
 
-      if (filesToDelete) {
-        deletePromises.push(...filesToDelete.map((file) => deleteFile(file.id)));
+      if (filesTo删除) {
+        deletePromises.push(...filesTo删除.map((file) => deleteFile(file.id)));
       }
 
-      if (foldersToDelete) {
-        deletePromises.push(...foldersToDelete.map((folder) => deleteFolder(folder.id)));
+      if (foldersTo删除) {
+        deletePromises.push(...foldersTo删除.map((folder) => deleteFolder(folder.id)));
       }
 
       await Promise.all(deletePromises);
 
-      const totalCount = (filesToDelete?.length || 0) + (foldersToDelete?.length || 0);
-      toast.success(t("files.bulkDeleteSuccess", { count: totalCount }));
-      setFilesToDelete(null);
-      setFoldersToDelete(null);
+      const totalCount = (filesTo删除?.length || 0) + (foldersTo删除?.length || 0);
+      toast.success(t("files.bulk删除Success", { count: totalCount }));
+      setFilesTo删除(null);
+      setFoldersTo删除(null);
     } catch (error) {
       console.error("Failed to delete items:", error);
-      toast.error(t("files.bulkDeleteError"));
+      toast.error(t("files.bulk删除Error"));
     }
   };
 
-  const handleCreateFolder = async (data: { name: string; description?: string }, parentId?: string) => {
+  const handle创建Folder = async (data: { name: string; description?: string }, parentId?: string) => {
     try {
       const folderData = {
         name: data.name,
         description: data.description,
-        objectName: `folders/${Date.now()}-${data.name}`,
+        object名称: `folders/${Date.now()}-${data.name}`,
         parentId: parentId || undefined,
       };
 
       await registerFolder(folderData);
-      toast.success(t("folderActions.folderCreated"));
-      setCreateFolderModalOpen(false);
+      toast.success(t("folder操作.folder创建d"));
+      set创建FolderModalOpen(false);
       await onRefresh();
     } catch (error) {
       console.error("Error creating folder:", error);
-      toast.error(t("folderActions.createFolderError"));
+      toast.error(t("folder操作.createFolderError"));
       throw error;
     }
   };
 
-  const handleFolderRename = async (folderId: string, newName: string, description?: string) => {
+  const handleFolderRename = async (folderId: string, new名称: string, description?: string) => {
     try {
-      await updateFolder(folderId, { name: newName, description });
-      toast.success(t("folderActions.folderRenamed"));
+      await updateFolder(folderId, { name: new名称, description });
+      toast.success(t("folder操作.folderRenamed"));
       setFolderToRename(null);
       await onRefresh();
     } catch (error) {
       console.error("Error renaming folder:", error);
-      toast.error(t("folderActions.renameFolderError"));
+      toast.error(t("folder操作.renameFolderError"));
     }
   };
 
-  const handleFolderDelete = async (folderId: string) => {
+  const handleFolder删除 = async (folderId: string) => {
     try {
       if (handleImmediateUpdate) {
         handleImmediateUpdate(folderId, "folder", "__DELETE__" as any);
       }
 
       await deleteFolder(folderId);
-      toast.success(t("folderActions.folderDeleted"));
-      setFolderToDelete(null);
+      toast.success(t("folder操作.folder删除d"));
+      setFolderTo删除(null);
       if (clearSelectionCallback) {
         clearSelectionCallback();
       }
     } catch (error) {
       console.error("Error deleting folder:", error);
-      toast.error(t("folderActions.deleteFolderError"));
+      toast.error(t("folder操作.deleteFolderError"));
     }
   };
 
@@ -437,46 +437,46 @@ export function useEnhancedFileManager(
     setPreviewFile,
     fileToRename,
     setFileToRename,
-    fileToDelete,
-    setFileToDelete,
-    fileToShare,
-    setFileToShare,
-    filesToDelete,
-    setFilesToDelete,
-    filesToShare,
-    setFilesToShare,
-    filesToDownload,
-    setFilesToDownload,
-    foldersToDelete,
-    setFoldersToDelete,
-    isBulkDownloadModalOpen,
-    setBulkDownloadModalOpen,
-    handleDownload,
+    fileTo删除,
+    setFileTo删除,
+    fileTo分享,
+    setFileTo分享,
+    filesTo删除,
+    setFilesTo删除,
+    filesTo分享,
+    setFilesTo分享,
+    filesTo下载,
+    setFilesTo下载,
+    foldersTo删除,
+    setFoldersTo删除,
+    isBulk下载ModalOpen,
+    setBulk下载ModalOpen,
+    handle下载,
     handleRename,
-    handleDelete,
-    handleBulkDelete,
-    handleBulkShare,
-    handleBulkDownload,
-    handleBulkDownloadWithZip,
-    handleDeleteBulk,
-    handleShareBulkSuccess,
+    handle删除,
+    handleBulk删除,
+    handleBulk分享,
+    handleBulk下载,
+    handleBulk下载WithZip,
+    handle删除Bulk,
+    handle分享BulkSuccess,
 
-    folderToDelete,
-    setFolderToDelete,
+    folderTo删除,
+    setFolderTo删除,
     folderToRename,
     setFolderToRename,
-    folderToShare,
-    setFolderToShare,
-    isCreateFolderModalOpen,
-    setCreateFolderModalOpen,
-    handleCreateFolder,
+    folderTo分享,
+    setFolderTo分享,
+    is创建FolderModalOpen,
+    set创建FolderModalOpen,
+    handle创建Folder,
     handleFolderRename,
-    handleFolderDelete,
+    handleFolder删除,
 
-    foldersToShare,
-    setFoldersToShare,
-    foldersToDownload,
-    setFoldersToDownload,
+    foldersTo分享,
+    setFoldersTo分享,
+    foldersTo下载,
+    setFoldersTo下载,
 
     clearSelection,
     setClearSelectionCallback,

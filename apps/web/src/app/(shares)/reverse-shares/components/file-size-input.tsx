@@ -102,13 +102,13 @@ export function FileSizeInput({ value, onChange, disabled = false, error, placeh
   };
 
   return (
-    <div className="flex gap-2">
+    <div class名称="flex gap-2">
       <Input
         type="text"
         value={displayValue}
         onChange={(e) => handleValueChange(e.target.value)}
         placeholder={placeholder}
-        className="flex-1"
+        class名称="flex-1"
         disabled={disabled}
         aria-invalid={!!error}
       />
@@ -118,7 +118,7 @@ export function FileSizeInput({ value, onChange, disabled = false, error, placeh
         onValueChange={handleUnitChange}
         disabled={disabled}
       >
-        <SelectTrigger className="w-20">
+        <SelectTrigger class名称="w-20">
           <SelectValue />
         </SelectTrigger>
         <SelectContent>

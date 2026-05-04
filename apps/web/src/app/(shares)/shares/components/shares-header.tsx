@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { IconLayoutDashboard, IconShare } from "@tabler/icons-react";
+import { IconLayout仪表盘, Icon分享 } from "@tabler/icons-react";
 import { useTranslations } from "next-intl";
 
 import {
@@ -11,30 +11,30 @@ import {
 } from "@/components/ui/breadcrumb";
 import { Separator } from "@/components/ui/separator";
 
-export function SharesHeader() {
+export function 分享sHeader() {
   const t = useTranslations();
 
   return (
-    <div className="flex flex-col gap-4">
-      <div className="flex flex-row items-center gap-2">
-        <IconShare className="text-xl" />
-        <h1 className="text-2xl font-bold">{t("shares.header.title")}</h1>
+    <div class名称="flex flex-col gap-4">
+      <div class名称="flex flex-row items-center gap-2">
+        <Icon分享 class名称="text-xl" />
+        <h1 class名称="text-2xl font-bold">{t("shares.header.title")}</h1>
       </div>
       <Separator />
       <Breadcrumb>
         <BreadcrumbList>
           <BreadcrumbItem>
             <BreadcrumbLink asChild>
-              <Link href="/dashboard" className="flex items-center">
-                <IconLayoutDashboard size={20} className="mr-2" />
+              <Link href="/dashboard" class名称="flex items-center">
+                <IconLayout仪表盘 size={20} class名称="mr-2" />
                 {t("common.dashboard")}
               </Link>
             </BreadcrumbLink>
           </BreadcrumbItem>
           <BreadcrumbSeparator />
           <BreadcrumbItem>
-            <span className="flex items-center gap-2">
-              <IconShare size={20} /> {t("shares.header.myShares")}
+            <span class名称="flex items-center gap-2">
+              <Icon分享 size={20} /> {t("shares.header.my分享s")}
             </span>
           </BreadcrumbItem>
         </BreadcrumbList>

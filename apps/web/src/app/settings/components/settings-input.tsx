@@ -28,7 +28,7 @@ export interface ConfigInputProps {
   authProvidersEnabled?: string;
 }
 
-export function SettingsInput({
+export function 设置Input({
   config,
   register,
   setValue,
@@ -66,13 +66,13 @@ export function SettingsInput({
       );
     }
 
-    if (config.key === "appDescription") {
+    if (config.key === "app描述") {
       return (
         <Textarea
           id={config.key}
           {...register(`configs.${config.key}`)}
           disabled={isDisabled}
-          className="min-h-[80px]"
+          class名称="min-h-[80px]"
         />
       );
     }
@@ -97,7 +97,7 @@ export function SettingsInput({
           onValueChange={(value) => setValue(`configs.${config.key}`, value)}
           disabled={isDisabled}
         >
-          <SelectTrigger className="w-full">
+          <SelectTrigger class名称="w-full">
             <SelectValue />
           </SelectTrigger>
           <SelectContent>
@@ -138,12 +138,12 @@ export function SettingsInput({
   };
 
   return (
-    <div className="space-y-2">
-      <Label htmlFor={config.key} className={isDisabled ? "text-muted-foreground" : ""}>
+    <div class名称="space-y-2">
+      <Label htmlFor={config.key} class名称={isDisabled ? "text-muted-foreground" : ""}>
         {t(`settings.fields.${config.key}.title`)}
       </Label>
       {renderInput()}
-      {error && <p className="text-sm text-destructive">{error.message}</p>}
+      {error && <p class名称="text-sm text-destructive">{error.message}</p>}
     </div>
   );
 }

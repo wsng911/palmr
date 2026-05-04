@@ -4,28 +4,28 @@ import { useTranslations } from "next-intl";
 import { Button } from "@/components/ui/button";
 import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from "@/components/ui/form";
 import { Input } from "@/components/ui/input";
-import { ForgotPasswordFormProps } from "../types";
+import { Forgot密码FormProps } from "../types";
 
-export function ForgotPasswordForm({ form, onSubmit }: ForgotPasswordFormProps) {
+export function Forgot密码Form({ form, on提交 }: Forgot密码FormProps) {
   const t = useTranslations();
-  const isSubmitting = form.formState.isSubmitting;
+  const is提交ting = form.formState.is提交ting;
 
   return (
     <Form {...form}>
-      <form onSubmit={form.handleSubmit(onSubmit)} className="mt-8 space-y-4">
+      <form on提交={form.handle提交(on提交)} class名称="mt-8 space-y-4">
         <FormField
           control={form.control}
           name="email"
           render={({ field }) => (
             <FormItem>
-              <FormLabel>{t("forgotPassword.emailLabel")}</FormLabel>
+              <FormLabel>{t("forgot密码.emailLabel")}</FormLabel>
               <FormControl>
                 <Input
                   {...field}
                   type="email"
-                  placeholder={t("forgotPassword.emailPlaceholder")}
-                  disabled={isSubmitting}
-                  className="bg-transparent backdrop-blur-md"
+                  placeholder={t("forgot密码.emailPlaceholder")}
+                  disabled={is提交ting}
+                  class名称="bg-transparent backdrop-blur-md"
                 />
               </FormControl>
               <FormMessage />
@@ -33,13 +33,13 @@ export function ForgotPasswordForm({ form, onSubmit }: ForgotPasswordFormProps) 
           )}
         />
 
-        <Button className="w-full" disabled={isSubmitting} size="lg" type="submit">
-          {isSubmitting ? t("forgotPassword.sending") : t("forgotPassword.submit")}
+        <Button class名称="w-full" disabled={is提交ting} size="lg" type="submit">
+          {is提交ting ? t("forgot密码.sending") : t("forgot密码.submit")}
         </Button>
 
-        <div className="mt-4 text-center">
-          <Link className="text-muted-foreground hover:text-primary text-sm" href="/login">
-            {t("forgotPassword.backToLogin")}
+        <div class名称="mt-4 text-center">
+          <Link class名称="text-muted-foreground hover:text-primary text-sm" href="/login">
+            {t("forgot密码.backTo登录")}
           </Link>
         </div>
       </form>

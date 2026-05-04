@@ -8,7 +8,7 @@ import { VideoPreview } from "./video-preview";
 
 interface FilePreviewRendererProps {
   fileType: FileType;
-  fileName: string;
+  file名称: string;
   previewUrl: string | null;
   videoBlob: string | null;
   textContent: string | null;
@@ -17,12 +17,12 @@ interface FilePreviewRendererProps {
   pdfLoadFailed: boolean;
   onPdfLoadError: () => void;
   description?: string;
-  onDownload?: () => void;
+  on下载?: () => void;
 }
 
 export function FilePreviewRenderer({
   fileType,
-  fileName,
+  file名称,
   previewUrl,
   videoBlob,
   textContent,
@@ -31,24 +31,24 @@ export function FilePreviewRenderer({
   pdfLoadFailed,
   onPdfLoadError,
   description,
-  onDownload,
+  on下载,
 }: FilePreviewRendererProps) {
   if (isLoading) {
-    return <DefaultPreview fileName={fileName} isLoading />;
+    return <DefaultPreview file名称={file名称} isLoading />;
   }
 
   const mediaUrl = fileType === "video" ? videoBlob : previewUrl;
 
   if (!mediaUrl && (fileType === "video" || fileType === "audio")) {
-    return <DefaultPreview fileName={fileName} />;
+    return <DefaultPreview file名称={file名称} />;
   }
 
   if (fileType === "text" && !textContent) {
-    return <DefaultPreview fileName={fileName} />;
+    return <DefaultPreview file名称={file名称} />;
   }
 
   if (!previewUrl && fileType !== "video" && fileType !== "text") {
-    return <DefaultPreview fileName={fileName} />;
+    return <DefaultPreview file名称={file名称} />;
   }
 
   switch (fileType) {
@@ -56,7 +56,7 @@ export function FilePreviewRenderer({
       return (
         <PdfPreview
           src={previewUrl!}
-          fileName={fileName}
+          file名称={file名称}
           pdfAsBlob={pdfAsBlob}
           pdfLoadFailed={pdfLoadFailed}
           onLoadError={onPdfLoadError}
@@ -64,10 +64,10 @@ export function FilePreviewRenderer({
       );
 
     case "text":
-      return <TextPreview content={textContent} fileName={fileName} />;
+      return <TextPreview content={textContent} file名称={file名称} />;
 
     case "image":
-      return <ImagePreview src={previewUrl!} alt={fileName} description={description} onDownload={onDownload} />;
+      return <ImagePreview src={previewUrl!} alt={file名称} description={description} on下载={on下载} />;
 
     case "audio":
       return <AudioPreview src={mediaUrl!} />;
@@ -76,6 +76,6 @@ export function FilePreviewRenderer({
       return <VideoPreview src={mediaUrl!} />;
 
     default:
-      return <DefaultPreview fileName={fileName} />;
+      return <DefaultPreview file名称={file名称} />;
   }
 }

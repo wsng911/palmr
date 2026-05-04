@@ -87,35 +87,35 @@ export function ColorPickerForm() {
   };
 
   return (
-    <Card className="p-6 gap-0">
+    <Card class名称="p-6 gap-0">
       <CardHeader
-        className="flex flex-row items-center justify-between cursor-pointer p-0"
+        class名称="flex flex-row items-center justify-between cursor-pointer p-0"
         onClick={() => setIsCollapsed(!isCollapsed)}
       >
-        <div className="flex flex-row items-center gap-8">
-          <IconPalette className="text-xl text-muted-foreground" />
-          <div className="flex flex-col gap-1">
-            <h2 className="text-xl font-semibold">{t("customization.colors.title")}</h2>
-            <p className="text-sm text-muted-foreground">{t("customization.colors.description")}</p>
+        <div class名称="flex flex-row items-center gap-8">
+          <IconPalette class名称="text-xl text-muted-foreground" />
+          <div class名称="flex flex-col gap-1">
+            <h2 class名称="text-xl font-semibold">{t("customization.colors.title")}</h2>
+            <p class名称="text-sm text-muted-foreground">{t("customization.colors.description")}</p>
           </div>
         </div>
         {isCollapsed ? (
-          <IconChevronDown className="text-muted-foreground" />
+          <IconChevronDown class名称="text-muted-foreground" />
         ) : (
-          <IconChevronUp className="text-muted-foreground" />
+          <IconChevronUp class名称="text-muted-foreground" />
         )}
       </CardHeader>
-      <CardContent className={`${isCollapsed ? "hidden" : "block"} px-0`}>
-        <Separator className="my-6" />
-        <div className="flex flex-col gap-4">
-          <div className="space-y-2 mb-3">
-            <Label className="text-sm font-medium mb-6">{t("customization.colors.presets")}</Label>
-            <div className="grid grid-cols-8 gap-3">
+      <CardContent class名称={`${isCollapsed ? "hidden" : "block"} px-0`}>
+        <Separator class名称="my-6" />
+        <div class名称="flex flex-col gap-4">
+          <div class名称="space-y-2 mb-3">
+            <Label class名称="text-sm font-medium mb-6">{t("customization.colors.presets")}</Label>
+            <div class名称="grid grid-cols-8 gap-3">
               {PREDEFINED_COLORS.map((color) => (
-                <div key={color.name} className="flex flex-col items-center gap-1">
+                <div key={color.name} class名称="flex flex-col items-center gap-1">
                   <button
                     onClick={() => handlePresetColorSelect(color.value)}
-                    className={`relative w-14 h-14 rounded-xl border-2 transition-all hover:scale-105 shadow-sm ${
+                    class名称={`relative w-14 h-14 rounded-xl border-2 transition-all hover:scale-105 shadow-sm ${
                       selectedColor === color.value
                         ? "border-primary ring-2 ring-primary ring-offset-2"
                         : "border-gray-200 dark:border-gray-600 hover:border-gray-300 dark:hover:border-gray-500 hover:shadow-md"
@@ -127,22 +127,22 @@ export function ColorPickerForm() {
                     type="button"
                   >
                     {selectedColor === color.value && (
-                      <div className="absolute inset-0 flex items-center justify-center">
-                        <div className="w-4 h-4 bg-white dark:bg-black rounded-full shadow-md border border-gray-200 dark:border-gray-600" />
+                      <div class名称="absolute inset-0 flex items-center justify-center">
+                        <div class名称="w-4 h-4 bg-white dark:bg-black rounded-full shadow-md border border-gray-200 dark:border-gray-600" />
                       </div>
                     )}
                   </button>
-                  <span className="text-xs text-muted-foreground text-center leading-tight">{color.name}</span>
+                  <span class名称="text-xs text-muted-foreground text-center leading-tight">{color.name}</span>
                 </div>
               ))}
             </div>
-            <p className="text-xs text-muted-foreground ml-1 mt-6">{t("customization.colors.presetsDescription")}</p>
+            <p class名称="text-xs text-muted-foreground ml-1 mt-6">{t("customization.colors.presets描述")}</p>
           </div>
         </div>
-        <div className="flex justify-between items-center mt-4">
-          <div className="flex"></div>
-          <div className="flex">
-            <Button variant="outline" onClick={resetToDefault} className="text-sm">
+        <div class名称="flex justify-between items-center mt-4">
+          <div class名称="flex"></div>
+          <div class名称="flex">
+            <Button variant="outline" onClick={resetToDefault} class名称="text-sm">
               {t("customization.colors.reset")}
             </Button>
           </div>

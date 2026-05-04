@@ -9,7 +9,7 @@ import { Button } from "@/components/ui/button";
 import {
   Dialog,
   DialogContent,
-  DialogDescription,
+  Dialog描述,
   DialogFooter,
   DialogHeader,
   DialogTitle,
@@ -20,7 +20,7 @@ import { getFileIcon } from "@/utils/file-icons";
 
 interface MoveItemsModalProps {
   isOpen: boolean;
-  onClose: () => void;
+  on关闭: () => void;
   onMove: (targetFolderId: string | null) => Promise<void>;
   itemsToMove: { files: any[]; folders: any[] } | null;
   title?: string;
@@ -31,7 +31,7 @@ interface MoveItemsModalProps {
 
 export function MoveItemsModal({
   isOpen,
-  onClose,
+  on关闭,
   onMove,
   itemsToMove,
   title,
@@ -44,7 +44,7 @@ export function MoveItemsModal({
   const [folders, setFolders] = useState<TreeFolder[]>([]);
   const [isLoading, setIsLoading] = useState(false);
   const [isMoving, setIsMoving] = useState(false);
-  const [searchQuery, setSearchQuery] = useState("");
+  const [searchQuery, set搜索Query] = useState("");
 
   const loadFolders = useCallback(async () => {
     try {
@@ -93,7 +93,7 @@ export function MoveItemsModal({
   const foldersWithRoot = useMemo(() => {
     const rootFolder: TreeFolder = {
       id: "root",
-      name: t("folderActions.rootFolder"),
+      name: t("folder操作.rootFolder"),
       type: "folder" as const,
       parentId: null,
     };
@@ -107,7 +107,7 @@ export function MoveItemsModal({
       const targetFolderId = selectedItems.length > 0 && selectedItems[0] !== "root" ? selectedItems[0] : null;
 
       await onMove(targetFolderId);
-      onClose();
+      on关闭();
     } catch (error) {
       console.error("Error moving items:", error);
     } finally {
@@ -115,11 +115,11 @@ export function MoveItemsModal({
     }
   };
 
-  const handleClose = () => {
+  const handle关闭 = () => {
     if (!isMoving) {
       setSelectedItems([]);
-      setSearchQuery("");
-      onClose();
+      set搜索Query("");
+      on关闭();
     }
   };
 
@@ -135,70 +135,70 @@ export function MoveItemsModal({
   const itemCount = (itemsToMove?.files.length || 0) + (itemsToMove?.folders.length || 0);
 
   return (
-    <Dialog open={isOpen} onOpenChange={handleClose}>
-      <DialogContent className="max-w-2xl max-h-[80vh] w-full">
+    <Dialog open={isOpen} onOpenChange={handle关闭}>
+      <DialogContent class名称="max-w-2xl max-h-[80vh] w-full">
         <DialogHeader>
           <DialogTitle>{title || t("moveItems.title", { count: itemCount })}</DialogTitle>
-          <DialogDescription>{description || t("moveItems.description", { count: itemCount })}</DialogDescription>
+          <Dialog描述>{description || t("moveItems.description", { count: itemCount })}</Dialog描述>
         </DialogHeader>
 
-        <div className="flex flex-col gap-4 flex-1 min-h-0 w-full overflow-hidden">
+        <div class名称="flex flex-col gap-4 flex-1 min-h-0 w-full overflow-hidden">
           {/* Items being moved */}
-          <div className="text-sm">
-            <div className="font-medium mb-2">{t("moveItems.itemsToMove")}</div>
-            <div className="max-h-20 overflow-y-auto text-muted-foreground">
+          <div class名称="text-sm">
+            <div class名称="font-medium mb-2">{t("moveItems.itemsToMove")}</div>
+            <div class名称="max-h-20 overflow-y-auto text-muted-foreground">
               {itemsToMove?.folders.map((folder) => (
-                <div key={folder.id} className="flex items-center gap-2 truncate">
-                  <IconFolder className="h-4 w-4 text-primary flex-shrink-0" />
-                  <span className="truncate">{folder.name}</span>
+                <div key={folder.id} class名称="flex items-center gap-2 truncate">
+                  <IconFolder class名称="h-4 w-4 text-primary flex-shrink-0" />
+                  <span class名称="truncate">{folder.name}</span>
                 </div>
               ))}
               {itemsToMove?.files.map((file) => {
                 const { icon: FileIcon, color } = getFileIcon(file.name);
                 return (
-                  <div key={file.id} className="flex items-center gap-2 truncate">
-                    <FileIcon className={`h-4 w-4 ${color} flex-shrink-0`} />
-                    <span className="truncate">{file.name}</span>
+                  <div key={file.id} class名称="flex items-center gap-2 truncate">
+                    <FileIcon class名称={`h-4 w-4 ${color} flex-shrink-0`} />
+                    <span class名称="truncate">{file.name}</span>
                   </div>
                 );
               })}
             </div>
           </div>
 
-          {/* Search */}
-          <div className="space-y-2">
+          {/* 搜索 */}
+          <div class名称="space-y-2">
             <Label htmlFor="search">{t("common.search")}</Label>
             <Input
               id="search"
               type="search"
               placeholder={t("searchBar.placeholderFolders")}
               value={searchQuery}
-              onChange={(e) => setSearchQuery(e.target.value)}
+              onChange={(e) => set搜索Query(e.target.value)}
               disabled={isLoading}
             />
           </div>
 
           {/* Destination Selection */}
-          <div className="space-y-2">
-            <Label>{t("folderActions.selectDestination")}</Label>
-            <div className="text-sm text-muted-foreground mb-2">
+          <div class名称="space-y-2">
+            <Label>{t("folder操作.selectDestination")}</Label>
+            <div class名称="text-sm text-muted-foreground mb-2">
               {selectedItems.length > 0 && selectedItems[0] !== "root" ? (
                 <span>
                   {t("moveItems.movingTo")} {selectedFolder}
                 </span>
               ) : (
                 <span>
-                  {t("moveItems.movingTo")} {t("folderActions.rootFolder")}
+                  {t("moveItems.movingTo")} {t("folder操作.rootFolder")}
                 </span>
               )}
             </div>
           </div>
 
           {/* Folder Tree */}
-          <div className="flex-1 min-h-0 w-full overflow-hidden">
+          <div class名称="flex-1 min-h-0 w-full overflow-hidden">
             {isLoading ? (
-              <div className="flex items-center justify-center py-8">
-                <div className="text-sm text-muted-foreground">{t("common.loadingSimple")}</div>
+              <div class名称="flex items-center justify-center py-8">
+                <div class名称="text-sm text-muted-foreground">{t("common.loadingSimple")}</div>
               </div>
             ) : (
               <FileTree
@@ -229,7 +229,7 @@ export function MoveItemsModal({
         </div>
 
         <DialogFooter>
-          <Button variant="outline" onClick={handleClose} disabled={isMoving}>
+          <Button variant="outline" onClick={handle关闭} disabled={isMoving}>
             {t("common.cancel")}
           </Button>
           <Button onClick={handleMove} disabled={isLoading || isMoving}>

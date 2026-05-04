@@ -40,18 +40,18 @@ const WaveformVisualizer = ({ progress, onSeek, audioData, isLoading = false }: 
 
   if (isLoading) {
     return (
-      <div className="relative">
-        <div className="flex items-center justify-center h-24 bg-muted rounded-md">
-          <div className="animate-pulse text-muted-foreground">{t("filePreview.loadingAudio")}</div>
+      <div class名称="relative">
+        <div class名称="flex items-center justify-center h-24 bg-muted rounded-md">
+          <div class名称="animate-pulse text-muted-foreground">{t("filePreview.loadingAudio")}</div>
         </div>
       </div>
     );
   }
 
   return (
-    <div className="relative">
+    <div class名称="relative">
       <div
-        className="hidden sm:flex items-end justify-center h-24 gap-[2px] cursor-pointer rounded-md"
+        class名称="hidden sm:flex items-end justify-center h-24 gap-[2px] cursor-pointer rounded-md"
         onClick={handleClick}
       >
         {waveformData.map((height, index) => {
@@ -59,7 +59,7 @@ const WaveformVisualizer = ({ progress, onSeek, audioData, isLoading = false }: 
           return (
             <div
               key={index}
-              className={`w-[2px] rounded-sm transition-all duration-150 ${
+              class名称={`w-[2px] rounded-sm transition-all duration-150 ${
                 isActive ? "bg-primary" : "bg-muted-foreground/20"
               }`}
               style={{
@@ -71,8 +71,8 @@ const WaveformVisualizer = ({ progress, onSeek, audioData, isLoading = false }: 
         })}
       </div>
 
-      <div className="sm:hidden w-full py-8">
-        <Slider value={[progress]} onValueChange={onSeek} max={100} step={0.1} className="w-full" />
+      <div class名称="sm:hidden w-full py-8">
+        <Slider value={[progress]} onValueChange={onSeek} max={100} step={0.1} class名称="w-full" />
       </div>
     </div>
   );

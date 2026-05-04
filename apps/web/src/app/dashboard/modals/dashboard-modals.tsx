@@ -1,83 +1,83 @@
 import { useState } from "react";
 import { useTranslations } from "next-intl";
 
-import { BulkDownloadModal } from "@/components/modals/bulk-download-modal";
-import { CreateShareModal } from "@/components/modals/create-share-modal";
-import { DeleteConfirmationModal } from "@/components/modals/delete-confirmation-modal";
-import { FileActionsModals } from "@/components/modals/file-actions-modals";
+import { Bulk下载Modal } from "@/components/modals/bulk-download-modal";
+import { 创建分享Modal } from "@/components/modals/create-share-modal";
+import { 删除确认ationModal } from "@/components/modals/delete-confirmation-modal";
+import { File操作Modals } from "@/components/modals/file-actions-modals";
 import { FilePreviewModal } from "@/components/modals/file-preview-modal";
-import { GenerateShareLinkModal } from "@/components/modals/generate-share-link-modal";
+import { Generate分享LinkModal } from "@/components/modals/generate-share-link-modal";
 import { QrCodeModal } from "@/components/modals/qr-code-modal";
-import { ShareActionsModals } from "@/components/modals/share-actions-modals";
-import { ShareDetailsModal } from "@/components/modals/share-details-modal";
-import { ShareExpirationModal } from "@/components/modals/share-expiration-modal";
-import { ShareItemModal } from "@/components/modals/share-item-modal";
-import { ShareMultipleItemsModal } from "@/components/modals/share-multiple-items-modal";
-import { ShareSecurityModal } from "@/components/modals/share-security-modal";
-import { UploadFileModal } from "@/components/modals/upload-file-modal";
+import { 分享操作Modals } from "@/components/modals/share-actions-modals";
+import { 分享DetailsModal } from "@/components/modals/share-details-modal";
+import { 分享ExpirationModal } from "@/components/modals/share-expiration-modal";
+import { 分享ItemModal } from "@/components/modals/share-item-modal";
+import { 分享MultipleItemsModal } from "@/components/modals/share-multiple-items-modal";
+import { 分享SecurityModal } from "@/components/modals/share-security-modal";
+import { 上传FileModal } from "@/components/modals/upload-file-modal";
 import { listFiles, listFolders } from "@/http/endpoints";
-import { DashboardModalsProps } from "../types";
+import { 仪表盘ModalsProps } from "../types";
 
-export function DashboardModals({ modals, fileManager, shareManager, onSuccess }: DashboardModalsProps) {
+export function 仪表盘Modals({ modals, fileManager, shareManager, onSuccess }: 仪表盘ModalsProps) {
   const t = useTranslations();
-  const [shareDetailsRefresh, setShareDetailsRefresh] = useState(0);
+  const [shareDetailsRefresh, set分享DetailsRefresh] = useState(0);
 
-  const handleShareSuccess = () => {
-    setShareDetailsRefresh((prev) => prev + 1);
+  const handle分享Success = () => {
+    set分享DetailsRefresh((prev) => prev + 1);
     onSuccess();
   };
 
-  const getShareLink = (share: any) => {
+  const get分享Link = (share: any) => {
     if (!share?.alias?.alias) return "";
     return `${window.location.origin}/s/${share.alias.alias}`;
   };
 
   return (
     <>
-      <UploadFileModal isOpen={modals.isUploadModalOpen} onClose={modals.onCloseUploadModal} onSuccess={onSuccess} />
+      <上传FileModal isOpen={modals.is上传ModalOpen} on关闭={modals.on关闭上传Modal} onSuccess={onSuccess} />
 
       <FilePreviewModal
-        file={fileManager.previewFile || { name: "", objectName: "" }}
+        file={fileManager.previewFile || { name: "", object名称: "" }}
         isOpen={!!fileManager.previewFile}
-        onClose={() => fileManager.setPreviewFile(null)}
+        on关闭={() => fileManager.setPreviewFile(null)}
       />
 
-      <ShareItemModal
-        file={fileManager.fileToShare}
-        folder={fileManager.folderToShare}
-        isOpen={!!(fileManager.fileToShare || fileManager.folderToShare)}
-        onClose={() => {
-          fileManager.setFileToShare(null);
-          fileManager.setFolderToShare(null);
+      <分享ItemModal
+        file={fileManager.fileTo分享}
+        folder={fileManager.folderTo分享}
+        isOpen={!!(fileManager.fileTo分享 || fileManager.folderTo分享)}
+        on关闭={() => {
+          fileManager.setFileTo分享(null);
+          fileManager.setFolderTo分享(null);
         }}
         onSuccess={onSuccess}
       />
 
-      <FileActionsModals
-        fileToDelete={fileManager.fileToDelete}
+      <File操作Modals
+        fileTo删除={fileManager.fileTo删除}
         fileToRename={fileManager.fileToRename}
-        onCloseDelete={() => fileManager.setFileToDelete(null)}
-        onCloseRename={() => fileManager.setFileToRename(null)}
-        onDelete={fileManager.handleDelete}
+        on关闭删除={() => fileManager.setFileTo删除(null)}
+        on关闭Rename={() => fileManager.setFileToRename(null)}
+        on删除={fileManager.handle删除}
         onRename={fileManager.handleRename}
       />
 
-      <BulkDownloadModal
-        isOpen={fileManager.isBulkDownloadModalOpen}
-        onClose={() => fileManager.setBulkDownloadModalOpen(false)}
-        onDownload={(zipName) => {
-          if (fileManager.filesToDownload || fileManager.foldersToDownload) {
-            fileManager.handleBulkDownloadWithZip(fileManager.filesToDownload || [], zipName);
+      <Bulk下载Modal
+        isOpen={fileManager.isBulk下载ModalOpen}
+        on关闭={() => fileManager.setBulk下载ModalOpen(false)}
+        on下载={(zip名称) => {
+          if (fileManager.filesTo下载 || fileManager.foldersTo下载) {
+            fileManager.handleBulk下载WithZip(fileManager.filesTo下载 || [], zip名称);
           }
         }}
         items={[
-          ...(fileManager.filesToDownload?.map((file) => ({
+          ...(fileManager.filesTo下载?.map((file) => ({
             id: file.id,
             name: file.name,
             size: file.size,
             type: "file" as const,
           })) || []),
-          ...(fileManager.foldersToDownload?.map((folder) => ({
+          ...(fileManager.foldersTo下载?.map((folder) => ({
             id: folder.id,
             name: folder.name,
             size: folder.totalSize ? Number(folder.totalSize) : undefined,
@@ -86,44 +86,44 @@ export function DashboardModals({ modals, fileManager, shareManager, onSuccess }
         ]}
       />
 
-      <DeleteConfirmationModal
-        isOpen={!!fileManager.filesToDelete}
-        onClose={() => fileManager.setFilesToDelete(null)}
-        onConfirm={fileManager.handleDeleteBulk}
-        title={t("files.bulkDeleteTitle")}
-        description={t("files.bulkDeleteConfirmation", { count: fileManager.filesToDelete?.length || 0 })}
-        files={fileManager.filesToDelete?.map((f) => f.name) || []}
+      <删除确认ationModal
+        isOpen={!!fileManager.filesTo删除}
+        on关闭={() => fileManager.setFilesTo删除(null)}
+        on确认={fileManager.handle删除Bulk}
+        title={t("files.bulk删除Title")}
+        description={t("files.bulk删除确认ation", { count: fileManager.filesTo删除?.length || 0 })}
+        files={fileManager.filesTo删除?.map((f) => f.name) || []}
       />
 
-      <DeleteConfirmationModal
-        isOpen={!!shareManager.sharesToDelete}
-        onClose={() => shareManager.setSharesToDelete(null)}
-        onConfirm={shareManager.handleDeleteBulk}
-        title={t("shareActions.bulkDeleteTitle")}
-        description={t("shareActions.bulkDeleteConfirmation", { count: shareManager.sharesToDelete?.length || 0 })}
-        files={shareManager.sharesToDelete?.map((share: any) => share.name) || []}
+      <删除确认ationModal
+        isOpen={!!shareManager.sharesTo删除}
+        on关闭={() => shareManager.set分享sTo删除(null)}
+        on确认={shareManager.handle删除Bulk}
+        title={t("share操作.bulk删除Title")}
+        description={t("share操作.bulk删除确认ation", { count: shareManager.sharesTo删除?.length || 0 })}
+        files={shareManager.sharesTo删除?.map((share: any) => share.name) || []}
         itemType="shares"
       />
 
-      <ShareMultipleItemsModal
-        files={fileManager.filesToShare}
-        folders={fileManager.foldersToShare}
-        isOpen={!!(fileManager.filesToShare || fileManager.foldersToShare)}
-        onClose={() => {
-          fileManager.setFilesToShare(null);
-          fileManager.setFoldersToShare(null);
+      <分享MultipleItemsModal
+        files={fileManager.filesTo分享}
+        folders={fileManager.foldersTo分享}
+        isOpen={!!(fileManager.filesTo分享 || fileManager.foldersTo分享)}
+        on关闭={() => {
+          fileManager.setFilesTo分享(null);
+          fileManager.setFoldersTo分享(null);
         }}
         onSuccess={() => {
-          fileManager.handleShareBulkSuccess();
+          fileManager.handle分享BulkSuccess();
           onSuccess();
         }}
       />
 
-      <CreateShareModal
-        isOpen={modals.isCreateModalOpen}
-        onClose={modals.onCloseCreateModal}
+      <创建分享Modal
+        isOpen={modals.is创建ModalOpen}
+        on关闭={modals.on关闭创建Modal}
         onSuccess={() => {
-          modals.onCloseCreateModal();
+          modals.on关闭创建Modal();
           onSuccess();
         }}
         getAllFilesAndFolders={async () => {
@@ -135,64 +135,64 @@ export function DashboardModals({ modals, fileManager, shareManager, onSuccess }
         }}
       />
 
-      <ShareActionsModals
-        shareToDelete={shareManager.shareToDelete}
-        shareToEdit={shareManager.shareToEdit}
+      <分享操作Modals
+        shareTo删除={shareManager.shareTo删除}
+        shareTo编辑={shareManager.shareTo编辑}
         shareToManageFiles={shareManager.shareToManageFiles}
         shareToManageRecipients={shareManager.shareToManageRecipients}
-        onCloseDelete={() => shareManager.setShareToDelete(null)}
-        onCloseEdit={() => shareManager.setShareToEdit(null)}
-        onCloseManageFiles={() => shareManager.setShareToManageFiles(null)}
-        onCloseManageRecipients={() => shareManager.setShareToManageRecipients(null)}
-        onDelete={shareManager.handleDelete}
-        onEdit={shareManager.handleEdit}
+        on关闭删除={() => shareManager.set分享To删除(null)}
+        on关闭编辑={() => shareManager.set分享To编辑(null)}
+        on关闭ManageFiles={() => shareManager.set分享ToManageFiles(null)}
+        on关闭ManageRecipients={() => shareManager.set分享ToManageRecipients(null)}
+        on删除={shareManager.handle删除}
+        on编辑={shareManager.handle编辑}
         onManageFiles={shareManager.handleManageFiles}
         onManageRecipients={shareManager.handleManageRecipients}
-        onEditFile={fileManager.handleRename}
-        onEditFolder={shareManager.handleEditFolder}
-        onSuccess={handleShareSuccess}
+        on编辑File={fileManager.handleRename}
+        on编辑Folder={shareManager.handle编辑Folder}
+        onSuccess={handle分享Success}
       />
 
-      <ShareDetailsModal
+      <分享DetailsModal
         shareId={shareManager.shareToViewDetails?.id || null}
-        onClose={() => shareManager.setShareToViewDetails(null)}
-        onUpdateName={shareManager.handleUpdateName}
-        onUpdateDescription={shareManager.handleUpdateDescription}
+        on关闭={() => shareManager.set分享ToViewDetails(null)}
+        onUpdate名称={shareManager.handleUpdate名称}
+        onUpdate描述={shareManager.handleUpdate描述}
         onUpdateSecurity={async () => shareManager.handleUpdateSecurity(shareManager.shareToViewDetails!)}
         onUpdateExpiration={async () => shareManager.handleUpdateExpiration(shareManager.shareToViewDetails!)}
         onGenerateLink={shareManager.handleGenerateLink}
-        onManageFiles={shareManager.setShareToManageFiles}
+        onManageFiles={shareManager.set分享ToManageFiles}
         refreshTrigger={shareDetailsRefresh}
         onSuccess={onSuccess}
       />
 
-      <ShareSecurityModal
+      <分享SecurityModal
         shareId={shareManager.shareToManageSecurity?.id || null}
         share={shareManager.shareToManageSecurity || null}
-        onClose={() => shareManager.setShareToManageSecurity(null)}
+        on关闭={() => shareManager.set分享ToManageSecurity(null)}
         onSuccess={onSuccess}
       />
 
-      <ShareExpirationModal
+      <分享ExpirationModal
         shareId={shareManager.shareToManageExpiration?.id || null}
         share={shareManager.shareToManageExpiration || null}
-        onClose={() => shareManager.setShareToManageExpiration(null)}
+        on关闭={() => shareManager.set分享ToManageExpiration(null)}
         onSuccess={onSuccess}
       />
 
-      <GenerateShareLinkModal
+      <Generate分享LinkModal
         share={shareManager.shareToGenerateLink || null}
         shareId={shareManager.shareToGenerateLink?.id || null}
-        onClose={() => shareManager.setShareToGenerateLink(null)}
+        on关闭={() => shareManager.set分享ToGenerateLink(null)}
         onGenerate={shareManager.handleGenerateLink}
         onSuccess={onSuccess}
       />
 
       <QrCodeModal
         isOpen={!!shareManager.shareToViewQrCode}
-        onClose={() => shareManager.setShareToViewQrCode(null)}
-        shareLink={getShareLink(shareManager.shareToViewQrCode)}
-        shareName={shareManager.shareToViewQrCode?.name || "Share"}
+        on关闭={() => shareManager.set分享ToViewQrCode(null)}
+        shareLink={get分享Link(shareManager.shareToViewQrCode)}
+        share名称={shareManager.shareToViewQrCode?.name || "分享"}
       />
     </>
   );

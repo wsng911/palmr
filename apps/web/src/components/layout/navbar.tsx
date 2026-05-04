@@ -3,7 +3,7 @@
 import { useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { IconLogout, IconPalette, IconSettings, IconUser, IconUsers } from "@tabler/icons-react";
+import { IconLogout, IconPalette, Icon设置, IconUser, IconUsers } from "@tabler/icons-react";
 import { useTranslations } from "next-intl";
 
 import { LanguageSwitcher } from "@/components/general/language-switcher";
@@ -23,7 +23,7 @@ export function Navbar() {
   const t = useTranslations();
   const router = useRouter();
   const { user, isAdmin, logout, isAuthenticated } = useAuth();
-  const { appName, appLogo } = useAppInfo();
+  const { app名称, appLogo } = useAppInfo();
   const [isNavigating, setIsNavigating] = useState(false);
 
   const handleLogoClick = async () => {
@@ -50,71 +50,71 @@ export function Navbar() {
   };
 
   return (
-    <header className="sticky top-0 z-40 w-full border-b border-border/50 bg-background/70 backdrop-blur-sm px-6">
-      <div className="container flex h-16 max-w-screen-xl items-center mx-auto lg:px-6">
-        <div className="flex flex-1 items-center justify-between">
-          <div className="flex items-center gap-3">
+    <header class名称="sticky top-0 z-40 w-full border-b border-border/50 bg-background/70 backdrop-blur-sm px-6">
+      <div class名称="container flex h-16 max-w-screen-xl items-center mx-auto lg:px-6">
+        <div class名称="flex flex-1 items-center justify-between">
+          <div class名称="flex items-center gap-3">
             <div
               onClick={handleLogoClick}
-              className={`flex items-center gap-2 cursor-pointer transition-opacity ${
+              class名称={`flex items-center gap-2 cursor-pointer transition-opacity ${
                 isNavigating ? "opacity-50" : "opacity-100"
               }`}
             >
-              {appLogo && <img alt={t("navbar.logoAlt")} className="h-8 w-8 object-contain rounded" src={appLogo} />}
-              <p className="font-bold text-2xl">{appName}</p>
+              {appLogo && <img alt={t("navbar.logoAlt")} class名称="h-8 w-8 object-contain rounded" src={appLogo} />}
+              <p class名称="font-bold text-2xl">{app名称}</p>
             </div>
           </div>
 
-          <div className="flex items-center gap-2 cursor-pointer">
+          <div class名称="flex items-center gap-2 cursor-pointer">
             <LanguageSwitcher />
             <ModeToggle />
             <DropdownMenu>
-              <DropdownMenuTrigger className="rounded-full">
-                <Avatar className="cursor-pointer h-10 w-10 rounded-full">
+              <DropdownMenuTrigger class名称="rounded-full">
+                <Avatar class名称="cursor-pointer h-10 w-10 rounded-full">
                   <AvatarImage src={user?.image as string | undefined} />
-                  <AvatarFallback>{user?.firstName?.[0]}</AvatarFallback>
+                  <AvatarFallback>{user?.first名称?.[0]}</AvatarFallback>
                 </Avatar>
               </DropdownMenuTrigger>
               <DropdownMenuContent align="end">
-                <div className="flex flex-col px-2 py-1.5 gap-0.5">
-                  <p className="font-semibold text-sm">
-                    {user?.firstName} {user?.lastName}
+                <div class名称="flex flex-col px-2 py-1.5 gap-0.5">
+                  <p class名称="font-semibold text-sm">
+                    {user?.first名称} {user?.last名称}
                   </p>
-                  <p className="font-semibold text-xs text-muted-foreground">{user?.email}</p>
+                  <p class名称="font-semibold text-xs text-muted-foreground">{user?.email}</p>
                 </div>
                 <DropdownMenuItem asChild>
-                  <Link href="/profile" className="flex items-center gap-2 cursor-pointer">
-                    <IconUser className="h-4 w-4" />
+                  <Link href="/profile" class名称="flex items-center gap-2 cursor-pointer">
+                    <IconUser class名称="h-4 w-4" />
                     {t("navbar.profile")}
                   </Link>
                 </DropdownMenuItem>
                 <DropdownMenuItem asChild>
-                  <Link href="/customization" className="flex items-center gap-2 cursor-pointer">
-                    <IconPalette className="h-4 w-4" />
+                  <Link href="/customization" class名称="flex items-center gap-2 cursor-pointer">
+                    <IconPalette class名称="h-4 w-4" />
                     {t("navbar.customization")}
                   </Link>
                 </DropdownMenuItem>
                 {isAdmin && (
                   <>
                     <DropdownMenuItem asChild>
-                      <Link href="/settings" className="flex items-center gap-2 cursor-pointer">
-                        <IconSettings className="h-4 w-4" />
+                      <Link href="/settings" class名称="flex items-center gap-2 cursor-pointer">
+                        <Icon设置 class名称="h-4 w-4" />
                         {t("navbar.settings")}
                       </Link>
                     </DropdownMenuItem>
                     <DropdownMenuItem asChild>
-                      <Link href="/users-management" className="flex items-center gap-2 cursor-pointer">
-                        <IconUsers className="h-4 w-4" />
+                      <Link href="/users-management" class名称="flex items-center gap-2 cursor-pointer">
+                        <IconUsers class名称="h-4 w-4" />
                         {t("navbar.usersManagement")}
                       </Link>
                     </DropdownMenuItem>
                   </>
                 )}
                 <DropdownMenuItem
-                  className="text-destructive focus:text-destructive cursor-pointer"
+                  class名称="text-destructive focus:text-destructive cursor-pointer"
                   onClick={handleLogout}
                 >
-                  <IconLogout className="h-4 w-4 text-destructive" />
+                  <IconLogout class名称="h-4 w-4 text-destructive" />
                   {t("navbar.logout")}
                 </DropdownMenuItem>
               </DropdownMenuContent>

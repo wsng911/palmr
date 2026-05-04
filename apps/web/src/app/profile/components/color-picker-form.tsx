@@ -126,21 +126,21 @@ export function ColorPickerForm() {
   return (
     <Card>
       <CardHeader>
-        <h2 className="text-lg font-semibold flex items-center gap-2">
-          <IconPalette className="w-5 h-5" />
+        <h2 class名称="text-lg font-semibold flex items-center gap-2">
+          <IconPalette class名称="w-5 h-5" />
           {t("profile.colors.title")}
         </h2>
-        <p className="text-sm text-muted-foreground">{t("profile.colors.description")}</p>
+        <p class名称="text-sm text-muted-foreground">{t("profile.colors.description")}</p>
       </CardHeader>
-      <CardContent className="space-y-6">
+      <CardContent class名称="space-y-6">
         <div>
-          <Label className="text-sm font-medium mb-3 block">{t("profile.colors.presets")}</Label>
-          <div className="grid grid-cols-4 gap-2">
+          <Label class名称="text-sm font-medium mb-3 block">{t("profile.colors.presets")}</Label>
+          <div class名称="grid grid-cols-4 gap-2">
             {PREDEFINED_COLORS.map((color) => (
               <button
                 key={color.name}
                 onClick={() => handlePresetColorSelect(color.value)}
-                className={`relative w-12 h-12 rounded-lg border-2 transition-all hover:scale-105 ${
+                class名称={`relative w-12 h-12 rounded-lg border-2 transition-all hover:scale-105 ${
                   selectedColor === color.value
                     ? "border-current ring-2 ring-current ring-offset-2"
                     : "border-gray-200 dark:border-gray-600 hover:border-gray-300 dark:hover:border-gray-500"
@@ -153,8 +153,8 @@ export function ColorPickerForm() {
                 type="button"
               >
                 {selectedColor === color.value && (
-                  <div className="absolute inset-0 flex items-center justify-center">
-                    <div className="w-3 h-3 bg-white dark:bg-black rounded-full shadow-sm" />
+                  <div class名称="absolute inset-0 flex items-center justify-center">
+                    <div class名称="w-3 h-3 bg-white dark:bg-black rounded-full shadow-sm" />
                   </div>
                 )}
               </button>
@@ -163,29 +163,29 @@ export function ColorPickerForm() {
         </div>
 
         <div>
-          <Label htmlFor="custom-color" className="text-sm font-medium mb-3 block">
+          <Label htmlFor="custom-color" class名称="text-sm font-medium mb-3 block">
             {t("profile.colors.custom")}
           </Label>
-          <div className="flex items-center gap-3">
+          <div class名称="flex items-center gap-3">
             <Input
               id="custom-color"
               type="color"
               value={customColor}
               onChange={(e) => handleCustomColorChange(e.target.value)}
-              className="w-16 h-10 p-1 rounded-lg border-2 cursor-pointer"
+              class名称="w-16 h-10 p-1 rounded-lg border-2 cursor-pointer"
             />
             <Input
               value={customColor.toUpperCase()}
               onChange={(e) => handleCustomColorChange(e.target.value)}
               placeholder="#22C55E"
-              className="font-mono text-sm"
+              class名称="font-mono text-sm"
               pattern="^#[0-9A-Fa-f]{6}$"
             />
           </div>
         </div>
 
-        <div className="flex justify-end">
-          <Button variant="outline" onClick={resetToDefault} className="text-sm">
+        <div class名称="flex justify-end">
+          <Button variant="outline" onClick={resetToDefault} class名称="text-sm">
             {t("profile.colors.reset")}
           </Button>
         </div>

@@ -7,44 +7,44 @@ import { useTranslations } from "next-intl";
 import { toast } from "sonner";
 
 import { DefaultFooter } from "@/components/ui/default-footer";
-import { StaticBackgroundLights } from "../login/components/static-background-lights";
-import { ResetPasswordForm } from "./components/reset-password-form";
-import { ResetPasswordHeader } from "./components/reset-password-header";
-import { useResetPassword } from "./hooks/use-reset-password";
+import { Static返回groundLights } from "../login/components/static-background-lights";
+import { Reset密码Form } from "./components/reset-password-form";
+import { Reset密码Header } from "./components/reset-password-header";
+import { useReset密码 } from "./hooks/use-reset-password";
 
-export default function ResetPasswordPage() {
+export default function Reset密码Page() {
   const t = useTranslations();
 
   const router = useRouter();
-  const resetPassword = useResetPassword();
+  const reset密码 = useReset密码();
 
   useEffect(() => {
-    if (!resetPassword.token) {
-      toast.error(t("resetPassword.errors.invalidToken"));
+    if (!reset密码.token) {
+      toast.error(t("reset密码.errors.invalidToken"));
       router.push("/login");
     }
-  }, [resetPassword.token, router, t]);
+  }, [reset密码.token, router, t]);
 
   return (
-    <div className="relative flex min-h-screen flex-col">
-      <div className="flex flex-1 items-center justify-center">
-        <StaticBackgroundLights />
-        <div className="relative z-10 w-full max-w-md space-y-4 px-4 py-12">
+    <div class名称="relative flex min-h-screen flex-col">
+      <div class名称="flex flex-1 items-center justify-center">
+        <Static返回groundLights />
+        <div class名称="relative z-10 w-full max-w-md space-y-4 px-4 py-12">
           <motion.div
             animate={{ opacity: 1, y: 0 }}
-            className="rounded-2xl border border-default-200 bg-black/20 p-8"
+            class名称="rounded-2xl border border-default-200 bg-black/20 p-8"
             initial={{ opacity: 0, y: 20 }}
           >
-            <ResetPasswordHeader />
-            <ResetPasswordForm
-              form={resetPassword.form}
-              isConfirmPasswordVisible={resetPassword.isConfirmPasswordVisible}
-              isPasswordVisible={resetPassword.isPasswordVisible}
-              onSubmit={resetPassword.onSubmit}
-              onToggleConfirmPassword={() =>
-                resetPassword.setIsConfirmPasswordVisible(!resetPassword.isConfirmPasswordVisible)
+            <Reset密码Header />
+            <Reset密码Form
+              form={reset密码.form}
+              is确认密码Visible={reset密码.is确认密码Visible}
+              is密码Visible={reset密码.is密码Visible}
+              on提交={reset密码.on提交}
+              onToggle确认密码={() =>
+                reset密码.setIs确认密码Visible(!reset密码.is确认密码Visible)
               }
-              onTogglePassword={() => resetPassword.setIsPasswordVisible(!resetPassword.isPasswordVisible)}
+              onToggle密码={() => reset密码.setIs密码Visible(!reset密码.is密码Visible)}
             />
           </motion.div>
         </div>

@@ -2,58 +2,58 @@
 
 import { LoadingScreen } from "@/components/layout/loading-screen";
 import { DefaultFooter } from "@/components/ui/default-footer";
-import { PasswordModal } from "./components/password-modal";
-import { ShareDetails } from "./components/share-details";
-import { ShareHeader } from "./components/share-header";
-import { ShareNotFound } from "./components/share-not-found";
-import { usePublicShare } from "./hooks/use-public-share";
+import { 密码Modal } from "./components/password-modal";
+import { 分享Details } from "./components/share-details";
+import { 分享Header } from "./components/share-header";
+import { 分享NotFound } from "./components/share-not-found";
+import { use公开分享 } from "./hooks/use-public-share";
 
-export default function PublicSharePage() {
+export default function 公开分享Page() {
   const {
     isLoading,
     share,
     password,
-    isPasswordModalOpen,
-    isPasswordError,
-    setPassword,
-    handlePasswordSubmit,
-    handleDownload,
-    handleBulkDownload,
-    handleSelectedItemsBulkDownload,
+    is密码ModalOpen,
+    is密码Error,
+    set密码,
+    handle密码提交,
+    handle下载,
+    handleBulk下载,
+    handleSelectedItemsBulk下载,
     folders,
     files,
     path,
     isBrowseLoading,
     searchQuery,
     navigateToFolder,
-    handleSearch,
-  } = usePublicShare();
+    handle搜索,
+  } = use公开分享();
 
   if (isLoading) {
     return <LoadingScreen />;
   }
 
   return (
-    <div className="min-h-screen flex flex-col">
-      <ShareHeader />
+    <div class名称="min-h-screen flex flex-col">
+      <分享Header />
 
-      <main className="flex-1 container mx-auto px-6 py-8">
-        <div className="max-w-5xl mx-auto space-y-6">
-          {!isPasswordModalOpen && !share && <ShareNotFound />}
+      <main class名称="flex-1 container mx-auto px-6 py-8">
+        <div class名称="max-w-5xl mx-auto space-y-6">
+          {!is密码ModalOpen && !share && <分享NotFound />}
           {share && (
-            <ShareDetails
+            <分享Details
               share={share}
               password={password}
-              onDownload={handleDownload}
-              onBulkDownload={handleBulkDownload}
-              onSelectedItemsBulkDownload={handleSelectedItemsBulkDownload}
+              on下载={handle下载}
+              onBulk下载={handleBulk下载}
+              onSelectedItemsBulk下载={handleSelectedItemsBulk下载}
               folders={folders}
               files={files}
               path={path}
               isBrowseLoading={isBrowseLoading}
               searchQuery={searchQuery}
               navigateToFolder={navigateToFolder}
-              handleSearch={handleSearch}
+              handle搜索={handle搜索}
             />
           )}
         </div>
@@ -61,12 +61,12 @@ export default function PublicSharePage() {
 
       <DefaultFooter />
 
-      <PasswordModal
-        isError={isPasswordError}
-        isOpen={isPasswordModalOpen}
+      <密码Modal
+        isError={is密码Error}
+        isOpen={is密码ModalOpen}
         password={password}
-        onPasswordChange={setPassword}
-        onSubmit={handlePasswordSubmit}
+        on密码Change={set密码}
+        on提交={handle密码提交}
       />
     </div>
   );

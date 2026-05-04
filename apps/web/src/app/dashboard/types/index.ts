@@ -1,20 +1,20 @@
 import { EnhancedFileManagerHook } from "@/hooks/use-enhanced-file-manager";
-import { ShareManagerHook } from "@/hooks/use-share-manager";
-import { Share } from "@/http/endpoints/shares/types";
+import { 分享ManagerHook } from "@/hooks/use-share-manager";
+import { 分享 } from "@/http/endpoints/shares/types";
 
 export interface RecentFilesProps {
   files: any[];
   fileManager: EnhancedFileManagerHook;
-  isUploadModalOpen: boolean;
-  onOpenUploadModal: () => void;
+  is上传ModalOpen: boolean;
+  onOpen上传Modal: () => void;
 }
 
-export interface RecentSharesProps {
-  shares: Share[];
-  shareManager: ShareManagerHook;
-  isCreateModalOpen: boolean;
-  onOpenCreateModal: () => void;
-  onCopyLink: (share: Share) => void;
+export interface Recent分享sProps {
+  shares: 分享[];
+  shareManager: 分享ManagerHook;
+  is创建ModalOpen: boolean;
+  onOpen创建Modal: () => void;
+  on复制Link: (share: 分享) => void;
 }
 
 export interface StorageUsageProps {
@@ -28,15 +28,15 @@ export interface StorageUsageProps {
   onRetry?: () => void;
 }
 
-export interface DashboardModalsProps {
+export interface 仪表盘ModalsProps {
   modals: {
-    isUploadModalOpen: boolean;
-    isCreateModalOpen: boolean;
-    onCloseUploadModal: () => void;
-    onCloseCreateModal: () => void;
+    is上传ModalOpen: boolean;
+    is创建ModalOpen: boolean;
+    on关闭上传Modal: () => void;
+    on关闭创建Modal: () => void;
   };
   fileManager: EnhancedFileManagerHook;
-  shareManager: ShareManagerHook;
+  shareManager: 分享ManagerHook;
   onSuccess: () => Promise<void>;
   smtpEnabled?: string;
 }

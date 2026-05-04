@@ -9,7 +9,7 @@ import { Button } from "@/components/ui/button";
 import { Checkbox } from "@/components/ui/checkbox";
 import { Input } from "@/components/ui/input";
 import { Separator } from "@/components/ui/separator";
-import { useShareContext } from "@/contexts/share-context";
+import { use分享Context } from "@/contexts/share-context";
 import { addRecipients, notifyRecipients, removeRecipients } from "@/http/endpoints";
 
 interface Recipient {
@@ -28,36 +28,36 @@ interface RecipientSelectorProps {
 
 export function RecipientSelector({ shareId, selectedRecipients, shareAlias, onSuccess }: RecipientSelectorProps) {
   const t = useTranslations();
-  const { smtpEnabled } = useShareContext();
+  const { smtpEnabled } = use分享Context();
   const [recipients, setRecipients] = useState<string[]>(selectedRecipients?.map((recipient) => recipient.email) || []);
   const [newRecipient, setNewRecipient] = useState("");
   const [selectedForAction, setSelectedForAction] = useState<Set<string>>(new Set());
-  const [isAddingRecipient, setIsAddingRecipient] = useState(false);
+  const [is添加ingRecipient, setIs添加ingRecipient] = useState(false);
 
   useEffect(() => {
     setRecipients(selectedRecipients?.map((recipient) => recipient.email) || []);
     setSelectedForAction(new Set());
   }, [selectedRecipients]);
 
-  const isValidEmail = (email: string) => {
+  const isValid邮箱 = (email: string) => {
     const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
     return emailRegex.test(email);
   };
 
-  const handleAddRecipient = async () => {
+  const handle添加Recipient = async () => {
     if (!newRecipient.trim()) return;
 
-    if (!isValidEmail(newRecipient)) {
-      toast.error(t("recipientSelector.invalidEmail"));
+    if (!isValid邮箱(newRecipient)) {
+      toast.error(t("recipientSelector.invalid邮箱"));
       return;
     }
 
     if (recipients.includes(newRecipient)) {
-      toast.error(t("recipientSelector.duplicateEmail"));
+      toast.error(t("recipientSelector.duplicate邮箱"));
       return;
     }
 
-    setIsAddingRecipient(true);
+    setIs添加ingRecipient(true);
     try {
       await addRecipients(shareId, { emails: [newRecipient] });
       setRecipients([...recipients, newRecipient]);
@@ -67,11 +67,11 @@ export function RecipientSelector({ shareId, selectedRecipients, shareAlias, onS
     } catch {
       toast.error(t("recipientSelector.addError"));
     } finally {
-      setIsAddingRecipient(false);
+      setIs添加ingRecipient(false);
     }
   };
 
-  const handleRemoveRecipient = async (email: string) => {
+  const handle移除Recipient = async (email: string) => {
     try {
       await removeRecipients(shareId, { emails: [email] });
       setRecipients(recipients.filter((r) => r !== email));
@@ -87,16 +87,16 @@ export function RecipientSelector({ shareId, selectedRecipients, shareAlias, onS
     }
   };
 
-  const handleRemoveSelected = async () => {
-    const emailsToRemove = Array.from(selectedForAction);
+  const handle移除Selected = async () => {
+    const emailsTo移除 = Array.from(selectedForAction);
     try {
-      await removeRecipients(shareId, { emails: emailsToRemove });
+      await removeRecipients(shareId, { emails: emailsTo移除 });
       setRecipients(recipients.filter((r) => !selectedForAction.has(r)));
       setSelectedForAction(new Set());
-      toast.success(t("recipientSelector.bulkRemoveSuccess", { count: emailsToRemove.length }));
+      toast.success(t("recipientSelector.bulk移除Success", { count: emailsTo移除.length }));
       onSuccess();
     } catch {
-      toast.error(t("recipientSelector.bulkRemoveError"));
+      toast.error(t("recipientSelector.bulk移除Error"));
     }
   };
 
@@ -156,37 +156,37 @@ export function RecipientSelector({ shareId, selectedRecipients, shareAlias, onS
   const hasSelection = selectedForAction.size > 0;
 
   return (
-    <div className="space-y-6">
-      <div className="space-y-4">
-        <div className="flex items-center gap-2">
-          <IconPlus className="h-5 w-5 text-primary" />
-          <h3 className="text-lg font-medium">{t("recipientSelector.addRecipient")}</h3>
+    <div class名称="space-y-6">
+      <div class名称="space-y-4">
+        <div class名称="flex items-center gap-2">
+          <IconPlus class名称="h-5 w-5 text-primary" />
+          <h3 class名称="text-lg font-medium">{t("recipientSelector.addRecipient")}</h3>
         </div>
-        <div className="flex flex-col sm:flex-row gap-3">
-          <div className="relative flex-1">
-            <IconMail className="absolute left-3 top-1/2 -translate-y-1/2 text-muted-foreground h-4 w-4" />
+        <div class名称="flex flex-col sm:flex-row gap-3">
+          <div class名称="relative flex-1">
+            <IconMail class名称="absolute left-3 top-1/2 -translate-y-1/2 text-muted-foreground h-4 w-4" />
             <Input
-              className="pl-9 h-10"
+              class名称="pl-9 h-10"
               placeholder={t("recipientSelector.emailPlaceholder")}
               value={newRecipient}
               onChange={(e) => setNewRecipient(e.target.value)}
-              onKeyDown={(e) => e.key === "Enter" && !isAddingRecipient && handleAddRecipient()}
-              disabled={isAddingRecipient}
+              onKeyDown={(e) => e.key === "Enter" && !is添加ingRecipient && handle添加Recipient()}
+              disabled={is添加ingRecipient}
             />
           </div>
           <Button
-            onClick={handleAddRecipient}
-            disabled={!newRecipient.trim() || isAddingRecipient}
-            className="h-10 px-6 sm:w-auto w-full"
+            onClick={handle添加Recipient}
+            disabled={!newRecipient.trim() || is添加ingRecipient}
+            class名称="h-10 px-6 sm:w-auto w-full"
           >
-            {isAddingRecipient ? (
-              <div className="flex items-center gap-2">
-                <div className="h-4 w-4 animate-spin rounded-full border-2 border-background border-t-transparent" />
+            {is添加ingRecipient ? (
+              <div class名称="flex items-center gap-2">
+                <div class名称="h-4 w-4 animate-spin rounded-full border-2 border-background border-t-transparent" />
                 {t("common.loading")}
               </div>
             ) : (
               <>
-                <IconPlus className="h-4 w-4" />
+                <IconPlus class名称="h-4 w-4" />
                 {t("recipientSelector.add")}
               </>
             )}
@@ -196,80 +196,80 @@ export function RecipientSelector({ shareId, selectedRecipients, shareAlias, onS
 
       <Separator />
 
-      <div className="space-y-4">
-        <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
-          <div className="flex items-center gap-2">
-            <IconUsers className="h-5 w-5 text-primary" />
-            <h3 className="text-lg font-medium">{t("recipientSelector.recipients", { count: recipients.length })}</h3>
+      <div class名称="space-y-4">
+        <div class名称="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+          <div class名称="flex items-center gap-2">
+            <IconUsers class名称="h-5 w-5 text-primary" />
+            <h3 class名称="text-lg font-medium">{t("recipientSelector.recipients", { count: recipients.length })}</h3>
           </div>
 
           {recipients.length > 0 && shareAlias && smtpEnabled === "true" && (
-            <Button variant="outline" size="sm" onClick={handleNotifyAll} className="sm:w-auto w-full">
-              <IconBell className="h-4 w-4" />
+            <Button variant="outline" size="sm" onClick={handleNotifyAll} class名称="sm:w-auto w-full">
+              <IconBell class名称="h-4 w-4" />
               {t("recipientSelector.notifyAll")}
             </Button>
           )}
         </div>
 
         {hasSelection && (
-          <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 p-3 bg-blue-50 dark:bg-blue-950/30 border border-blue-200 dark:border-blue-800 rounded-lg">
-            <div className="flex items-center gap-2">
-              <IconCheck className="h-4 w-4 text-blue-600" />
-              <span className="text-sm font-medium text-blue-900 dark:text-blue-100">
+          <div class名称="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 p-3 bg-blue-50 dark:bg-blue-950/30 border border-blue-200 dark:border-blue-800 rounded-lg">
+            <div class名称="flex items-center gap-2">
+              <IconCheck class名称="h-4 w-4 text-blue-600" />
+              <span class名称="text-sm font-medium text-blue-900 dark:text-blue-100">
                 {t("recipientSelector.selectedCount", { count: selectedForAction.size })}
               </span>
             </div>
-            <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-2">
+            <div class名称="flex flex-col sm:flex-row items-stretch sm:items-center gap-2">
               {smtpEnabled === "true" && shareAlias && (
-                <Button variant="outline" size="sm" onClick={handleNotifySelected} className="sm:w-auto w-full">
-                  <IconBell className="h-4 w-4" />
+                <Button variant="outline" size="sm" onClick={handleNotifySelected} class名称="sm:w-auto w-full">
+                  <IconBell class名称="h-4 w-4" />
                   {t("recipientSelector.notifySelected")}
                 </Button>
               )}
-              <Button variant="destructive" size="sm" onClick={handleRemoveSelected} className="sm:w-auto w-full">
-                <IconTrash className="h-4 w-4" />
+              <Button variant="destructive" size="sm" onClick={handle移除Selected} class名称="sm:w-auto w-full">
+                <IconTrash class名称="h-4 w-4" />
                 {t("recipientSelector.removeSelected")}
               </Button>
               <Button
                 variant="ghost"
                 size="sm"
                 onClick={() => setSelectedForAction(new Set())}
-                className="h-8 w-8 p-0 self-center"
+                class名称="h-8 w-8 p-0 self-center"
                 title={t("common.cancel")}
               >
-                <IconX className="h-4 w-4" />
+                <IconX class名称="h-4 w-4" />
               </Button>
             </div>
           </div>
         )}
 
-        <div className="border rounded-lg overflow-hidden">
+        <div class名称="border rounded-lg overflow-hidden">
           {recipients.length === 0 ? (
-            <div className="text-center py-12 px-6">
-              <div className="mx-auto w-16 h-16 bg-muted rounded-full flex items-center justify-center mb-4">
-                <IconUsers className="h-8 w-8 text-muted-foreground" />
+            <div class名称="text-center py-12 px-6">
+              <div class名称="mx-auto w-16 h-16 bg-muted rounded-full flex items-center justify-center mb-4">
+                <IconUsers class名称="h-8 w-8 text-muted-foreground" />
               </div>
-              <h4 className="text-lg font-medium mb-2">{t("recipientSelector.noRecipients")}</h4>
-              <p className="text-sm text-muted-foreground mb-4">{t("recipientSelector.noRecipientsDescription")}</p>
+              <h4 class名称="text-lg font-medium mb-2">{t("recipientSelector.noRecipients")}</h4>
+              <p class名称="text-sm text-muted-foreground mb-4">{t("recipientSelector.noRecipients描述")}</p>
             </div>
           ) : (
             <>
-              <div className="flex items-center gap-3 p-4 border-b bg-muted/30">
+              <div class名称="flex items-center gap-3 p-4 border-b bg-muted/30">
                 <Checkbox
                   checked={isAllSelected}
                   onCheckedChange={handleSelectAll}
                   aria-label={t("recipientSelector.selectAll")}
                 />
-                <span className="text-sm font-medium text-muted-foreground">{t("recipientSelector.selectAll")}</span>
+                <span class名称="text-sm font-medium text-muted-foreground">{t("recipientSelector.selectAll")}</span>
               </div>
 
-              <div className="divide-y max-h-80 overflow-y-auto">
+              <div class名称="divide-y max-h-80 overflow-y-auto">
                 {recipients.map((email, index) => {
                   const isSelected = selectedForAction.has(email);
                   return (
                     <div
                       key={index}
-                      className={`flex items-center gap-3 p-4 hover:bg-muted/50 transition-colors ${
+                      class名称={`flex items-center gap-3 p-4 hover:bg-muted/50 transition-colors ${
                         isSelected ? "bg-blue-50 dark:bg-blue-950/30" : ""
                       }`}
                     >
@@ -279,19 +279,19 @@ export function RecipientSelector({ shareId, selectedRecipients, shareAlias, onS
                         aria-label={t("recipientSelector.selectRecipient", { email })}
                       />
 
-                      <div className="flex items-center gap-3 flex-1 min-w-0">
-                        <div className="w-8 h-8 bg-primary/10 rounded-full flex items-center justify-center flex-shrink-0">
-                          <IconMail className="h-4 w-4 text-primary" />
+                      <div class名称="flex items-center gap-3 flex-1 min-w-0">
+                        <div class名称="w-8 h-8 bg-primary/10 rounded-full flex items-center justify-center flex-shrink-0">
+                          <IconMail class名称="h-4 w-4 text-primary" />
                         </div>
-                        <span className="truncate font-medium">{email}</span>
+                        <span class名称="truncate font-medium">{email}</span>
                       </div>
 
-                      <div className="flex items-center gap-1">
+                      <div class名称="flex items-center gap-1">
                         {smtpEnabled === "true" && shareAlias && (
                           <Button
                             variant="ghost"
                             size="sm"
-                            className="h-8 w-8 p-0 text-blue-600 hover:text-blue-700 hover:bg-blue-100 dark:hover:bg-blue-900/30"
+                            class名称="h-8 w-8 p-0 text-blue-600 hover:text-blue-700 hover:bg-blue-100 dark:hover:bg-blue-900/30"
                             onClick={async () => {
                               const link = `${window.location.origin}/s/${shareAlias}`;
                               const loadingToast = toast.loading(t("recipientSelector.sendingNotifications"));
@@ -307,18 +307,18 @@ export function RecipientSelector({ shareId, selectedRecipients, shareAlias, onS
                             }}
                             title={t("recipientSelector.notifySingle")}
                           >
-                            <IconBell className="h-4 w-4" />
+                            <IconBell class名称="h-4 w-4" />
                           </Button>
                         )}
 
                         <Button
                           variant="ghost"
                           size="sm"
-                          className="h-8 w-8 p-0 text-destructive hover:text-destructive hover:bg-destructive/10"
-                          onClick={() => handleRemoveRecipient(email)}
+                          class名称="h-8 w-8 p-0 text-destructive hover:text-destructive hover:bg-destructive/10"
+                          onClick={() => handle移除Recipient(email)}
                           title={t("recipientSelector.removeSingle")}
                         >
-                          <IconTrash className="h-4 w-4" />
+                          <IconTrash class名称="h-4 w-4" />
                         </Button>
                       </div>
                     </div>

@@ -30,9 +30,9 @@ export function ThemeColorProvider({ children }: { children: React.ReactNode }) 
       document.documentElement.style.setProperty("--radius", savedRadius);
     }
 
-    const savedBackground = localStorage.getItem(BACKGROUND_STORAGE_KEY);
-    if (savedBackground) {
-      const parsed = JSON.parse(savedBackground);
+    const saved返回ground = localStorage.getItem(BACKGROUND_STORAGE_KEY);
+    if (saved返回ground) {
+      const parsed = JSON.parse(saved返回ground);
       document.documentElement.style.setProperty("--custom-background-light", parsed.light);
       document.documentElement.style.setProperty("--custom-background-dark", parsed.dark);
     }

@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect } from "react";
-import { useRouter, useSearchParams } from "next/navigation";
+import { useRouter, use搜索Params } from "next/navigation";
 import { useTranslations } from "next-intl";
 import { toast } from "sonner";
 
@@ -10,7 +10,7 @@ import { getCurrentUser } from "@/http/endpoints";
 
 export default function AuthCallbackPage() {
   const router = useRouter();
-  const searchParams = useSearchParams();
+  const searchParams = use搜索Params();
   const { setUser, setIsAuthenticated, setIsAdmin } = useAuth();
   const t = useTranslations();
 
@@ -81,10 +81,10 @@ export default function AuthCallbackPage() {
   }, [router, searchParams, setUser, setIsAuthenticated, setIsAdmin, t]);
 
   return (
-    <div className="min-h-screen flex items-center justify-center">
-      <div className="text-center">
-        <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-primary mx-auto mb-4"></div>
-        <p className="text-muted-foreground">Processing authentication...</p>
+    <div class名称="min-h-screen flex items-center justify-center">
+      <div class名称="text-center">
+        <div class名称="animate-spin rounded-full h-8 w-8 border-b-2 border-primary mx-auto mb-4"></div>
+        <p class名称="text-muted-foreground">Processing authentication...</p>
       </div>
     </div>
   );

@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { IconCheck, IconCopy } from "@tabler/icons-react";
+import { IconCheck, Icon复制 } from "@tabler/icons-react";
 import { useTranslations } from "next-intl";
 
 import { Button } from "@/components/ui/button";
@@ -38,28 +38,28 @@ export function MediaEmbedLink({ fileId }: MediaEmbedLinkProps) {
   return (
     <Card>
       <CardContent>
-        <div className="space-y-3">
+        <div class名称="space-y-3">
           <div>
-            <Label className="text-sm font-semibold">{t("embedCode.title")}</Label>
-            <p className="text-xs text-muted-foreground mt-1">{t("embedCode.directLinkDescription")}</p>
+            <Label class名称="text-sm font-semibold">{t("embedCode.title")}</Label>
+            <p class名称="text-xs text-muted-foreground mt-1">{t("embedCode.directLink描述")}</p>
           </div>
 
-          <div className="flex gap-2">
+          <div class名称="flex gap-2">
             <input
               type="text"
               readOnly
               value={embedUrl}
-              className="flex-1 px-3 py-2 text-sm border rounded-md bg-muted/50 font-mono"
+              class名称="flex-1 px-3 py-2 text-sm border rounded-md bg-muted/50 font-mono"
             />
-            <Button size="default" variant="outline" onClick={copyToClipboard} className="shrink-0 h-full">
+            <Button size="default" variant="outline" onClick={copyToClipboard} class名称="shrink-0 h-full">
               {copied ? (
                 <>
-                  <IconCheck className="h-4 w-4 mr-1" />
+                  <IconCheck class名称="h-4 w-4 mr-1" />
                   {t("common.copied")}
                 </>
               ) : (
                 <>
-                  <IconCopy className="h-4 w-4 mr-1" />
+                  <Icon复制 class名称="h-4 w-4 mr-1" />
                   {t("common.copy")}
                 </>
               )}

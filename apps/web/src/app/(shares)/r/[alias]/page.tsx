@@ -3,49 +3,49 @@
 import { useParams } from "next/navigation";
 
 import { LoadingScreen } from "@/components/layout/loading-screen";
-import { DefaultLayout, PasswordModal, WeTransferLayout } from "./components";
-import { useReverseShareUpload } from "./hooks/use-reverse-share-upload";
+import { DefaultLayout, 密码Modal, WeTransferLayout } from "./components";
+import { useReverse分享上传 } from "./hooks/use-reverse-share-upload";
 
-export default function ReverseShareUploadPage() {
+export default function Reverse分享上传Page() {
   const params = useParams();
   const shareAlias = params?.alias as string;
 
   const {
-    reverseShare,
-    currentPassword,
+    reverse分享,
+    current密码,
     isLoading,
-    isPasswordModalOpen,
-    hasUploadedSuccessfully,
+    is密码ModalOpen,
+    has上传edSuccessfully,
     isMaxFilesReached,
     isWeTransferLayout,
     hasError,
     isLinkInactive,
     isLinkNotFound,
     isLinkExpired,
-    handlePasswordSubmit,
-    handlePasswordModalClose,
-    handleUploadSuccess,
-  } = useReverseShareUpload({ alias: shareAlias });
+    handle密码提交,
+    handle密码Modal关闭,
+    handle上传Success,
+  } = useReverse分享上传({ alias: shareAlias });
 
   if (isLoading) {
     return <LoadingScreen />;
   }
 
-  if (isPasswordModalOpen) {
+  if (is密码ModalOpen) {
     return (
-      <PasswordModal isOpen={isPasswordModalOpen} onSubmit={handlePasswordSubmit} onClose={handlePasswordModalClose} />
+      <密码Modal isOpen={is密码ModalOpen} on提交={handle密码提交} on关闭={handle密码Modal关闭} />
     );
   }
 
   if (hasError) {
     return (
       <DefaultLayout
-        reverseShare={reverseShare}
-        password={currentPassword}
+        reverse分享={reverse分享}
+        password={current密码}
         alias={shareAlias}
         isMaxFilesReached={false}
-        hasUploadedSuccessfully={false}
-        onUploadSuccess={handleUploadSuccess}
+        has上传edSuccessfully={false}
+        on上传Success={handle上传Success}
         isLinkInactive={isLinkInactive}
         isLinkNotFound={isLinkNotFound}
         isLinkExpired={isLinkExpired}
@@ -56,12 +56,12 @@ export default function ReverseShareUploadPage() {
   if (isWeTransferLayout) {
     return (
       <WeTransferLayout
-        reverseShare={reverseShare}
-        password={currentPassword}
+        reverse分享={reverse分享}
+        password={current密码}
         alias={shareAlias}
         isMaxFilesReached={isMaxFilesReached}
-        hasUploadedSuccessfully={hasUploadedSuccessfully}
-        onUploadSuccess={handleUploadSuccess}
+        has上传edSuccessfully={has上传edSuccessfully}
+        on上传Success={handle上传Success}
         isLinkInactive={false}
         isLinkNotFound={false}
         isLinkExpired={false}
@@ -71,12 +71,12 @@ export default function ReverseShareUploadPage() {
 
   return (
     <DefaultLayout
-      reverseShare={reverseShare}
-      password={currentPassword}
+      reverse分享={reverse分享}
+      password={current密码}
       alias={shareAlias}
       isMaxFilesReached={isMaxFilesReached}
-      hasUploadedSuccessfully={hasUploadedSuccessfully}
-      onUploadSuccess={handleUploadSuccess}
+      has上传edSuccessfully={has上传edSuccessfully}
+      on上传Success={handle上传Success}
       isLinkInactive={false}
       isLinkNotFound={false}
       isLinkExpired={false}

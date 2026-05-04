@@ -1,7 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useState } from "react";
-import { IconCalendar, IconEye, IconLock, IconShare } from "@tabler/icons-react";
+import { IconCalendar, IconEye, IconLock, Icon分享 } from "@tabler/icons-react";
 import { useTranslations } from "next-intl";
 import { toast } from "sonner";
 
@@ -13,16 +13,16 @@ import { Label } from "@/components/ui/label";
 import { Switch } from "@/components/ui/switch";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Textarea } from "@/components/ui/textarea";
-import { createShare } from "@/http/endpoints";
+import { create分享 } from "@/http/endpoints";
 
-interface CreateShareModalProps {
+interface 创建分享ModalProps {
   isOpen: boolean;
-  onClose: () => void;
+  on关闭: () => void;
   onSuccess: () => void;
   getAllFilesAndFolders: () => Promise<{ files: any[]; folders: any[] }>;
 }
 
-export function CreateShareModal({ isOpen, onClose, onSuccess, getAllFilesAndFolders }: CreateShareModalProps) {
+export function 创建分享Modal({ isOpen, on关闭, onSuccess, getAllFilesAndFolders }: 创建分享ModalProps) {
   const t = useTranslations();
   const [currentTab, setCurrentTab] = useState("details");
 
@@ -31,14 +31,14 @@ export function CreateShareModal({ isOpen, onClose, onSuccess, getAllFilesAndFol
     description: "",
     password: "",
     expiresAt: "",
-    isPasswordProtected: false,
+    is密码Protected: false,
     maxViews: "",
   });
 
   const [selectedItems, setSelectedItems] = useState<string[]>([]);
   const [files, setFiles] = useState<TreeFile[]>([]);
   const [folders, setFolders] = useState<TreeFolder[]>([]);
-  const [searchQuery, setSearchQuery] = useState("");
+  const [searchQuery, set搜索Query] = useState("");
 
   const [isLoading, setIsLoading] = useState(false);
   const [isLoadingData, setIsLoadingData] = useState(false);
@@ -81,7 +81,7 @@ export function CreateShareModal({ isOpen, onClose, onSuccess, getAllFilesAndFol
         description: "",
         password: "",
         expiresAt: "",
-        isPasswordProtected: false,
+        is密码Protected: false,
         maxViews: "",
       });
       setSelectedItems([]);
@@ -89,14 +89,14 @@ export function CreateShareModal({ isOpen, onClose, onSuccess, getAllFilesAndFol
     }
   }, [isOpen, loadData]);
 
-  const handleSubmit = async () => {
+  const handle提交 = async () => {
     if (!formData.name.trim()) {
-      toast.error(t("createShare.errors.nameRequired"));
+      toast.error(t("create分享.errors.nameRequired"));
       return;
     }
 
     if (selectedItems.length === 0) {
-      toast.error(t("createShare.errors.selectItems"));
+      toast.error(t("create分享.errors.selectItems"));
       return;
     }
 
@@ -106,10 +106,10 @@ export function CreateShareModal({ isOpen, onClose, onSuccess, getAllFilesAndFol
       const selectedFiles = selectedItems.filter((id) => files.some((file) => file.id === id));
       const selectedFolders = selectedItems.filter((id) => folders.some((folder) => folder.id === id));
 
-      await createShare({
+      await create分享({
         name: formData.name,
         description: formData.description || undefined,
-        password: formData.isPasswordProtected ? formData.password : undefined,
+        password: formData.is密码Protected ? formData.password : undefined,
         expiration: formData.expiresAt
           ? (() => {
               const dateValue = formData.expiresAt;
@@ -124,20 +124,20 @@ export function CreateShareModal({ isOpen, onClose, onSuccess, getAllFilesAndFol
         folders: selectedFolders,
       });
 
-      toast.success(t("createShare.success"));
+      toast.success(t("create分享.success"));
       onSuccess();
-      onClose();
+      on关闭();
     } catch (error) {
       console.error("Error creating share:", error);
-      toast.error(t("createShare.error"));
+      toast.error(t("create分享.error"));
     } finally {
       setIsLoading(false);
     }
   };
 
-  const handleClose = () => {
+  const handle关闭 = () => {
     if (!isLoading) {
-      onClose();
+      on关闭();
     }
   };
 
@@ -147,84 +147,84 @@ export function CreateShareModal({ isOpen, onClose, onSuccess, getAllFilesAndFol
 
   const selectedCount = selectedItems.length;
   const canProceedToFiles = formData.name.trim().length > 0;
-  const canSubmit = formData.name.trim().length > 0 && selectedCount > 0;
+  const can提交 = formData.name.trim().length > 0 && selectedCount > 0;
 
   return (
-    <Dialog open={isOpen} onOpenChange={handleClose}>
-      <DialogContent className="max-w-4xl max-h-[90vh] w-full">
+    <Dialog open={isOpen} onOpenChange={handle关闭}>
+      <DialogContent class名称="max-w-4xl max-h-[90vh] w-full">
         <DialogHeader>
-          <DialogTitle className="flex items-center gap-2">
-            <IconShare className="h-5 w-5" />
-            {t("createShare.title")}
+          <DialogTitle class名称="flex items-center gap-2">
+            <Icon分享 class名称="h-5 w-5" />
+            {t("create分享.title")}
           </DialogTitle>
         </DialogHeader>
 
-        <div className="flex flex-col gap-6 flex-1 min-h-0 w-full overflow-hidden">
-          <Tabs value={currentTab} onValueChange={setCurrentTab} className="flex-1">
-            <TabsList className="grid w-full grid-cols-2">
-              <TabsTrigger value="details">{t("createShare.tabs.shareDetails")}</TabsTrigger>
+        <div class名称="flex flex-col gap-6 flex-1 min-h-0 w-full overflow-hidden">
+          <Tabs value={currentTab} onValueChange={setCurrentTab} class名称="flex-1">
+            <TabsList class名称="grid w-full grid-cols-2">
+              <TabsTrigger value="details">{t("create分享.tabs.shareDetails")}</TabsTrigger>
               <TabsTrigger value="files" disabled={!canProceedToFiles}>
-                {t("createShare.tabs.selectFiles")}
+                {t("create分享.tabs.selectFiles")}
                 {selectedCount > 0 && (
-                  <span className="ml-1 text-xs bg-primary text-primary-foreground rounded-full px-2 py-0.5">
+                  <span class名称="ml-1 text-xs bg-primary text-primary-foreground rounded-full px-2 py-0.5">
                     {selectedCount}
                   </span>
                 )}
               </TabsTrigger>
             </TabsList>
 
-            <TabsContent value="details" className="space-y-4 mt-4">
-              <div className="space-y-2">
-                <Label htmlFor="share-name">{t("createShare.nameLabel")} *</Label>
+            <TabsContent value="details" class名称="space-y-4 mt-4">
+              <div class名称="space-y-2">
+                <Label htmlFor="share-name">{t("create分享.nameLabel")} *</Label>
                 <Input
                   id="share-name"
                   value={formData.name}
                   onChange={(e) => updateFormData("name", e.target.value)}
-                  placeholder={t("createShare.namePlaceholder")}
+                  placeholder={t("create分享.namePlaceholder")}
                   required
                 />
               </div>
 
-              <div className="space-y-2">
-                <Label htmlFor="share-description">{t("createShare.descriptionLabel")}</Label>
+              <div class名称="space-y-2">
+                <Label htmlFor="share-description">{t("create分享.descriptionLabel")}</Label>
                 <Textarea
                   id="share-description"
                   value={formData.description}
                   onChange={(e) => updateFormData("description", e.target.value)}
-                  placeholder={t("createShare.descriptionPlaceholder")}
+                  placeholder={t("create分享.descriptionPlaceholder")}
                   rows={3}
                 />
               </div>
 
-              <div className="flex items-center space-x-2">
+              <div class名称="flex items-center space-x-2">
                 <Switch
                   id="password-protection"
-                  checked={formData.isPasswordProtected}
-                  onCheckedChange={(checked) => updateFormData("isPasswordProtected", checked)}
+                  checked={formData.is密码Protected}
+                  onCheckedChange={(checked) => updateFormData("is密码Protected", checked)}
                 />
-                <Label htmlFor="password-protection" className="flex items-center gap-2">
-                  <IconLock className="h-4 w-4" />
-                  {t("createShare.passwordProtection")}
+                <Label htmlFor="password-protection" class名称="flex items-center gap-2">
+                  <IconLock class名称="h-4 w-4" />
+                  {t("create分享.passwordProtection")}
                 </Label>
               </div>
 
-              {formData.isPasswordProtected && (
-                <div className="space-y-2">
-                  <Label htmlFor="share-password">{t("createShare.passwordLabel")}</Label>
+              {formData.is密码Protected && (
+                <div class名称="space-y-2">
+                  <Label htmlFor="share-password">{t("create分享.passwordLabel")}</Label>
                   <Input
                     id="share-password"
                     type="password"
                     value={formData.password}
                     onChange={(e) => updateFormData("password", e.target.value)}
-                    placeholder={t("createShare.passwordPlaceholder")}
+                    placeholder={t("create分享.passwordPlaceholder")}
                   />
                 </div>
               )}
 
-              <div className="space-y-2">
-                <Label htmlFor="expiration" className="flex items-center gap-2">
-                  <IconCalendar className="h-4 w-4" />
-                  {t("createShare.expirationLabel")}
+              <div class名称="space-y-2">
+                <Label htmlFor="expiration" class名称="flex items-center gap-2">
+                  <IconCalendar class名称="h-4 w-4" />
+                  {t("create分享.expirationLabel")}
                 </Label>
                 <Input
                   id="expiration"
@@ -234,10 +234,10 @@ export function CreateShareModal({ isOpen, onClose, onSuccess, getAllFilesAndFol
                 />
               </div>
 
-              <div className="space-y-2">
-                <Label htmlFor="max-views" className="flex items-center gap-2">
-                  <IconEye className="h-4 w-4" />
-                  {t("createShare.maxViewsLabel")}
+              <div class名称="space-y-2">
+                <Label htmlFor="max-views" class名称="flex items-center gap-2">
+                  <IconEye class名称="h-4 w-4" />
+                  {t("create分享.maxViewsLabel")}
                 </Label>
                 <Input
                   id="max-views"
@@ -245,42 +245,42 @@ export function CreateShareModal({ isOpen, onClose, onSuccess, getAllFilesAndFol
                   min="1"
                   value={formData.maxViews}
                   onChange={(e) => updateFormData("maxViews", e.target.value)}
-                  placeholder={t("createShare.maxViewsPlaceholder")}
+                  placeholder={t("create分享.maxViewsPlaceholder")}
                 />
               </div>
 
-              <div className="flex justify-end">
+              <div class名称="flex justify-end">
                 <Button onClick={() => setCurrentTab("files")} disabled={!canProceedToFiles}>
-                  {t("createShare.nextSelectFiles")}
+                  {t("create分享.nextSelectFiles")}
                 </Button>
               </div>
             </TabsContent>
 
-            <TabsContent value="files" className="space-y-4 mt-4 flex-1 min-h-0">
-              <div className="space-y-2">
+            <TabsContent value="files" class名称="space-y-4 mt-4 flex-1 min-h-0">
+              <div class名称="space-y-2">
                 <Label htmlFor="file-search">{t("common.search")}</Label>
                 <Input
                   id="file-search"
                   type="search"
                   placeholder={t("searchBar.placeholder")}
                   value={searchQuery}
-                  onChange={(e) => setSearchQuery(e.target.value)}
+                  onChange={(e) => set搜索Query(e.target.value)}
                   disabled={isLoadingData}
                 />
               </div>
 
-              <div className="text-sm text-muted-foreground">
+              <div class名称="text-sm text-muted-foreground">
                 {selectedCount > 0 ? (
-                  <span>{t("createShare.itemsSelected", { count: selectedCount })}</span>
+                  <span>{t("create分享.itemsSelected", { count: selectedCount })}</span>
                 ) : (
-                  <span>{t("createShare.selectItemsPrompt")}</span>
+                  <span>{t("create分享.selectItemsPrompt")}</span>
                 )}
               </div>
 
-              <div className="flex-1 min-h-0 w-full overflow-hidden">
+              <div class名称="flex-1 min-h-0 w-full overflow-hidden">
                 {isLoadingData ? (
-                  <div className="flex items-center justify-center py-8">
-                    <div className="text-sm text-muted-foreground">{t("common.loadingSimple")}</div>
+                  <div class名称="flex items-center justify-center py-8">
+                    <div class名称="text-sm text-muted-foreground">{t("common.loadingSimple")}</div>
                   </div>
                 ) : (
                   <FileTree
@@ -290,7 +290,7 @@ export function CreateShareModal({ isOpen, onClose, onSuccess, getAllFilesAndFol
                       description: "",
                       extension: "",
                       size: file.size?.toString() || "0",
-                      objectName: "",
+                      object名称: "",
                       userId: "",
                       folderId: file.parentId,
                       createdAt: "",
@@ -316,16 +316,16 @@ export function CreateShareModal({ isOpen, onClose, onSuccess, getAllFilesAndFol
                 )}
               </div>
 
-              <div className="flex justify-between">
+              <div class名称="flex justify-between">
                 <Button variant="outline" onClick={() => setCurrentTab("details")}>
                   {t("common.back")}
                 </Button>
-                <div className="space-x-2">
-                  <Button variant="outline" onClick={handleClose}>
+                <div class名称="space-x-2">
+                  <Button variant="outline" onClick={handle关闭}>
                     {t("common.cancel")}
                   </Button>
-                  <Button onClick={handleSubmit} disabled={!canSubmit || isLoading}>
-                    {isLoading ? t("common.creating") : t("createShare.create")}
+                  <Button onClick={handle提交} disabled={!can提交 || isLoading}>
+                    {isLoading ? t("common.creating") : t("create分享.create")}
                   </Button>
                 </div>
               </div>

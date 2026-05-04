@@ -12,10 +12,10 @@ import { Dialog, DialogContent, DialogFooter, DialogHeader, DialogTitle } from "
 import { Skeleton } from "@/components/ui/skeleton";
 import { Slider } from "@/components/ui/slider";
 
-interface ImageEditModalProps {
+interface Image编辑ModalProps {
   isOpen: boolean;
-  onClose: () => void;
-  onSave: (croppedImageFile: File) => void;
+  on关闭: () => void;
+  on保存: (croppedImageFile: File) => void;
   imageFile: File | null;
 }
 
@@ -35,7 +35,7 @@ function centerAspectCrop(mediaWidth: number, mediaHeight: number, aspect: numbe
   );
 }
 
-export function ImageEditModal({ isOpen, onClose, onSave, imageFile }: ImageEditModalProps) {
+export function Image编辑Modal({ isOpen, on关闭, on保存, imageFile }: Image编辑ModalProps) {
   const t = useTranslations();
   const [crop, setCrop] = useState<Crop>();
   const [completedCrop, setCompletedCrop] = useState<PixelCrop>();
@@ -147,12 +147,12 @@ export function ImageEditModal({ isOpen, onClose, onSave, imageFile }: ImageEdit
     });
   }, [completedCrop, scale, rotate]);
 
-  const handleSave = async () => {
+  const handle保存 = async () => {
     try {
       setIsLoading(true);
       const croppedImageFile = await getCroppedImage();
       if (croppedImageFile) {
-        onSave(croppedImageFile);
+        on保存(croppedImageFile);
       }
     } catch (error) {
       console.error("Error cropping image:", error);
@@ -161,59 +161,59 @@ export function ImageEditModal({ isOpen, onClose, onSave, imageFile }: ImageEdit
     }
   };
 
-  const handleClose = () => {
+  const handle关闭 = () => {
     setImageSrc("");
     setCrop(undefined);
     setCompletedCrop(undefined);
     setScale(1);
     setRotate(0);
     setIsImageLoading(false);
-    onClose();
+    on关闭();
   };
 
   return (
-    <Dialog open={isOpen} onOpenChange={handleClose}>
-      <DialogContent className="sm:max-w-2xl h-fit overflow-hidden flex flex-col">
+    <Dialog open={isOpen} onOpenChange={handle关闭}>
+      <DialogContent class名称="sm:max-w-2xl h-fit overflow-hidden flex flex-col">
         <DialogHeader>
-          <DialogTitle>{t("imageEdit.title")}</DialogTitle>
+          <DialogTitle>{t("image编辑.title")}</DialogTitle>
         </DialogHeader>
 
-        <div className="flex-1 overflow-auto">
+        <div class名称="flex-1 overflow-auto">
           {isImageLoading ? (
-            <div className="space-y-4">
-              <div className="flex items-center gap-4 p-4 bg-muted/50 rounded-lg">
-                <div className="flex items-center gap-2">
-                  <Skeleton className="h-8 w-20" />
-                  <Skeleton className="h-8 w-10" />
-                  <Skeleton className="h-8 w-10" />
+            <div class名称="space-y-4">
+              <div class名称="flex items-center gap-4 p-4 bg-muted/50 rounded-lg">
+                <div class名称="flex items-center gap-2">
+                  <Skeleton class名称="h-8 w-20" />
+                  <Skeleton class名称="h-8 w-10" />
+                  <Skeleton class名称="h-8 w-10" />
                 </div>
-                <div className="flex-1 max-w-xs">
-                  <Skeleton className="h-4 w-16 mb-2" />
-                  <Skeleton className="h-2 w-full" />
+                <div class名称="flex-1 max-w-xs">
+                  <Skeleton class名称="h-4 w-16 mb-2" />
+                  <Skeleton class名称="h-2 w-full" />
                 </div>
               </div>
-              <div className="flex justify-center">
-                <Skeleton className="w-96 h-96" />
+              <div class名称="flex justify-center">
+                <Skeleton class名称="w-96 h-96" />
               </div>
             </div>
           ) : imageSrc ? (
-            <div className="space-y-4">
-              <div className="flex items-center gap-4 p-4 bg-muted/50 rounded-lg">
-                <div className="flex items-center gap-2">
+            <div class名称="space-y-4">
+              <div class名称="flex items-center gap-4 p-4 bg-muted/50 rounded-lg">
+                <div class名称="flex items-center gap-2">
                   <Button variant="outline" size="sm" onClick={handleRotate} disabled={isLoading}>
-                    <IconRotateClockwise className="h-4 w-4" />
-                    {t("imageEdit.rotate")}
+                    <IconRotateClockwise class名称="h-4 w-4" />
+                    {t("image编辑.rotate")}
                   </Button>
                   <Button variant="outline" size="sm" onClick={handleZoomOut} disabled={isLoading || scale <= 0.5}>
-                    <IconZoomOut className="h-4 w-4" />
+                    <IconZoomOut class名称="h-4 w-4" />
                   </Button>
                   <Button variant="outline" size="sm" onClick={handleZoomIn} disabled={isLoading || scale >= 3}>
-                    <IconZoomIn className="h-4 w-4" />
+                    <IconZoomIn class名称="h-4 w-4" />
                   </Button>
                 </div>
-                <div className="flex-1 max-w-xs">
-                  <label className="text-sm font-medium mb-2 block">
-                    {t("imageEdit.zoom")}: {Math.round(scale * 100)}%
+                <div class名称="flex-1 max-w-xs">
+                  <label class名称="text-sm font-medium mb-2 block">
+                    {t("image编辑.zoom")}: {Math.round(scale * 100)}%
                   </label>
                   <Slider
                     value={[scale]}
@@ -221,13 +221,13 @@ export function ImageEditModal({ isOpen, onClose, onSave, imageFile }: ImageEdit
                     max={3}
                     min={0.5}
                     step={0.1}
-                    className="w-full"
+                    class名称="w-full"
                     disabled={isLoading}
                   />
                 </div>
               </div>
 
-              <div className="flex justify-center">
+              <div class名称="flex justify-center">
                 <ReactCrop
                   crop={crop}
                   onChange={(c) => setCrop(c)}
@@ -236,7 +236,7 @@ export function ImageEditModal({ isOpen, onClose, onSave, imageFile }: ImageEdit
                   minWidth={100}
                   minHeight={100}
                   keepSelection
-                  className="max-w-full max-h-70%"
+                  class名称="max-w-full max-h-70%"
                 >
                   <img
                     ref={imgRef}
@@ -255,13 +255,13 @@ export function ImageEditModal({ isOpen, onClose, onSave, imageFile }: ImageEdit
           ) : null}
         </div>
 
-        <DialogFooter className="flex gap-2">
-          <Button variant="outline" onClick={handleClose} disabled={isLoading}>
-            <IconX className="h-4 w-4" />
+        <DialogFooter class名称="flex gap-2">
+          <Button variant="outline" onClick={handle关闭} disabled={isLoading}>
+            <IconX class名称="h-4 w-4" />
             {t("common.cancel")}
           </Button>
-          <Button onClick={handleSave} disabled={isLoading || !completedCrop}>
-            <IconCheck className="h-4 w-4" />
+          <Button onClick={handle保存} disabled={isLoading || !completedCrop}>
+            <IconCheck class名称="h-4 w-4" />
             {isLoading ? t("common.saving") : t("common.save")}
           </Button>
         </DialogFooter>

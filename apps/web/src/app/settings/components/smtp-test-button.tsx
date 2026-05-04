@@ -73,22 +73,22 @@ export function SmtpTestButton({ smtpEnabled, getFormValues }: SmtpTestButtonPro
   };
 
   return (
-    <div className="flex items-center gap-2">
+    <div class名称="flex items-center gap-2">
       <Button
         type="button"
         variant="outline"
         onClick={handleTestConnection}
         disabled={isLoading || smtpEnabled !== "true"}
-        className="flex items-center gap-2"
+        class名称="flex items-center gap-2"
       >
-        {isLoading ? <IconLoader className="h-4 w-4 animate-spin" /> : <IconFlask className="h-4 w-4" />}
+        {isLoading ? <IconLoader class名称="h-4 w-4 animate-spin" /> : <IconFlask class名称="h-4 w-4" />}
         {isLoading ? t("settings.buttons.testing") : t("settings.buttons.testSmtp")}
       </Button>
-      <div className="relative group">
-        <IconInfoCircle className="h-4 w-4 text-muted-foreground hover:text-foreground cursor-help transition-colors" />
-        <div className="absolute left-1/2 -translate-x-1/2 bottom-full mb-2 px-3 py-2 bg-popover text-popover-foreground text-xs rounded-md border shadow-md opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none z-50 w-72 text-wrap">
+      <div class名称="relative group">
+        <IconInfoCircle class名称="h-4 w-4 text-muted-foreground hover:text-foreground cursor-help transition-colors" />
+        <div class名称="absolute left-1/2 -translate-x-1/2 bottom-full mb-2 px-3 py-2 bg-popover text-popover-foreground text-xs rounded-md border shadow-md opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none z-50 w-72 text-wrap">
           {t("settings.tooltips.testSmtp")}
-          <div className="absolute top-full left-1/2 -translate-x-1/2 border-4 border-transparent border-t-popover"></div>
+          <div class名称="absolute top-full left-1/2 -translate-x-1/2 border-4 border-transparent border-t-popover"></div>
         </div>
       </div>
     </div>

@@ -1,6 +1,6 @@
 "use client";
 
-import { IconDownload } from "@tabler/icons-react";
+import { Icon下载 } from "@tabler/icons-react";
 import { useTranslations } from "next-intl";
 
 import { EmbedCodeDisplay } from "@/components/files/embed-code-display";
@@ -9,7 +9,7 @@ import { Button } from "@/components/ui/button";
 import {
   Dialog,
   DialogContent,
-  DialogDescription,
+  Dialog描述,
   DialogFooter,
   DialogHeader,
   DialogTitle,
@@ -21,49 +21,49 @@ import { FilePreviewRenderer } from "./previews";
 
 interface FilePreviewModalProps {
   isOpen: boolean;
-  onClose: () => void;
+  on关闭: () => void;
   file: {
     name: string;
-    objectName: string;
+    object名称: string;
     type?: string;
     id?: string;
     description?: string;
   };
-  isReverseShare?: boolean;
-  sharePassword?: string;
+  isReverse分享?: boolean;
+  share密码?: string;
 }
 
 export function FilePreviewModal({
   isOpen,
-  onClose,
+  on关闭,
   file,
-  isReverseShare = false,
-  sharePassword,
+  isReverse分享 = false,
+  share密码,
 }: FilePreviewModalProps) {
   const t = useTranslations();
-  const previewState = useFilePreview({ file, isOpen, isReverseShare, sharePassword });
+  const previewState = useFilePreview({ file, isOpen, isReverse分享, share密码 });
   const fileType = getFileType(file.name);
   const isImage = fileType === "image";
   const isVideo = fileType === "video";
   const isAudio = fileType === "audio";
 
   return (
-    <Dialog open={isOpen} onOpenChange={onClose}>
-      <DialogContent className="sm:max-w-3xl max-h-[90vh] overflow-hidden flex flex-col">
+    <Dialog open={isOpen} onOpenChange={on关闭}>
+      <DialogContent class名称="sm:max-w-3xl max-h-[90vh] overflow-hidden flex flex-col">
         <DialogHeader>
-          <DialogTitle className="flex items-center gap-2">
+          <DialogTitle class名称="flex items-center gap-2">
             {(() => {
               const FileIcon = getFileIcon(file.name).icon;
               return <FileIcon size={24} />;
             })()}
-            <span className="truncate">{file.name}</span>
+            <span class名称="truncate">{file.name}</span>
           </DialogTitle>
-          <DialogDescription className="sr-only">{t("filePreview.description")}</DialogDescription>
+          <Dialog描述 class名称="sr-only">{t("filePreview.description")}</Dialog描述>
         </DialogHeader>
-        <div className="flex-1 overflow-auto">
+        <div class名称="flex-1 overflow-auto">
           <FilePreviewRenderer
             fileType={previewState.fileType}
-            fileName={file.name}
+            file名称={file.name}
             previewUrl={previewState.previewUrl}
             videoBlob={previewState.videoBlob}
             textContent={previewState.textContent}
@@ -72,25 +72,25 @@ export function FilePreviewModal({
             pdfLoadFailed={previewState.pdfLoadFailed}
             onPdfLoadError={previewState.handlePdfLoadError}
             description={file.description}
-            onDownload={previewState.handleDownload}
+            on下载={previewState.handle下载}
           />
-          {!isReverseShare && isImage && previewState.previewUrl && !previewState.isLoading && file.id && (
-            <div className="mt-4 mb-2">
-              <EmbedCodeDisplay imageUrl={previewState.previewUrl} fileName={file.name} fileId={file.id} />
+          {!isReverse分享 && isImage && previewState.previewUrl && !previewState.isLoading && file.id && (
+            <div class名称="mt-4 mb-2">
+              <EmbedCodeDisplay imageUrl={previewState.previewUrl} file名称={file.name} fileId={file.id} />
             </div>
           )}
-          {!isReverseShare && (isVideo || isAudio) && !previewState.isLoading && file.id && (
-            <div className="mt-4 mb-2">
+          {!isReverse分享 && (isVideo || isAudio) && !previewState.isLoading && file.id && (
+            <div class名称="mt-4 mb-2">
               <MediaEmbedLink fileId={file.id} />
             </div>
           )}
         </div>
         <DialogFooter>
-          <Button variant="outline" onClick={onClose}>
+          <Button variant="outline" onClick={on关闭}>
             {t("common.close")}
           </Button>
-          <Button onClick={previewState.handleDownload}>
-            <IconDownload className="h-4 w-4" />
+          <Button onClick={previewState.handle下载}>
+            <Icon下载 class名称="h-4 w-4" />
             {t("common.download")}
           </Button>
         </DialogFooter>

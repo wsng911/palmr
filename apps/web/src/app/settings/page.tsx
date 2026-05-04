@@ -6,14 +6,14 @@ import { ProtectedRoute } from "@/components/auth/protected-route";
 import { LoadingScreen } from "@/components/layout/loading-screen";
 import { Navbar } from "@/components/layout/navbar";
 import { Button } from "@/components/ui/button";
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
+import { Card, CardContent, Card描述, CardHeader, CardTitle } from "@/components/ui/card";
 import { DefaultFooter } from "@/components/ui/default-footer";
-import { SettingsForm } from "./components/settings-form";
-import { SettingsHeader } from "./components/settings-header";
-import { useSettings } from "./hooks/use-settings";
+import { 设置Form } from "./components/settings-form";
+import { 设置Header } from "./components/settings-header";
+import { use设置 } from "./hooks/use-settings";
 
-export default function SettingsPage() {
-  const settings = useSettings();
+export default function 设置Page() {
+  const settings = use设置();
 
   if (settings.isLoading) {
     return <LoadingScreen />;
@@ -22,27 +22,27 @@ export default function SettingsPage() {
   if (settings.isUnauthorized) {
     return (
       <ProtectedRoute requireAdmin>
-        <div className="w-full h-screen flex flex-col">
+        <div class名称="w-full h-screen flex flex-col">
           <Navbar />
-          <div className="flex-1 max-w-7xl mx-auto w-full px-6 py-8">
-            <div className="flex flex-col gap-8 items-center justify-center min-h-[50vh]">
-              <Card className="max-w-md border-destructive/50 bg-destructive/10">
+          <div class名称="flex-1 max-w-7xl mx-auto w-full px-6 py-8">
+            <div class名称="flex flex-col gap-8 items-center justify-center min-h-[50vh]">
+              <Card class名称="max-w-md border-destructive/50 bg-destructive/10">
                 <CardHeader>
-                  <CardTitle className="text-destructive flex items-center gap-2">
-                    <IconAlertTriangle className="h-5 w-5" />
+                  <CardTitle class名称="text-destructive flex items-center gap-2">
+                    <IconAlertTriangle class名称="h-5 w-5" />
                     Access Denied
                   </CardTitle>
-                  <CardDescription className="text-destructive/80">
+                  <Card描述 class名称="text-destructive/80">
                     {settings.error || "You don't have administrator privileges to access this page."}
-                  </CardDescription>
+                  </Card描述>
                 </CardHeader>
                 <CardContent>
                   <Button
                     onClick={() => window.location.reload()}
                     variant="outline"
-                    className="w-full flex items-center gap-2"
+                    class名称="w-full flex items-center gap-2"
                   >
-                    <IconRefresh className="h-4 w-4" />
+                    <IconRefresh class名称="h-4 w-4" />
                     Refresh Page
                   </Button>
                 </CardContent>
@@ -58,25 +58,25 @@ export default function SettingsPage() {
   if (settings.error && !settings.isUnauthorized) {
     return (
       <ProtectedRoute requireAdmin>
-        <div className="w-full h-screen flex flex-col">
+        <div class名称="w-full h-screen flex flex-col">
           <Navbar />
-          <div className="flex-1 max-w-7xl mx-auto w-full px-6 py-8">
-            <div className="flex flex-col gap-8 items-center justify-center min-h-[50vh]">
-              <Card className="max-w-md border-destructive/50 bg-destructive/10">
+          <div class名称="flex-1 max-w-7xl mx-auto w-full px-6 py-8">
+            <div class名称="flex flex-col gap-8 items-center justify-center min-h-[50vh]">
+              <Card class名称="max-w-md border-destructive/50 bg-destructive/10">
                 <CardHeader>
-                  <CardTitle className="text-destructive flex items-center gap-2">
-                    <IconAlertTriangle className="h-5 w-5" />
-                    Error Loading Settings
+                  <CardTitle class名称="text-destructive flex items-center gap-2">
+                    <IconAlertTriangle class名称="h-5 w-5" />
+                    Error Loading 设置
                   </CardTitle>
-                  <CardDescription className="text-destructive/80">{settings.error}</CardDescription>
+                  <Card描述 class名称="text-destructive/80">{settings.error}</Card描述>
                 </CardHeader>
                 <CardContent>
                   <Button
                     onClick={() => window.location.reload()}
                     variant="outline"
-                    className="w-full flex items-center gap-2"
+                    class名称="w-full flex items-center gap-2"
                   >
-                    <IconRefresh className="h-4 w-4" />
+                    <IconRefresh class名称="h-4 w-4" />
                     Try Again
                   </Button>
                 </CardContent>
@@ -91,16 +91,16 @@ export default function SettingsPage() {
 
   return (
     <ProtectedRoute requireAdmin>
-      <div className="w-full h-screen flex flex-col">
+      <div class名称="w-full h-screen flex flex-col">
         <Navbar />
-        <div className="flex-1 max-w-7xl mx-auto w-full px-6 py-8">
-          <div className="flex flex-col gap-8">
-            <SettingsHeader />
-            <SettingsForm
+        <div class名称="flex-1 max-w-7xl mx-auto w-full px-6 py-8">
+          <div class名称="flex flex-col gap-8">
+            <设置Header />
+            <设置Form
               collapsedGroups={settings.collapsedGroups}
               groupForms={settings.groupForms}
               groupedConfigs={settings.groupedConfigs}
-              onGroupSubmit={settings.onGroupSubmit}
+              onGroup提交={settings.onGroup提交}
               onToggleCollapse={settings.toggleCollapse}
             />
           </div>

@@ -4,7 +4,7 @@ import { ProtectedRoute } from "@/components/auth/protected-route";
 import { LoadingScreen } from "@/components/layout/loading-screen";
 import { Navbar } from "@/components/layout/navbar";
 import { DefaultFooter } from "@/components/ui/default-footer";
-import { PasswordForm } from "./components/password-form";
+import { 密码Form } from "./components/password-form";
 import { ProfileForm } from "./components/profile-form";
 import { ProfileHeader } from "./components/profile-header";
 import { ProfilePicture } from "./components/profile-picture";
@@ -20,25 +20,25 @@ export default function ProfilePage() {
 
   return (
     <ProtectedRoute>
-      <div className="w-full h-screen flex flex-col">
+      <div class名称="w-full h-screen flex flex-col">
         <Navbar />
-        <div className="flex-1 max-w-7xl mx-auto w-full px-6 py-8">
-          <div className="flex flex-col gap-8">
+        <div class名称="flex-1 max-w-7xl mx-auto w-full px-6 py-8">
+          <div class名称="flex flex-col gap-8">
             <ProfileHeader />
-            <div className="flex flex-col gap-8">
+            <div class名称="flex flex-col gap-8">
               <ProfilePicture
                 userData={profile.userData}
                 onImageChange={profile.handleImageChange}
-                onImageRemove={profile.handleImageRemove}
+                onImage移除={profile.handleImage移除}
               />
-              <ProfileForm form={profile.profileForm} onSubmit={profile.onProfileSubmit} />
-              <PasswordForm
+              <ProfileForm form={profile.profileForm} on提交={profile.onProfile提交} />
+              <密码Form
                 form={profile.passwordForm}
-                isConfirmPasswordVisible={profile.isConfirmPasswordVisible}
-                isNewPasswordVisible={profile.isNewPasswordVisible}
-                onSubmit={profile.onPasswordSubmit}
-                onToggleConfirmPassword={() => profile.setIsConfirmPasswordVisible(!profile.isConfirmPasswordVisible)}
-                onToggleNewPassword={() => profile.setIsNewPasswordVisible(!profile.isNewPasswordVisible)}
+                is确认密码Visible={profile.is确认密码Visible}
+                isNew密码Visible={profile.isNew密码Visible}
+                on提交={profile.on密码提交}
+                onToggle确认密码={() => profile.setIs确认密码Visible(!profile.is确认密码Visible)}
+                onToggleNew密码={() => profile.setIsNew密码Visible(!profile.isNew密码Visible)}
               />
               <TwoFactorForm />
             </div>

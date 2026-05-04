@@ -11,9 +11,9 @@ export function useTrustedDevices() {
   const t = useTranslations();
   const [isLoading, setIsLoading] = useState(true);
   const [devices, setDevices] = useState<TrustedDevice[]>([]);
-  const [isRemoveModalOpen, setIsRemoveModalOpen] = useState(false);
-  const [isRemoveAllModalOpen, setIsRemoveAllModalOpen] = useState(false);
-  const [deviceToRemove, setDeviceToRemove] = useState<TrustedDevice | null>(null);
+  const [is移除ModalOpen, setIs移除ModalOpen] = useState(false);
+  const [is移除AllModalOpen, setIs移除AllModalOpen] = useState(false);
+  const [deviceTo移除, setDeviceTo移除] = useState<TrustedDevice | null>(null);
   const [isRemoving, setIsRemoving] = useState(false);
 
   const loadDevices = useCallback(async () => {
@@ -29,40 +29,40 @@ export function useTrustedDevices() {
     }
   }, [t]);
 
-  const handleRemoveDevice = useCallback(async (device: TrustedDevice) => {
-    setDeviceToRemove(device);
-    setIsRemoveModalOpen(true);
+  const handle移除Device = useCallback(async (device: TrustedDevice) => {
+    setDeviceTo移除(device);
+    setIs移除ModalOpen(true);
   }, []);
 
-  const confirmRemoveDevice = useCallback(async () => {
-    if (!deviceToRemove) return;
+  const confirm移除Device = useCallback(async () => {
+    if (!deviceTo移除) return;
 
     try {
       setIsRemoving(true);
-      await removeTrustedDevice({ deviceId: deviceToRemove.id });
-      toast.success(t("twoFactor.trustedDevices.deviceRemoved"));
+      await removeTrustedDevice({ deviceId: deviceTo移除.id });
+      toast.success(t("twoFactor.trustedDevices.device移除d"));
       await loadDevices();
-      setIsRemoveModalOpen(false);
-      setDeviceToRemove(null);
+      setIs移除ModalOpen(false);
+      setDeviceTo移除(null);
     } catch (error) {
       toast.error(t("twoFactor.trustedDevices.removeFailed"));
       console.error("Failed to remove trusted device:", error);
     } finally {
       setIsRemoving(false);
     }
-  }, [deviceToRemove, t, loadDevices]);
+  }, [deviceTo移除, t, loadDevices]);
 
-  const handleRemoveAllDevices = useCallback(() => {
-    setIsRemoveAllModalOpen(true);
+  const handle移除AllDevices = useCallback(() => {
+    setIs移除AllModalOpen(true);
   }, []);
 
-  const confirmRemoveAllDevices = useCallback(async () => {
+  const confirm移除AllDevices = useCallback(async () => {
     try {
       setIsRemoving(true);
       await removeAllTrustedDevices();
-      toast.success(t("twoFactor.trustedDevices.allDevicesRemoved"));
+      toast.success(t("twoFactor.trustedDevices.allDevices移除d"));
       await loadDevices();
-      setIsRemoveAllModalOpen(false);
+      setIs移除AllModalOpen(false);
     } catch (error) {
       toast.error(t("twoFactor.trustedDevices.removeAllFailed"));
       console.error("Failed to remove all trusted devices:", error);
@@ -71,36 +71,36 @@ export function useTrustedDevices() {
     }
   }, [t, loadDevices]);
 
-  const formatDeviceName = useCallback(
+  const formatDevice名称 = useCallback(
     (device: TrustedDevice) => {
       const userAgent = device.userAgent;
 
-      let deviceInfo = t("twoFactor.deviceNames.unknownDevice");
+      let deviceInfo = t("twoFactor.device名称s.unknownDevice");
 
       if (!userAgent) {
         return deviceInfo;
       }
 
       if (userAgent.includes("Chrome")) {
-        deviceInfo = t("twoFactor.deviceNames.browsers.chrome");
+        deviceInfo = t("twoFactor.device名称s.browsers.chrome");
       } else if (userAgent.includes("Firefox")) {
-        deviceInfo = t("twoFactor.deviceNames.browsers.firefox");
+        deviceInfo = t("twoFactor.device名称s.browsers.firefox");
       } else if (userAgent.includes("Safari") && !userAgent.includes("Chrome")) {
-        deviceInfo = t("twoFactor.deviceNames.browsers.safari");
+        deviceInfo = t("twoFactor.device名称s.browsers.safari");
       } else if (userAgent.includes("Edge")) {
-        deviceInfo = t("twoFactor.deviceNames.browsers.edge");
+        deviceInfo = t("twoFactor.device名称s.browsers.edge");
       }
 
       if (userAgent.includes("Windows")) {
-        deviceInfo += t("twoFactor.deviceNames.platforms.windows");
+        deviceInfo += t("twoFactor.device名称s.platforms.windows");
       } else if (userAgent.includes("Mac")) {
-        deviceInfo += t("twoFactor.deviceNames.platforms.macos");
+        deviceInfo += t("twoFactor.device名称s.platforms.macos");
       } else if (userAgent.includes("Linux")) {
-        deviceInfo += t("twoFactor.deviceNames.platforms.linux");
+        deviceInfo += t("twoFactor.device名称s.platforms.linux");
       } else if (userAgent.includes("iPhone")) {
-        deviceInfo += t("twoFactor.deviceNames.platforms.iphone");
+        deviceInfo += t("twoFactor.device名称s.platforms.iphone");
       } else if (userAgent.includes("Android")) {
-        deviceInfo += t("twoFactor.deviceNames.platforms.android");
+        deviceInfo += t("twoFactor.device名称s.platforms.android");
       }
 
       return deviceInfo;
@@ -125,17 +125,17 @@ export function useTrustedDevices() {
   return {
     isLoading,
     devices,
-    isRemoveModalOpen,
-    isRemoveAllModalOpen,
-    deviceToRemove,
+    is移除ModalOpen,
+    is移除AllModalOpen,
+    deviceTo移除,
     isRemoving,
-    setIsRemoveModalOpen,
-    setIsRemoveAllModalOpen,
-    handleRemoveDevice,
-    confirmRemoveDevice,
-    handleRemoveAllDevices,
-    confirmRemoveAllDevices,
-    formatDeviceName,
+    setIs移除ModalOpen,
+    setIs移除AllModalOpen,
+    handle移除Device,
+    confirm移除Device,
+    handle移除AllDevices,
+    confirm移除AllDevices,
+    formatDevice名称,
     formatDate,
     loadDevices,
   };

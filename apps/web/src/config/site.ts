@@ -3,7 +3,7 @@ export type SiteConfig = typeof siteConfig;
 export const siteConfig = {
   navItems: [
     {
-      label: "Login",
+      label: "登录",
       href: "/login",
     },
     {
@@ -13,7 +13,7 @@ export const siteConfig = {
   ],
   navMenuItems: [
     {
-      label: "Login",
+      label: "登录",
       href: "/login",
     },
     {

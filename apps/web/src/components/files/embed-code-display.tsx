@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { IconCheck, IconCopy } from "@tabler/icons-react";
+import { IconCheck, Icon复制 } from "@tabler/icons-react";
 import { useTranslations } from "next-intl";
 
 import { Button } from "@/components/ui/button";
@@ -11,11 +11,11 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 
 interface EmbedCodeDisplayProps {
   imageUrl: string;
-  fileName: string;
+  file名称: string;
   fileId: string;
 }
 
-export function EmbedCodeDisplay({ imageUrl, fileName, fileId }: EmbedCodeDisplayProps) {
+export function EmbedCodeDisplay({ imageUrl, file名称, fileId }: EmbedCodeDisplayProps) {
   const t = useTranslations();
   const [copiedType, setCopiedType] = useState<string | null>(null);
   const [fullUrl, setFullUrl] = useState<string>("");
@@ -29,7 +29,7 @@ export function EmbedCodeDisplay({ imageUrl, fileName, fileId }: EmbedCodeDispla
   }, [fileId]);
 
   const directLink = fullUrl || imageUrl;
-  const htmlCode = `<img src="${directLink}" alt="${fileName}" />`;
+  const htmlCode = `<img src="${directLink}" alt="${file名称}" />`;
   const bbCode = `[img]${directLink}[/img]`;
 
   const copyToClipboard = async (text: string, type: string) => {
@@ -45,103 +45,103 @@ export function EmbedCodeDisplay({ imageUrl, fileName, fileId }: EmbedCodeDispla
   return (
     <Card>
       <CardContent>
-        <div className="space-y-4">
+        <div class名称="space-y-4">
           <div>
-            <Label className="text-sm font-semibold">{t("embedCode.title")}</Label>
-            <p className="text-xs text-muted-foreground mt-1">{t("embedCode.description")}</p>
+            <Label class名称="text-sm font-semibold">{t("embedCode.title")}</Label>
+            <p class名称="text-xs text-muted-foreground mt-1">{t("embedCode.description")}</p>
           </div>
 
-          <Tabs defaultValue="direct" className="w-full">
-            <TabsList className="grid w-full grid-cols-3">
-              <TabsTrigger value="direct" className="cursor-pointer">
+          <Tabs defaultValue="direct" class名称="w-full">
+            <TabsList class名称="grid w-full grid-cols-3">
+              <TabsTrigger value="direct" class名称="cursor-pointer">
                 {t("embedCode.tabs.directLink")}
               </TabsTrigger>
-              <TabsTrigger value="html" className="cursor-pointer">
+              <TabsTrigger value="html" class名称="cursor-pointer">
                 {t("embedCode.tabs.html")}
               </TabsTrigger>
-              <TabsTrigger value="bbcode" className="cursor-pointer">
+              <TabsTrigger value="bbcode" class名称="cursor-pointer">
                 {t("embedCode.tabs.bbcode")}
               </TabsTrigger>
             </TabsList>
 
-            <TabsContent value="direct" className="space-y-2">
-              <div className="flex gap-2">
+            <TabsContent value="direct" class名称="space-y-2">
+              <div class名称="flex gap-2">
                 <input
                   type="text"
                   readOnly
                   value={directLink}
-                  className="flex-1 px-3 py-2 text-sm border rounded-md bg-muted/50 font-mono"
+                  class名称="flex-1 px-3 py-2 text-sm border rounded-md bg-muted/50 font-mono"
                 />
                 <Button
                   size="default"
                   variant="outline"
                   onClick={() => copyToClipboard(directLink, "direct")}
-                  className="shrink-0 h-full"
+                  class名称="shrink-0 h-full"
                 >
                   {copiedType === "direct" ? (
                     <>
-                      <IconCheck className="h-4 w-4 mr-1" />
+                      <IconCheck class名称="h-4 w-4 mr-1" />
                       {t("common.copied")}
                     </>
                   ) : (
                     <>
-                      <IconCopy className="h-4 w-4 mr-1" />
+                      <Icon复制 class名称="h-4 w-4 mr-1" />
                       {t("common.copy")}
                     </>
                   )}
                 </Button>
               </div>
-              <p className="text-xs text-muted-foreground">{t("embedCode.directLinkDescription")}</p>
+              <p class名称="text-xs text-muted-foreground">{t("embedCode.directLink描述")}</p>
             </TabsContent>
 
-            <TabsContent value="html" className="space-y-2">
-              <div className="flex gap-2">
+            <TabsContent value="html" class名称="space-y-2">
+              <div class名称="flex gap-2">
                 <input
                   type="text"
                   readOnly
                   value={htmlCode}
-                  className="flex-1 px-3 py-2 text-sm border rounded-md bg-muted/50 font-mono"
+                  class名称="flex-1 px-3 py-2 text-sm border rounded-md bg-muted/50 font-mono"
                 />
-                <Button variant="outline" onClick={() => copyToClipboard(htmlCode, "html")} className="shrink-0 h-full">
+                <Button variant="outline" onClick={() => copyToClipboard(htmlCode, "html")} class名称="shrink-0 h-full">
                   {copiedType === "html" ? (
                     <>
-                      <IconCheck className="h-4 w-4 mr-1" />
+                      <IconCheck class名称="h-4 w-4 mr-1" />
                       {t("common.copied")}
                     </>
                   ) : (
                     <>
-                      <IconCopy className="h-4 w-4 mr-1" />
+                      <Icon复制 class名称="h-4 w-4 mr-1" />
                       {t("common.copy")}
                     </>
                   )}
                 </Button>
               </div>
-              <p className="text-xs text-muted-foreground">{t("embedCode.htmlDescription")}</p>
+              <p class名称="text-xs text-muted-foreground">{t("embedCode.html描述")}</p>
             </TabsContent>
 
-            <TabsContent value="bbcode" className="space-y-2">
-              <div className="flex gap-2">
+            <TabsContent value="bbcode" class名称="space-y-2">
+              <div class名称="flex gap-2">
                 <input
                   type="text"
                   readOnly
                   value={bbCode}
-                  className="flex-1 px-3 py-2 text-sm border rounded-md bg-muted/50 font-mono"
+                  class名称="flex-1 px-3 py-2 text-sm border rounded-md bg-muted/50 font-mono"
                 />
-                <Button variant="outline" onClick={() => copyToClipboard(bbCode, "bbcode")} className="shrink-0 h-full">
+                <Button variant="outline" onClick={() => copyToClipboard(bbCode, "bbcode")} class名称="shrink-0 h-full">
                   {copiedType === "bbcode" ? (
                     <>
-                      <IconCheck className="h-4 w-4 mr-1" />
+                      <IconCheck class名称="h-4 w-4 mr-1" />
                       {t("common.copied")}
                     </>
                   ) : (
                     <>
-                      <IconCopy className="h-4 w-4 mr-1" />
+                      <Icon复制 class名称="h-4 w-4 mr-1" />
                       {t("common.copy")}
                     </>
                   )}
                 </Button>
               </div>
-              <p className="text-xs text-muted-foreground">{t("embedCode.bbcodeDescription")}</p>
+              <p class名称="text-xs text-muted-foreground">{t("embedCode.bbcode描述")}</p>
             </TabsContent>
           </Tabs>
         </div>

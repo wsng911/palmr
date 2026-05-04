@@ -9,30 +9,30 @@ import { useForm } from "react-hook-form";
 import { toast } from "sonner";
 import { z } from "zod";
 
-import { getAuthConfig, requestPasswordReset } from "@/http/endpoints";
+import { getAuthConfig, request密码Reset } from "@/http/endpoints";
 
-export type ForgotPasswordFormData = {
+export type Forgot密码FormData = {
   email: string;
 };
 
-export function useForgotPassword() {
+export function useForgot密码() {
   const t = useTranslations();
   const router = useRouter();
-  const [passwordAuthEnabled, setPasswordAuthEnabled] = useState(true);
+  const [passwordAuthEnabled, set密码AuthEnabled] = useState(true);
   const [authConfigLoading, setAuthConfigLoading] = useState(true);
 
-  const forgotPasswordSchema = z.object({
-    email: z.string().email(t("validation.invalidEmail")),
+  const forgot密码Schema = z.object({
+    email: z.string().email(t("validation.invalid邮箱")),
   });
 
   useEffect(() => {
     const fetchAuthConfig = async () => {
       try {
         const response = await getAuthConfig();
-        setPasswordAuthEnabled((response as any).data.passwordAuthEnabled);
+        set密码AuthEnabled((response as any).data.passwordAuthEnabled);
       } catch (error) {
         console.error("Failed to fetch auth config:", error);
-        setPasswordAuthEnabled(true);
+        set密码AuthEnabled(true);
       } finally {
         setAuthConfigLoading(false);
       }
@@ -41,22 +41,22 @@ export function useForgotPassword() {
     fetchAuthConfig();
   }, []);
 
-  const form = useForm<ForgotPasswordFormData>({
-    resolver: zodResolver(forgotPasswordSchema),
+  const form = useForm<Forgot密码FormData>({
+    resolver: zodResolver(forgot密码Schema),
   });
 
-  const onSubmit = async (data: ForgotPasswordFormData) => {
+  const on提交 = async (data: Forgot密码FormData) => {
     if (!passwordAuthEnabled) {
       toast.error(t("errors.passwordAuthDisabled"));
       return;
     }
 
     try {
-      await requestPasswordReset({
+      await request密码Reset({
         email: data.email,
         origin: window.location.origin,
       });
-      toast.success(t("forgotPassword.resetInstructions"));
+      toast.success(t("forgot密码.resetInstructions"));
       router.push("/login");
     } catch (err) {
       if (axios.isAxiosError(err) && err.response?.data?.message) {
@@ -69,7 +69,7 @@ export function useForgotPassword() {
 
   return {
     form,
-    onSubmit,
+    on提交,
     passwordAuthEnabled,
     authConfigLoading,
   };

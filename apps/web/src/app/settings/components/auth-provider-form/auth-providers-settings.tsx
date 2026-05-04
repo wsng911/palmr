@@ -1,25 +1,25 @@
 "use client";
 
 import React, { useState } from "react";
-import { IconChevronDown, IconChevronUp, IconSettings } from "@tabler/icons-react";
+import { IconChevronDown, IconChevronUp, Icon设置 } from "@tabler/icons-react";
 import { useTranslations } from "next-intl";
 
 import { Badge } from "@/components/ui/badge";
 import { Card, CardContent, CardHeader } from "@/components/ui/card";
 import { Checkbox } from "@/components/ui/checkbox";
-import { renderIconByName } from "@/components/ui/icon-picker";
+import { renderIconBy名称 } from "@/components/ui/icon-picker";
 import { Label } from "@/components/ui/label";
 import { Separator } from "@/components/ui/separator";
 import { useAuthProviders } from "../../hooks/use-auth-providers";
-import { AddProviderForm } from "./add-provider-form";
-import { AuthProviderDeleteModal } from "./auth-provider-delete-modal";
+import { 添加ProviderForm } from "./add-provider-form";
+import { AuthProvider删除Modal } from "./auth-provider-delete-modal";
 import { ProviderList } from "./provider-list";
 
-export function AuthProvidersSettings() {
+export function AuthProviders设置() {
   const t = useTranslations();
 
   const [isCollapsed, setIsCollapsed] = useState(true);
-  const [showAddForm, setShowAddForm] = useState(false);
+  const [show添加Form, setShow添加Form] = useState(false);
 
   const {
     providers,
@@ -28,7 +28,7 @@ export function AuthProvidersSettings() {
     editingProvider,
     editingFormData,
     hideDisabledProviders,
-    providerToDelete,
+    providerTo删除,
     isDeleting,
     enabledCount,
     filteredProviders,
@@ -38,42 +38,42 @@ export function AuthProvidersSettings() {
     deleteProvider,
     handleDragEnd,
     handleHideDisabledProvidersChange,
-    handleEditProvider,
-    handleDeleteProvider,
-    handleCancelEdit,
-    setEditingFormData,
-    setProviderToDelete,
+    handle编辑Provider,
+    handle删除Provider,
+    handle取消编辑,
+    set编辑ingFormData,
+    setProviderTo删除,
   } = useAuthProviders();
 
   const getProviderIcon = (provider: any) => {
-    const iconName = provider.icon || "FaCog";
-    return renderIconByName(iconName, "w-5 h-5");
+    const icon名称 = provider.icon || "FaCog";
+    return renderIconBy名称(icon名称, "w-5 h-5");
   };
 
-  const handleToggleAddForm = () => {
-    setShowAddForm(!showAddForm);
+  const handleToggle添加Form = () => {
+    setShow添加Form(!show添加Form);
   };
 
-  const handleConfirmDelete = async () => {
-    if (providerToDelete) {
-      await deleteProvider(providerToDelete.id);
+  const handle确认删除 = async () => {
+    if (providerTo删除) {
+      await deleteProvider(providerTo删除.id);
     }
   };
 
   return (
-    <Card className="p-6 gap-0">
+    <Card class名称="p-6 gap-0">
       <CardHeader
-        className="flex flex-row items-center justify-between cursor-pointer p-0"
+        class名称="flex flex-row items-center justify-between cursor-pointer p-0"
         onClick={() => setIsCollapsed(!isCollapsed)}
       >
-        <div className="flex flex-row items-center gap-8">
-          <IconSettings className="text-xl text-muted-foreground" />
-          <div className="flex flex-col gap-1">
-            <h2 className="text-xl font-semibold">{t("authProviders.title")}</h2>
-            <p className="text-sm text-muted-foreground">
+        <div class名称="flex flex-row items-center gap-8">
+          <Icon设置 class名称="text-xl text-muted-foreground" />
+          <div class名称="flex flex-col gap-1">
+            <h2 class名称="text-xl font-semibold">{t("authProviders.title")}</h2>
+            <p class名称="text-sm text-muted-foreground">
               {t("authProviders.description")}
               {enabledCount > 0 && (
-                <Badge variant="secondary" className="ml-2">
+                <Badge variant="secondary" class名称="ml-2">
                   {t("authProviders.enabledCount", { count: enabledCount })}
                 </Badge>
               )}
@@ -81,45 +81,45 @@ export function AuthProvidersSettings() {
           </div>
         </div>
         {isCollapsed ? (
-          <IconChevronDown className="text-muted-foreground" />
+          <IconChevronDown class名称="text-muted-foreground" />
         ) : (
-          <IconChevronUp className="text-muted-foreground" />
+          <IconChevronUp class名称="text-muted-foreground" />
         )}
       </CardHeader>
 
-      <CardContent className={`${isCollapsed ? "hidden" : "block"} px-0`}>
-        <Separator className="my-6" />
+      <CardContent class名称={`${isCollapsed ? "hidden" : "block"} px-0`}>
+        <Separator class名称="my-6" />
 
         {loading ? (
-          <div className="flex items-center justify-center py-8">
-            <IconSettings className="h-6 w-6 animate-spin" />
+          <div class名称="flex items-center justify-center py-8">
+            <Icon设置 class名称="h-6 w-6 animate-spin" />
             {t("authProviders.loadingProviders")}
           </div>
         ) : (
-          <div className="space-y-4">
-            <div className={showAddForm ? "space-y-4" : "flex justify-between items-center"}>
-              <div className="text-sm text-muted-foreground">
+          <div class名称="space-y-4">
+            <div class名称={show添加Form ? "space-y-4" : "flex justify-between items-center"}>
+              <div class名称="text-sm text-muted-foreground">
                 {hideDisabledProviders
                   ? t("authProviders.enabledOfTotal", { enabled: filteredProviders.length, total: providers.length })
                   : t("authProviders.providersConfigured", { count: providers.length })}
               </div>
 
-              <AddProviderForm
-                showAddForm={showAddForm}
-                onToggleForm={handleToggleAddForm}
-                onAddProvider={addProvider}
+              <添加ProviderForm
+                show添加Form={show添加Form}
+                onToggleForm={handleToggle添加Form}
+                on添加Provider={addProvider}
                 saving={saving === "new"}
               />
             </div>
 
             {providers.length > 0 && (
-              <div className="flex items-center space-x-2 py-2">
+              <div class名称="flex items-center space-x-2 py-2">
                 <Checkbox
                   id="hideDisabledProviders"
                   checked={hideDisabledProviders}
                   onCheckedChange={handleHideDisabledProvidersChange}
                 />
-                <Label htmlFor="hideDisabledProviders" className="text-sm cursor-pointer">
+                <Label htmlFor="hideDisabledProviders" class名称="text-sm cursor-pointer">
                   {t("authProviders.hideDisabledProviders")}
                 </Label>
               </div>
@@ -131,24 +131,24 @@ export function AuthProvidersSettings() {
               hideDisabledProviders={hideDisabledProviders}
               onDragEnd={handleDragEnd}
               onUpdateProvider={updateProvider}
-              onEditProvider={handleEditProvider}
-              onDeleteProvider={handleDeleteProvider}
+              on编辑Provider={handle编辑Provider}
+              on删除Provider={handle删除Provider}
               saving={saving}
               getIcon={getProviderIcon}
               editingProvider={editingProvider}
               editProvider={editProvider}
-              onCancelEdit={handleCancelEdit}
+              on取消编辑={handle取消编辑}
               editingFormData={editingFormData}
-              setEditingFormData={setEditingFormData}
+              set编辑ingFormData={set编辑ingFormData}
             />
           </div>
         )}
 
-        <AuthProviderDeleteModal
-          provider={providerToDelete}
-          isOpen={!!providerToDelete}
-          onConfirm={handleConfirmDelete}
-          onClose={() => setProviderToDelete(null)}
+        <AuthProvider删除Modal
+          provider={providerTo删除}
+          isOpen={!!providerTo删除}
+          on确认={handle确认删除}
+          on关闭={() => setProviderTo删除(null)}
           isDeleting={isDeleting}
         />
       </CardContent>

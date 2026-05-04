@@ -26,24 +26,24 @@ export function HomeHeader({ title }: HomeHeaderProps) {
   const t = useTranslations();
 
   return (
-    <motion.div {...fadeInUpAnimation} className="inline-block max-w-xl text-center justify-center">
-      <div className="flex flex-col gap-8">
+    <motion.div {...fadeInUpAnimation} class名称="inline-block max-w-xl text-center justify-center">
+      <div class名称="flex flex-col gap-8">
         <motion.span
           {...titleAnimation}
-          className="text-4xl lg:text-6xl font-extrabold tracking-tight flex mx-auto items-end gap-3"
+          class名称="text-4xl lg:text-6xl font-extrabold tracking-tight flex mx-auto items-end gap-3"
         >
-          <Palmtree className="h-18 w-18" /> {title}
+          <Palmtree class名称="h-18 w-18" /> {title}
         </motion.span>
-        <div className="flex flex-col gap-2">
+        <div class名称="flex flex-col gap-2">
           <motion.span
             {...slideInAnimation(0.2, -1)}
-            className="text-4xl lg:text-5xl font-semibold tracking-tight text-primary"
+            class名称="text-4xl lg:text-5xl font-semibold tracking-tight text-primary"
           >
             {t("home.header.fileSharing")}
           </motion.span>
           <motion.span
             {...slideInAnimation(0.4, 1)}
-            className="text-[2.3rem] lg:text-5xl leading-9 font-semibold tracking-tight"
+            class名称="text-[2.3rem] lg:text-5xl leading-9 font-semibold tracking-tight"
           >
             {t("home.header.tagline")}
           </motion.span>

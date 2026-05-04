@@ -3,14 +3,14 @@ import type { AxiosRequestConfig } from "axios";
 import apiInstance from "@/config/api";
 import type {
   CheckHealthResult,
-  CheckUploadAllowedParams,
-  CheckUploadAllowedResult,
+  Check上传AllowedParams,
+  Check上传AllowedResult,
   GetAppInfoResult,
   GetDiskSpaceResult,
   GetSystemInfoResult,
-  RemoveLogoResult,
-  UploadLogoBody,
-  UploadLogoResult,
+  移除LogoResult,
+  上传LogoBody,
+  上传LogoResult,
 } from "./types";
 
 /**
@@ -30,11 +30,11 @@ export const getSystemInfo = <TData = GetSystemInfoResult>(options?: AxiosReques
 };
 
 /**
- * Upload a new app logo (admin only)
- * @summary Upload app logo
+ * 上传 a new app logo (admin only)
+ * @summary 上传 app logo
  */
-export const uploadLogo = <TData = UploadLogoResult>(
-  uploadLogoBody: UploadLogoBody,
+export const uploadLogo = <TData = 上传LogoResult>(
+  uploadLogoBody: 上传LogoBody,
   options?: AxiosRequestConfig
 ): Promise<TData> => {
   const formData = new FormData();
@@ -53,10 +53,10 @@ export const uploadLogo = <TData = UploadLogoResult>(
 };
 
 /**
- * Remove the current app logo (admin only)
- * @summary Remove app logo
+ * 移除 the current app logo (admin only)
+ * @summary 移除 app logo
  */
-export const removeLogo = <TData = RemoveLogoResult>(options?: AxiosRequestConfig): Promise<TData> => {
+export const removeLogo = <TData = 移除LogoResult>(options?: AxiosRequestConfig): Promise<TData> => {
   return apiInstance.delete(`/api/app/remove-logo`, options);
 };
 
@@ -80,8 +80,8 @@ export const getDiskSpace = <TData = GetDiskSpaceResult>(options?: AxiosRequestC
  * Check if file upload is allowed based on available space (fileSize in bytes)
  * @summary Check if file upload is allowed
  */
-export const checkUploadAllowed = <TData = CheckUploadAllowedResult>(
-  params: CheckUploadAllowedParams,
+export const check上传Allowed = <TData = Check上传AllowedResult>(
+  params: Check上传AllowedParams,
   options?: AxiosRequestConfig
 ): Promise<TData> => {
   return apiInstance.get(`/api/app/check-upload`, {

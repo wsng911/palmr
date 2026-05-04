@@ -122,27 +122,27 @@ export function CustomAudioPlayer({ src }: CustomAudioPlayerProps) {
   const VolumeIcon = volume === 0 ? IconVolumeOff : volume < 0.5 ? IconVolume3 : IconVolume;
 
   return (
-    <div className="flex flex-col gap-2 w-full">
+    <div class名称="flex flex-col gap-2 w-full">
       <audio ref={audioRef} src={src} preload="metadata" />
 
       <WaveformVisualizer progress={progress} onSeek={handleSeek} audioData={audioData} isLoading={isLoading} />
 
-      <div className="flex items-center gap-4">
-        <Button variant="outline" size="icon" onClick={togglePlayPause} disabled={isLoading} className="h-8 w-8">
-          {isPlaying ? <IconPlayerPause className="h-4 w-4" /> : <IconPlayerPlay className="h-4 w-4" />}
+      <div class名称="flex items-center gap-4">
+        <Button variant="outline" size="icon" onClick={togglePlayPause} disabled={isLoading} class名称="h-8 w-8">
+          {isPlaying ? <IconPlayerPause class名称="h-4 w-4" /> : <IconPlayerPlay class名称="h-4 w-4" />}
         </Button>
 
-        <div className="text-sm text-muted-foreground space-x-1">
+        <div class名称="text-sm text-muted-foreground space-x-1">
           <span>{formatTime(currentTime)}</span>
           <span>/</span>
           <span>{formatTime(duration)}</span>
         </div>
 
-        <div className="flex items-center gap-2 ml-auto">
-          <Button variant="outline" size="icon" onClick={toggleMute} className="h-8 w-8">
-            <VolumeIcon className="h-4 w-4" />
+        <div class名称="flex items-center gap-2 ml-auto">
+          <Button variant="outline" size="icon" onClick={toggleMute} class名称="h-8 w-8">
+            <VolumeIcon class名称="h-4 w-4" />
           </Button>
-          <Slider value={[volume]} max={1} step={0.01} onValueChange={handleVolumeChange} className="w-24" />
+          <Slider value={[volume]} max={1} step={0.01} onValueChange={handleVolumeChange} class名称="w-24" />
         </div>
       </div>
     </div>

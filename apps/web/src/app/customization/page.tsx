@@ -5,7 +5,7 @@ import { useTranslations } from "next-intl";
 
 import { ProtectedRoute } from "@/components/auth/protected-route";
 import { FileManagerLayout } from "@/components/layout/file-manager-layout";
-import { BackgroundPickerForm } from "./components/background-picker-form";
+import { 返回groundPickerForm } from "./components/background-picker-form";
 import { ColorPickerForm } from "./components/color-picker-form";
 import { FontPickerForm } from "./components/font-picker-form";
 import { RadiusPickerForm } from "./components/radius-picker-form";
@@ -21,12 +21,12 @@ export default function CustomizationPage() {
         icon={<IconPalette size={20} />}
         title={t("customization.pageTitle")}
       >
-        <div className="flex flex-col gap-6">
+        <div class名称="flex flex-col gap-6">
           <ThemePickerForm />
           <ColorPickerForm />
           <FontPickerForm />
           <RadiusPickerForm />
-          <BackgroundPickerForm />
+          <返回groundPickerForm />
         </div>
       </FileManagerLayout>
     </ProtectedRoute>

@@ -2,15 +2,15 @@ import { UseFormReturn } from "react-hook-form";
 
 export type ValidGroup = "security" | "email" | "general" | "storage";
 
-export interface SettingsFormProps {
+export interface 设置FormProps {
   groupedConfigs: Record<string, Config[]>;
   collapsedGroups: Record<string, boolean>;
   groupForms: Record<ValidGroup, UseFormReturn<any>>;
-  onGroupSubmit: (group: ValidGroup, data: any) => Promise<void>;
+  onGroup提交: (group: ValidGroup, data: any) => Promise<void>;
   onToggleCollapse: (group: ValidGroup) => void;
 }
 
-export interface SettingsGroupProps {
+export interface 设置GroupProps {
   group: string;
   configs: Config[];
   form: UseFormReturn<{
@@ -18,7 +18,7 @@ export interface SettingsGroupProps {
   }>;
   isCollapsed: boolean;
   onToggleCollapse: () => void;
-  onSubmit: (data: any) => Promise<void>;
+  on提交: (data: any) => Promise<void>;
 }
 
 export interface ConfigInputProps {

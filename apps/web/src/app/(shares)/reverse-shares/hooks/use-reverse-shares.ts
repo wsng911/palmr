@@ -5,113 +5,113 @@ import { useTranslations } from "next-intl";
 import { toast } from "sonner";
 
 import {
-  createReverseShare,
-  createReverseShareAlias,
-  deleteReverseShare,
-  listUserReverseShares,
-  updateReverseShare,
-  updateReverseSharePassword,
+  createReverse分享,
+  createReverse分享Alias,
+  deleteReverse分享,
+  listUserReverse分享s,
+  updateReverse分享,
+  updateReverse分享密码,
 } from "@/http/endpoints";
 import type {
-  CreateReverseShareBody,
-  ListUserReverseSharesResult,
-  UpdateReverseShareBody,
+  创建Reverse分享Body,
+  ListUserReverse分享sResult,
+  UpdateReverse分享Body,
 } from "@/http/endpoints/reverse-shares/types";
 
-export type ReverseShare = ListUserReverseSharesResult["data"]["reverseShares"][0];
+export type Reverse分享 = ListUserReverse分享sResult["data"]["reverse分享s"][0];
 
-export function useReverseShares() {
+export function useReverse分享s() {
   const t = useTranslations();
-  const [reverseShares, setReverseShares] = useState<ReverseShare[]>([]);
+  const [reverse分享s, setReverse分享s] = useState<Reverse分享[]>([]);
   const [isLoading, setIsLoading] = useState(true);
-  const [searchQuery, setSearchQuery] = useState("");
-  const [reverseShareToViewDetails, setReverseShareToViewDetails] = useState<ReverseShare | null>(null);
-  const [reverseShareToGenerateLink, setReverseShareToGenerateLink] = useState<ReverseShare | null>(null);
-  const [reverseShareToDelete, setReverseShareToDelete] = useState<ReverseShare | null>(null);
-  const [reverseShareToEdit, setReverseShareToEdit] = useState<ReverseShare | null>(null);
-  const [reverseShareToViewFiles, setReverseShareToViewFiles] = useState<ReverseShare | null>(null);
-  const [reverseShareToViewQrCode, setReverseShareToViewQrCode] = useState<ReverseShare | null>(null);
+  const [searchQuery, set搜索Query] = useState("");
+  const [reverse分享ToViewDetails, setReverse分享ToViewDetails] = useState<Reverse分享 | null>(null);
+  const [reverse分享ToGenerateLink, setReverse分享ToGenerateLink] = useState<Reverse分享 | null>(null);
+  const [reverse分享To删除, setReverse分享To删除] = useState<Reverse分享 | null>(null);
+  const [reverse分享To编辑, setReverse分享To编辑] = useState<Reverse分享 | null>(null);
+  const [reverse分享ToViewFiles, setReverse分享ToViewFiles] = useState<Reverse分享 | null>(null);
+  const [reverse分享ToViewQrCode, setReverse分享ToViewQrCode] = useState<Reverse分享 | null>(null);
   const [isDeleting, setIsDeleting] = useState(false);
-  const [isCreateModalOpen, setIsCreateModalOpen] = useState(false);
+  const [is创建ModalOpen, setIs创建ModalOpen] = useState(false);
   const [isCreating, setIsCreating] = useState(false);
   const [isUpdating, setIsUpdating] = useState(false);
 
-  const loadReverseShares = useCallback(async () => {
+  const loadReverse分享s = useCallback(async () => {
     try {
-      const response = await listUserReverseShares();
-      const allReverseShares = response.data.reverseShares || [];
-      const sortedReverseShares = [...allReverseShares].sort(
+      const response = await listUserReverse分享s();
+      const allReverse分享s = response.data.reverse分享s || [];
+      const sortedReverse分享s = [...allReverse分享s].sort(
         (a, b) => new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime()
       );
 
-      setReverseShares(sortedReverseShares);
+      setReverse分享s(sortedReverse分享s);
     } catch {
-      toast.error(t("reverseShares.errors.loadFailed"));
+      toast.error(t("reverse分享s.errors.loadFailed"));
     } finally {
       setIsLoading(false);
     }
   }, [t]);
 
-  const refreshReverseShare = async (id: string) => {
+  const refreshReverse分享 = async (id: string) => {
     try {
-      const response = await listUserReverseShares();
-      const allReverseShares = response.data.reverseShares || [];
-      const sortedReverseShares = [...allReverseShares].sort(
+      const response = await listUserReverse分享s();
+      const allReverse分享s = response.data.reverse分享s || [];
+      const sortedReverse分享s = [...allReverse分享s].sort(
         (a, b) => new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime()
       );
 
-      setReverseShares(sortedReverseShares);
+      setReverse分享s(sortedReverse分享s);
 
-      const updatedReverseShare = allReverseShares.find((rs) => rs.id === id);
-      if (updatedReverseShare) {
-        if (reverseShareToViewFiles && reverseShareToViewFiles.id === id) {
-          setReverseShareToViewFiles(updatedReverseShare as ReverseShare);
+      const updatedReverse分享 = allReverse分享s.find((rs) => rs.id === id);
+      if (updatedReverse分享) {
+        if (reverse分享ToViewFiles && reverse分享ToViewFiles.id === id) {
+          setReverse分享ToViewFiles(updatedReverse分享 as Reverse分享);
         }
-        if (reverseShareToViewDetails && reverseShareToViewDetails.id === id) {
-          setReverseShareToViewDetails(updatedReverseShare as ReverseShare);
+        if (reverse分享ToViewDetails && reverse分享ToViewDetails.id === id) {
+          setReverse分享ToViewDetails(updatedReverse分享 as Reverse分享);
         }
       }
     } catch {
-      toast.error(t("reverseShares.errors.loadFailed"));
+      toast.error(t("reverse分享s.errors.loadFailed"));
     }
   };
 
-  const handleCreateReverseShare = async (data: CreateReverseShareBody) => {
+  const handle创建Reverse分享 = async (data: 创建Reverse分享Body) => {
     setIsCreating(true);
     try {
-      const response = await createReverseShare(data);
-      const newReverseShare = response.data.reverseShare;
+      const response = await createReverse分享(data);
+      const newReverse分享 = response.data.reverse分享;
 
-      setReverseShares((prev) => [newReverseShare as ReverseShare, ...prev]);
+      setReverse分享s((prev) => [newReverse分享 as Reverse分享, ...prev]);
 
-      toast.success(t("reverseShares.messages.createSuccess"));
-      setIsCreateModalOpen(false);
+      toast.success(t("reverse分享s.messages.createSuccess"));
+      setIs创建ModalOpen(false);
 
-      setReverseShareToGenerateLink(newReverseShare as ReverseShare);
+      setReverse分享ToGenerateLink(newReverse分享 as Reverse分享);
 
-      return newReverseShare;
+      return newReverse分享;
     } catch {
-      toast.error(t("reverseShares.errors.createFailed"));
+      toast.error(t("reverse分享s.errors.createFailed"));
     } finally {
       setIsCreating(false);
     }
   };
 
-  const handleCreateAlias = async (reverseShareId: string, alias: string) => {
+  const handle创建Alias = async (reverse分享Id: string, alias: string) => {
     try {
-      await createReverseShareAlias(reverseShareId, { alias });
+      await createReverse分享Alias(reverse分享Id, { alias });
 
       const newAlias = {
         id: "",
         alias,
-        reverseShareId,
+        reverse分享Id,
         createdAt: new Date().toISOString(),
         updatedAt: new Date().toISOString(),
       };
 
-      setReverseShares((prev) =>
+      setReverse分享s((prev) =>
         prev.map((rs) =>
-          rs.id === reverseShareId
+          rs.id === reverse分享Id
             ? {
                 ...rs,
                 alias: newAlias,
@@ -120,187 +120,187 @@ export function useReverseShares() {
         )
       );
 
-      if (reverseShareToViewDetails && reverseShareToViewDetails.id === reverseShareId) {
-        setReverseShareToViewDetails({
-          ...reverseShareToViewDetails,
+      if (reverse分享ToViewDetails && reverse分享ToViewDetails.id === reverse分享Id) {
+        setReverse分享ToViewDetails({
+          ...reverse分享ToViewDetails,
           alias: newAlias,
         });
       }
 
-      toast.success(t("reverseShares.messages.aliasCreated"));
+      toast.success(t("reverse分享s.messages.alias创建d"));
     } catch {
-      toast.error(t("reverseShares.errors.aliasCreateFailed"));
+      toast.error(t("reverse分享s.errors.alias创建Failed"));
     }
   };
 
-  const handleDeleteReverseShare = async (reverseShare: ReverseShare) => {
+  const handle删除Reverse分享 = async (reverse分享: Reverse分享) => {
     setIsDeleting(true);
     try {
-      await deleteReverseShare(reverseShare.id);
+      await deleteReverse分享(reverse分享.id);
 
-      setReverseShares((prev) => prev.filter((rs) => rs.id !== reverseShare.id));
+      setReverse分享s((prev) => prev.filter((rs) => rs.id !== reverse分享.id));
 
-      toast.success(t("reverseShares.messages.deleteSuccess"));
-      setReverseShareToDelete(null);
+      toast.success(t("reverse分享s.messages.deleteSuccess"));
+      setReverse分享To删除(null);
     } catch {
-      toast.error(t("reverseShares.errors.deleteFailed"));
+      toast.error(t("reverse分享s.errors.deleteFailed"));
     } finally {
       setIsDeleting(false);
     }
   };
 
-  const handleUpdateReverseShare = async (data: UpdateReverseShareBody) => {
+  const handleUpdateReverse分享 = async (data: UpdateReverse分享Body) => {
     setIsUpdating(true);
     try {
-      const response = await updateReverseShare(data);
-      const updatedReverseShare = response.data.reverseShare;
+      const response = await updateReverse分享(data);
+      const updatedReverse分享 = response.data.reverse分享;
 
-      setReverseShares((prev) =>
-        prev.map((rs) => (rs.id === data.id ? ({ ...rs, ...updatedReverseShare } as ReverseShare) : rs))
+      setReverse分享s((prev) =>
+        prev.map((rs) => (rs.id === data.id ? ({ ...rs, ...updatedReverse分享 } as Reverse分享) : rs))
       );
 
-      toast.success(t("reverseShares.messages.updateSuccess"));
-      setReverseShareToEdit(null);
+      toast.success(t("reverse分享s.messages.updateSuccess"));
+      setReverse分享To编辑(null);
 
-      return updatedReverseShare;
+      return updatedReverse分享;
     } catch {
-      toast.error(t("reverseShares.errors.updateFailed"));
+      toast.error(t("reverse分享s.errors.updateFailed"));
     } finally {
       setIsUpdating(false);
     }
   };
 
-  const handleUpdatePassword = async (id: string, data: { hasPassword: boolean; password?: string }) => {
+  const handleUpdate密码 = async (id: string, data: { has密码: boolean; password?: string }) => {
     try {
-      const payload = { password: data.hasPassword ? data.password! : null };
-      const response = await updateReverseSharePassword(id, payload);
-      const updatedReverseShare = response.data.reverseShare;
+      const payload = { password: data.has密码 ? data.password! : null };
+      const response = await updateReverse分享密码(id, payload);
+      const updatedReverse分享 = response.data.reverse分享;
 
-      setReverseShares((prev) =>
-        prev.map((rs) => (rs.id === id ? ({ ...rs, ...updatedReverseShare } as ReverseShare) : rs))
+      setReverse分享s((prev) =>
+        prev.map((rs) => (rs.id === id ? ({ ...rs, ...updatedReverse分享 } as Reverse分享) : rs))
       );
 
-      if (reverseShareToViewDetails && reverseShareToViewDetails.id === id) {
-        setReverseShareToViewDetails({ ...reverseShareToViewDetails, ...updatedReverseShare } as ReverseShare);
+      if (reverse分享ToViewDetails && reverse分享ToViewDetails.id === id) {
+        setReverse分享ToViewDetails({ ...reverse分享ToViewDetails, ...updatedReverse分享 } as Reverse分享);
       }
 
-      return updatedReverseShare;
+      return updatedReverse分享;
     } catch {
-      toast.error(t("reverseShares.errors.updateFailed"));
+      toast.error(t("reverse分享s.errors.updateFailed"));
     }
   };
 
-  const handleUpdateReverseShareData = async (id: string, data: any) => {
+  const handleUpdateReverse分享Data = async (id: string, data: any) => {
     try {
-      const payload: UpdateReverseShareBody = { id, ...data };
-      const response = await updateReverseShare(payload);
-      const updatedReverseShare = response.data.reverseShare;
+      const payload: UpdateReverse分享Body = { id, ...data };
+      const response = await updateReverse分享(payload);
+      const updatedReverse分享 = response.data.reverse分享;
 
-      setReverseShares((prev) =>
-        prev.map((rs) => (rs.id === id ? ({ ...rs, ...updatedReverseShare } as ReverseShare) : rs))
+      setReverse分享s((prev) =>
+        prev.map((rs) => (rs.id === id ? ({ ...rs, ...updatedReverse分享 } as Reverse分享) : rs))
       );
 
-      if (reverseShareToViewDetails && reverseShareToViewDetails.id === id) {
-        setReverseShareToViewDetails({ ...reverseShareToViewDetails, ...updatedReverseShare } as ReverseShare);
+      if (reverse分享ToViewDetails && reverse分享ToViewDetails.id === id) {
+        setReverse分享ToViewDetails({ ...reverse分享ToViewDetails, ...updatedReverse分享 } as Reverse分享);
       }
 
-      toast.success(t("reverseShares.messages.updateSuccess"));
-      return updatedReverseShare;
+      toast.success(t("reverse分享s.messages.updateSuccess"));
+      return updatedReverse分享;
     } catch {
-      toast.error(t("reverseShares.errors.updateFailed"));
+      toast.error(t("reverse分享s.errors.updateFailed"));
     }
   };
 
   const handleToggleActive = async (id: string, isActive: boolean) => {
     try {
-      const payload: UpdateReverseShareBody = { id, isActive };
-      const response = await updateReverseShare(payload);
-      const updatedReverseShare = response.data.reverseShare;
+      const payload: UpdateReverse分享Body = { id, isActive };
+      const response = await updateReverse分享(payload);
+      const updatedReverse分享 = response.data.reverse分享;
 
-      setReverseShares((prev) =>
-        prev.map((rs) => (rs.id === id ? ({ ...rs, ...updatedReverseShare } as ReverseShare) : rs))
+      setReverse分享s((prev) =>
+        prev.map((rs) => (rs.id === id ? ({ ...rs, ...updatedReverse分享 } as Reverse分享) : rs))
       );
 
-      if (reverseShareToViewDetails && reverseShareToViewDetails.id === id) {
-        setReverseShareToViewDetails({ ...reverseShareToViewDetails, ...updatedReverseShare } as ReverseShare);
+      if (reverse分享ToViewDetails && reverse分享ToViewDetails.id === id) {
+        setReverse分享ToViewDetails({ ...reverse分享ToViewDetails, ...updatedReverse分享 } as Reverse分享);
       }
 
       toast.success(
-        isActive ? t("reverseShares.messages.activateSuccess") : t("reverseShares.messages.deactivateSuccess")
+        isActive ? t("reverse分享s.messages.activateSuccess") : t("reverse分享s.messages.deactivateSuccess")
       );
-      return updatedReverseShare;
+      return updatedReverse分享;
     } catch {
-      toast.error(t("reverseShares.errors.updateFailed"));
+      toast.error(t("reverse分享s.errors.updateFailed"));
     }
   };
 
   useEffect(() => {
-    loadReverseShares();
-  }, [loadReverseShares]);
+    loadReverse分享s();
+  }, [loadReverse分享s]);
 
   useEffect(() => {
-    if (reverseShareToViewDetails) {
-      const updatedReverseShare = reverseShares.find((rs) => rs.id === reverseShareToViewDetails.id);
-      if (updatedReverseShare) {
-        setReverseShareToViewDetails(updatedReverseShare);
+    if (reverse分享ToViewDetails) {
+      const updatedReverse分享 = reverse分享s.find((rs) => rs.id === reverse分享ToViewDetails.id);
+      if (updatedReverse分享) {
+        setReverse分享ToViewDetails(updatedReverse分享);
       }
     }
-  }, [reverseShares, reverseShareToViewDetails]);
+  }, [reverse分享s, reverse分享ToViewDetails]);
 
   useEffect(() => {
-    if (reverseShareToViewFiles) {
-      const updatedReverseShare = reverseShares.find((rs) => rs.id === reverseShareToViewFiles.id);
-      if (updatedReverseShare) {
-        setReverseShareToViewFiles(updatedReverseShare);
+    if (reverse分享ToViewFiles) {
+      const updatedReverse分享 = reverse分享s.find((rs) => rs.id === reverse分享ToViewFiles.id);
+      if (updatedReverse分享) {
+        setReverse分享ToViewFiles(updatedReverse分享);
       }
     }
-  }, [reverseShares, reverseShareToViewFiles]);
+  }, [reverse分享s, reverse分享ToViewFiles]);
 
-  const filteredReverseShares = reverseShares.filter(
-    (reverseShare) => reverseShare.name?.toLowerCase().includes(searchQuery.toLowerCase()) ?? false
+  const filteredReverse分享s = reverse分享s.filter(
+    (reverse分享) => reverse分享.name?.toLowerCase().includes(searchQuery.toLowerCase()) ?? false
   );
 
-  const handleCopyLink = (reverseShare: ReverseShare) => {
-    if (!reverseShare.alias?.alias) return;
+  const handle复制Link = (reverse分享: Reverse分享) => {
+    if (!reverse分享.alias?.alias) return;
 
-    const link = `${window.location.origin}/r/${reverseShare.alias.alias}`;
+    const link = `${window.location.origin}/r/${reverse分享.alias.alias}`;
 
     navigator.clipboard.writeText(link);
-    toast.success(t("reverseShares.messages.linkCopied"));
+    toast.success(t("reverse分享s.messages.linkCopied"));
   };
 
   return {
-    reverseShares,
+    reverse分享s,
     isLoading,
     searchQuery,
-    reverseShareToViewDetails,
-    reverseShareToGenerateLink,
-    reverseShareToDelete,
-    reverseShareToEdit,
-    reverseShareToViewFiles,
-    reverseShareToViewQrCode,
+    reverse分享ToViewDetails,
+    reverse分享ToGenerateLink,
+    reverse分享To删除,
+    reverse分享To编辑,
+    reverse分享ToViewFiles,
+    reverse分享ToViewQrCode,
     isDeleting,
-    isCreateModalOpen,
+    is创建ModalOpen,
     isCreating,
     isUpdating,
-    filteredReverseShares,
-    setSearchQuery,
-    setReverseShareToViewDetails,
-    setReverseShareToGenerateLink,
-    setReverseShareToDelete,
-    setReverseShareToEdit,
-    setReverseShareToViewFiles,
-    setReverseShareToViewQrCode,
-    setIsCreateModalOpen,
-    handleCopyLink,
-    handleDeleteReverseShare,
-    handleCreateReverseShare,
-    handleUpdateReverseShare,
-    handleCreateAlias,
-    handleUpdatePassword,
-    handleUpdateReverseShareData,
+    filteredReverse分享s,
+    set搜索Query,
+    setReverse分享ToViewDetails,
+    setReverse分享ToGenerateLink,
+    setReverse分享To删除,
+    setReverse分享To编辑,
+    setReverse分享ToViewFiles,
+    setReverse分享ToViewQrCode,
+    setIs创建ModalOpen,
+    handle复制Link,
+    handle删除Reverse分享,
+    handle创建Reverse分享,
+    handleUpdateReverse分享,
+    handle创建Alias,
+    handleUpdate密码,
+    handleUpdateReverse分享Data,
     handleToggleActive,
-    loadReverseShares,
-    refreshReverseShare,
+    loadReverse分享s,
+    refreshReverse分享,
   };
 }

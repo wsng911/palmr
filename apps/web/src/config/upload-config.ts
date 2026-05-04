@@ -1,5 +1,5 @@
 /**
- * Upload configuration for the application
+ * 上传 configuration for the application
  * Centralizes all upload-related settings
  */
 export const UPLOAD_CONFIG = {
@@ -59,4 +59,4 @@ export const UPLOAD_CONFIG = {
   PREVIEW_TYPES: ["image/*"],
 } as const;
 
-export type UploadConfig = typeof UPLOAD_CONFIG;
+export type 上传Config = typeof UPLOAD_CONFIG;

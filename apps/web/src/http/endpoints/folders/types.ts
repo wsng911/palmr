@@ -18,7 +18,7 @@ export interface FolderItem {
 export interface FolderOperationRequest {
   name: string;
   description?: string;
-  objectName: string;
+  object名称: string;
   parentId?: string;
 }
 
@@ -51,11 +51,11 @@ export type CheckFolder201 = MessageOnlyResponse;
 export type RegisterFolder201 = FolderOperationResponse;
 export type UpdateFolder200 = FolderOperationResponse;
 export type MoveFolder200 = FolderOperationResponse;
-export type DeleteFolder200 = MessageOnlyResponse;
+export type 删除Folder200 = MessageOnlyResponse;
 
 export type CheckFolderResult = AxiosResponse<CheckFolder201>;
 export type RegisterFolderResult = AxiosResponse<RegisterFolder201>;
 export type ListFoldersResult = AxiosResponse<ListFolders200>;
 export type UpdateFolderResult = AxiosResponse<UpdateFolder200>;
 export type MoveFolderResult = AxiosResponse<MoveFolder200>;
-export type DeleteFolderResult = AxiosResponse<DeleteFolder200>;
+export type 删除FolderResult = AxiosResponse<删除Folder200>;

@@ -11,8 +11,8 @@ export interface ValidateInviteTokenResponse {
 
 export interface RegisterWithInviteRequest {
   token: string;
-  firstName: string;
-  lastName: string;
+  first名称: string;
+  last名称: string;
   username: string;
   email: string;
   password: string;

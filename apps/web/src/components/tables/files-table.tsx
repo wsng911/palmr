@@ -4,11 +4,11 @@ import {
   IconCheck,
   IconChevronDown,
   IconDotsVertical,
-  IconDownload,
-  IconEdit,
+  Icon下载,
+  Icon编辑,
   IconEye,
   IconFolder,
-  IconShare,
+  Icon分享,
   IconTrash,
   IconX,
 } from "@tabler/icons-react";
@@ -33,7 +33,7 @@ interface File {
   description?: string;
   extension: string;
   size: number;
-  objectName: string;
+  object名称: string;
   userId: string;
   folderId?: string;
   createdAt: string;
@@ -44,7 +44,7 @@ interface Folder {
   id: string;
   name: string;
   description?: string;
-  objectName: string;
+  object名称: string;
   parentId?: string;
   userId: string;
   createdAt: string;
@@ -61,27 +61,27 @@ interface FilesTableProps {
   folders?: Folder[];
   onPreview?: (file: File) => void;
   onRename?: (file: File) => void;
-  onUpdateName?: (fileId: string, newName: string) => void;
-  onUpdateDescription?: (fileId: string, newDescription: string) => void;
-  onDownload: (objectName: string, fileName: string) => void;
-  onShare?: (file: File) => void;
-  onDelete?: (file: File) => void;
-  onBulkDelete?: (files: File[], folders: Folder[]) => void;
-  onBulkShare?: (files: File[], folders: Folder[]) => void;
-  onBulkDownload?: (files: File[], folders: Folder[]) => void;
+  onUpdate名称?: (fileId: string, new名称: string) => void;
+  onUpdate描述?: (fileId: string, new描述: string) => void;
+  on下载: (object名称: string, file名称: string) => void;
+  on分享?: (file: File) => void;
+  on删除?: (file: File) => void;
+  onBulk删除?: (files: File[], folders: Folder[]) => void;
+  onBulk分享?: (files: File[], folders: Folder[]) => void;
+  onBulk下载?: (files: File[], folders: Folder[]) => void;
   onBulkMove?: (files: File[], folders: Folder[]) => void;
   setClearSelectionCallback?: (callback: () => void) => void;
   onNavigateToFolder?: (folderId: string) => void;
   onRenameFolder?: (folder: Folder) => void;
-  onDeleteFolder?: (folder: Folder) => void;
-  onShareFolder?: (folder: Folder) => void;
-  onDownloadFolder?: (folderId: string, folderName: string) => Promise<void>;
+  on删除Folder?: (folder: Folder) => void;
+  on分享Folder?: (folder: Folder) => void;
+  on下载Folder?: (folderId: string, folder名称: string) => Promise<void>;
   onMoveFolder?: (folder: Folder) => void;
   onMoveFile?: (file: File) => void;
-  onUpdateFolderName?: (folderId: string, newName: string) => void;
-  onUpdateFolderDescription?: (folderId: string, newDescription: string) => void;
-  showBulkActions?: boolean;
-  isShareMode?: boolean;
+  onUpdateFolder名称?: (folderId: string, new名称: string) => void;
+  onUpdateFolder描述?: (folderId: string, new描述: string) => void;
+  showBulk操作?: boolean;
+  is分享Mode?: boolean;
 }
 
 export function FilesTable({
@@ -89,35 +89,35 @@ export function FilesTable({
   folders = [],
   onPreview,
   onRename,
-  onUpdateName,
-  onUpdateDescription,
-  onDownload,
-  onShare,
-  onDelete,
-  onBulkDelete,
-  onBulkShare,
-  onBulkDownload,
+  onUpdate名称,
+  onUpdate描述,
+  on下载,
+  on分享,
+  on删除,
+  onBulk删除,
+  onBulk分享,
+  onBulk下载,
   onBulkMove,
   setClearSelectionCallback,
   onNavigateToFolder,
   onRenameFolder,
-  onDeleteFolder,
-  onShareFolder,
-  onDownloadFolder,
+  on删除Folder,
+  on分享Folder,
+  on下载Folder,
   onMoveFolder,
   onMoveFile,
-  onUpdateFolderName,
-  onUpdateFolderDescription,
-  showBulkActions = true,
-  isShareMode = false,
+  onUpdateFolder名称,
+  onUpdateFolder描述,
+  showBulk操作 = true,
+  is分享Mode = false,
 }: FilesTableProps) {
   const t = useTranslations();
-  const [editingField, setEditingField] = useState<{ fileId: string; field: "name" | "description" } | null>(null);
-  const [editingFolderField, setEditingFolderField] = useState<{
+  const [editingField, set编辑ingField] = useState<{ fileId: string; field: "name" | "description" } | null>(null);
+  const [editingFolderField, set编辑ingFolderField] = useState<{
     folderId: string;
     field: "name" | "description";
   } | null>(null);
-  const [editValue, setEditValue] = useState("");
+  const [editValue, set编辑Value] = useState("");
   const [hoveredField, setHoveredField] = useState<{ fileId: string; field: "name" | "description" } | null>(null);
   const [hoveredFolderField, setHoveredFolderField] = useState<{
     folderId: string;
@@ -167,22 +167,22 @@ export function FilesTable({
     setClearSelectionCallback?.(clearSelection);
   }, [setClearSelectionCallback]);
 
-  const splitFileName = (fullName: string) => {
-    const lastDotIndex = fullName.lastIndexOf(".");
+  const splitFile名称 = (full名称: string) => {
+    const lastDotIndex = full名称.lastIndexOf(".");
     return lastDotIndex === -1
-      ? { name: fullName, extension: "" }
+      ? { name: full名称, extension: "" }
       : {
-          name: fullName.substring(0, lastDotIndex),
-          extension: fullName.substring(lastDotIndex),
+          name: full名称.substring(0, lastDotIndex),
+          extension: full名称.substring(lastDotIndex),
         };
   };
 
-  const startEditFolder = (folderId: string, field: "name" | "description", currentValue: string) => {
-    setEditingFolderField({ folderId, field });
-    setEditValue(currentValue || "");
+  const start编辑Folder = (folderId: string, field: "name" | "description", currentValue: string) => {
+    set编辑ingFolderField({ folderId, field });
+    set编辑Value(currentValue || "");
   };
 
-  const saveEditFolder = () => {
+  const save编辑Folder = () => {
     if (!editingFolderField) return;
 
     const { folderId, field } = editingFolderField;
@@ -193,48 +193,48 @@ export function FilesTable({
     }));
 
     if (field === "name") {
-      onUpdateFolderName?.(folderId, editValue);
+      onUpdateFolder名称?.(folderId, editValue);
     } else {
-      onUpdateFolderDescription?.(folderId, editValue);
+      onUpdateFolder描述?.(folderId, editValue);
     }
 
-    setEditingFolderField(null);
-    setEditValue("");
+    set编辑ingFolderField(null);
+    set编辑Value("");
     setHoveredFolderField(null);
   };
 
-  const cancelEditFolder = () => {
-    setEditingFolderField(null);
-    setEditValue("");
+  const cancel编辑Folder = () => {
+    set编辑ingFolderField(null);
+    set编辑Value("");
     setHoveredFolderField(null);
   };
 
-  const startEdit = (fileId: string, field: "name" | "description", currentValue: string) => {
-    setEditingField({ fileId, field });
+  const start编辑 = (fileId: string, field: "name" | "description", currentValue: string) => {
+    set编辑ingField({ fileId, field });
     if (field === "name") {
-      const { name } = splitFileName(currentValue);
-      setEditValue(name);
+      const { name } = splitFile名称(currentValue);
+      set编辑Value(name);
     } else {
-      setEditValue(currentValue || "");
+      set编辑Value(currentValue || "");
     }
   };
 
-  const saveEdit = () => {
+  const save编辑 = () => {
     if (!editingField) return;
 
     const { fileId, field } = editingField;
     if (field === "name") {
       const file = files.find((f) => f.id === fileId);
       if (file) {
-        const { extension } = splitFileName(file.name);
-        const newFullName = editValue + extension;
+        const { extension } = splitFile名称(file.name);
+        const newFull名称 = editValue + extension;
 
         setPendingChanges((prev) => ({
           ...prev,
-          [fileId]: { ...prev[fileId], name: newFullName },
+          [fileId]: { ...prev[fileId], name: newFull名称 },
         }));
 
-        onUpdateName?.(fileId, newFullName);
+        onUpdate名称?.(fileId, newFull名称);
       }
     } else {
       setPendingChanges((prev) => ({
@@ -242,32 +242,32 @@ export function FilesTable({
         [fileId]: { ...prev[fileId], description: editValue },
       }));
 
-      onUpdateDescription?.(fileId, editValue);
+      onUpdate描述?.(fileId, editValue);
     }
 
-    setEditingField(null);
-    setEditValue("");
+    set编辑ingField(null);
+    set编辑Value("");
     setHoveredField(null);
   };
 
-  const cancelEdit = () => {
-    setEditingField(null);
-    setEditValue("");
+  const cancel编辑 = () => {
+    set编辑ingField(null);
+    set编辑Value("");
     setHoveredField(null);
   };
 
   const handleKeyDown = (e: React.KeyboardEvent) => {
     if (e.key === "Enter") {
       if (editingFolderField) {
-        saveEditFolder();
+        save编辑Folder();
       } else {
-        saveEdit();
+        save编辑();
       }
     } else if (e.key === "Escape") {
       if (editingFolderField) {
-        cancelEditFolder();
+        cancel编辑Folder();
       } else {
-        cancelEdit();
+        cancel编辑();
       }
     }
   };
@@ -351,18 +351,18 @@ export function FilesTable({
 
     switch (action) {
       case "delete":
-        if (onBulkDelete) {
-          onBulkDelete(selectedFileObjects, selectedFolderObjects);
+        if (onBulk删除) {
+          onBulk删除(selectedFileObjects, selectedFolderObjects);
         }
         break;
       case "share":
-        if (onBulkShare) {
-          onBulkShare(selectedFileObjects, selectedFolderObjects);
+        if (onBulk分享) {
+          onBulk分享(selectedFileObjects, selectedFolderObjects);
         }
         break;
       case "download":
-        if (onBulkDownload) {
-          onBulkDownload(selectedFileObjects, selectedFolderObjects);
+        if (onBulk下载) {
+          onBulk下载(selectedFileObjects, selectedFolderObjects);
         }
         break;
       case "move":
@@ -373,62 +373,62 @@ export function FilesTable({
     }
   };
 
-  const shouldShowBulkActions =
-    showBulkActions &&
+  const shouldShowBulk操作 =
+    showBulk操作 &&
     (selectedFiles.size > 0 || selectedFolders.size > 0) &&
-    (isShareMode ? onBulkDownload : onBulkDelete || onBulkShare || onBulkDownload || onBulkMove);
+    (is分享Mode ? onBulk下载 : onBulk删除 || onBulk分享 || onBulk下载 || onBulkMove);
 
   return (
-    <div className="space-y-4">
-      {shouldShowBulkActions && (
-        <div className="flex items-center justify-between p-4 bg-muted/30 border rounded-lg">
-          <div className="flex items-center gap-3">
-            <span className="text-sm font-medium text-foreground">
-              {t("filesTable.bulkActions.selected", { count: selectedFiles.size + selectedFolders.size })}
+    <div class名称="space-y-4">
+      {shouldShowBulk操作 && (
+        <div class名称="flex items-center justify-between p-4 bg-muted/30 border rounded-lg">
+          <div class名称="flex items-center gap-3">
+            <span class名称="text-sm font-medium text-foreground">
+              {t("filesTable.bulk操作.selected", { count: selectedFiles.size + selectedFolders.size })}
             </span>
           </div>
-          <div className="flex items-center gap-2">
-            {isShareMode ? (
-              onBulkDownload && (
-                <Button variant="default" size="sm" className="gap-2" onClick={() => handleBulkAction("download")}>
-                  <IconDownload className="h-4 w-4" />
-                  {t("filesTable.bulkActions.download")}
+          <div class名称="flex items-center gap-2">
+            {is分享Mode ? (
+              onBulk下载 && (
+                <Button variant="default" size="sm" class名称="gap-2" onClick={() => handleBulkAction("download")}>
+                  <Icon下载 class名称="h-4 w-4" />
+                  {t("filesTable.bulk操作.download")}
                 </Button>
               )
             ) : (
               <DropdownMenu>
                 <DropdownMenuTrigger asChild>
-                  <Button variant="default" size="sm" className="gap-2">
-                    {t("filesTable.bulkActions.actions")}
-                    <IconChevronDown className="h-4 w-4" />
+                  <Button variant="default" size="sm" class名称="gap-2">
+                    {t("filesTable.bulk操作.actions")}
+                    <IconChevronDown class名称="h-4 w-4" />
                   </Button>
                 </DropdownMenuTrigger>
-                <DropdownMenuContent align="end" className="w-[200px]">
+                <DropdownMenuContent align="end" class名称="w-[200px]">
                   {onBulkMove && (
-                    <DropdownMenuItem className="cursor-pointer py-2" onClick={() => handleBulkAction("move")}>
-                      <IconArrowsMove className="h-4 w-4" />
+                    <DropdownMenuItem class名称="cursor-pointer py-2" onClick={() => handleBulkAction("move")}>
+                      <IconArrowsMove class名称="h-4 w-4" />
                       {t("common.move")}
                     </DropdownMenuItem>
                   )}
-                  {onBulkDownload && (
-                    <DropdownMenuItem className="cursor-pointer py-2" onClick={() => handleBulkAction("download")}>
-                      <IconDownload className="h-4 w-4" />
-                      {t("filesTable.bulkActions.download")}
+                  {onBulk下载 && (
+                    <DropdownMenuItem class名称="cursor-pointer py-2" onClick={() => handleBulkAction("download")}>
+                      <Icon下载 class名称="h-4 w-4" />
+                      {t("filesTable.bulk操作.download")}
                     </DropdownMenuItem>
                   )}
-                  {onBulkShare && (
-                    <DropdownMenuItem className="cursor-pointer py-2" onClick={() => handleBulkAction("share")}>
-                      <IconShare className="h-4 w-4" />
-                      {t("filesTable.bulkActions.share")}
+                  {onBulk分享 && (
+                    <DropdownMenuItem class名称="cursor-pointer py-2" onClick={() => handleBulkAction("share")}>
+                      <Icon分享 class名称="h-4 w-4" />
+                      {t("filesTable.bulk操作.share")}
                     </DropdownMenuItem>
                   )}
-                  {onBulkDelete && (
+                  {onBulk删除 && (
                     <DropdownMenuItem
                       onClick={() => handleBulkAction("delete")}
-                      className="cursor-pointer py-2 text-destructive focus:text-destructive"
+                      class名称="cursor-pointer py-2 text-destructive focus:text-destructive"
                     >
-                      <IconTrash className="h-4 w-4" />
-                      {t("filesTable.bulkActions.delete")}
+                      <IconTrash class名称="h-4 w-4" />
+                      {t("filesTable.bulk操作.delete")}
                     </DropdownMenuItem>
                   )}
                 </DropdownMenuContent>
@@ -448,12 +448,12 @@ export function FilesTable({
         </div>
       )}
 
-      <div className="rounded-lg shadow-sm overflow-hidden border">
+      <div class名称="rounded-lg shadow-sm overflow-hidden border">
         <Table>
           <TableHeader>
-            <TableRow className="border-b-0">
-              {showBulkActions && (
-                <TableHead className="h-10 text-xs font-bold text-muted-foreground bg-muted/50 px-4 w-12">
+            <TableRow class名称="border-b-0">
+              {showBulk操作 && (
+                <TableHead class名称="h-10 text-xs font-bold text-muted-foreground bg-muted/50 px-4 w-12">
                   <Checkbox
                     checked={isAllSelected}
                     onCheckedChange={handleSelectAll}
@@ -461,22 +461,22 @@ export function FilesTable({
                   />
                 </TableHead>
               )}
-              <TableHead className="h-10 text-xs font-bold text-muted-foreground bg-muted/50 px-4">
+              <TableHead class名称="h-10 text-xs font-bold text-muted-foreground bg-muted/50 px-4">
                 {t("filesTable.columns.name")}
               </TableHead>
-              <TableHead className="h-10 text-xs font-bold text-muted-foreground bg-muted/50 px-4">
+              <TableHead class名称="h-10 text-xs font-bold text-muted-foreground bg-muted/50 px-4">
                 {t("filesTable.columns.description")}
               </TableHead>
-              <TableHead className="h-10 text-xs font-bold text-muted-foreground bg-muted/50 px-4">
+              <TableHead class名称="h-10 text-xs font-bold text-muted-foreground bg-muted/50 px-4">
                 {t("filesTable.columns.size")}
               </TableHead>
-              <TableHead className="h-10 text-xs font-bold text-muted-foreground bg-muted/50 px-4">
+              <TableHead class名称="h-10 text-xs font-bold text-muted-foreground bg-muted/50 px-4">
                 {t("filesTable.columns.createdAt")}
               </TableHead>
-              <TableHead className="h-10 text-xs font-bold text-muted-foreground bg-muted/50 px-4">
+              <TableHead class名称="h-10 text-xs font-bold text-muted-foreground bg-muted/50 px-4">
                 {t("filesTable.columns.updatedAt")}
               </TableHead>
-              <TableHead className="h-10 w-[70px] text-xs font-bold text-muted-foreground bg-muted/50 px-4 rounded-tr-lg">
+              <TableHead class名称="h-10 w-[70px] text-xs font-bold text-muted-foreground bg-muted/50 px-4 rounded-tr-lg">
                 {t("filesTable.columns.actions")}
               </TableHead>
             </TableRow>
@@ -484,20 +484,20 @@ export function FilesTable({
           <TableBody>
             {folders.map((folder) => {
               const isSelected = selectedFolders.has(folder.id);
-              const isEditingName = editingFolderField?.folderId === folder.id && editingFolderField?.field === "name";
-              const isEditingDescription =
+              const is编辑ing名称 = editingFolderField?.folderId === folder.id && editingFolderField?.field === "name";
+              const is编辑ing描述 =
                 editingFolderField?.folderId === folder.id && editingFolderField?.field === "description";
-              const isHoveringName = hoveredFolderField?.folderId === folder.id && hoveredFolderField?.field === "name";
-              const isHoveringDescriptionField =
+              const isHovering名称 = hoveredFolderField?.folderId === folder.id && hoveredFolderField?.field === "name";
+              const isHovering描述Field =
                 hoveredFolderField?.folderId === folder.id && hoveredFolderField?.field === "description";
 
-              const displayName = getDisplayFolderValue(folder, "name") || folder.name;
-              const displayDescription = getDisplayFolderValue(folder, "description");
+              const display名称 = getDisplayFolderValue(folder, "name") || folder.name;
+              const display描述 = getDisplayFolderValue(folder, "description");
 
               return (
-                <TableRow key={folder.id} className="group hover:bg-muted/50 transition-colors border-0">
-                  {showBulkActions && (
-                    <TableCell className="h-12 px-4 border-0">
+                <TableRow key={folder.id} class名称="group hover:bg-muted/50 transition-colors border-0">
+                  {showBulk操作 && (
+                    <TableCell class名称="h-12 px-4 border-0">
                       <Checkbox
                         checked={isSelected}
                         onCheckedChange={(checked: boolean) => handleSelectFolder(folder.id, checked)}
@@ -505,10 +505,10 @@ export function FilesTable({
                       />
                     </TableCell>
                   )}
-                  <TableCell className="h-12 px-4 border-0">
-                    <div className="flex items-center gap-2">
+                  <TableCell class名称="h-12 px-4 border-0">
+                    <div class名称="flex items-center gap-2">
                       <div
-                        className="flex items-center gap-2 cursor-pointer hover:opacity-80 transition-opacity"
+                        class名称="flex items-center gap-2 cursor-pointer hover:opacity-80 transition-opacity"
                         onClick={(e) => {
                           e.stopPropagation();
                           onNavigateToFolder?.(folder.id);
@@ -516,61 +516,61 @@ export function FilesTable({
                         onMouseEnter={() => setHoveredFolderField({ folderId: folder.id, field: "name" })}
                         onMouseLeave={() => setHoveredFolderField(null)}
                       >
-                        <IconFolder className="h-5.5 w-5.5 text-primary" />
-                        <div className="flex items-center gap-1 min-w-0 flex-1">
-                          {isEditingName ? (
-                            <div className="flex items-center gap-1 flex-1">
+                        <IconFolder class名称="h-5.5 w-5.5 text-primary" />
+                        <div class名称="flex items-center gap-1 min-w-0 flex-1">
+                          {is编辑ing名称 ? (
+                            <div class名称="flex items-center gap-1 flex-1">
                               <Input
                                 ref={inputRef}
                                 value={editValue}
-                                onChange={(e) => setEditValue(e.target.value)}
+                                onChange={(e) => set编辑Value(e.target.value)}
                                 onKeyDown={handleKeyDown}
-                                className="h-8 text-sm font-medium"
+                                class名称="h-8 text-sm font-medium"
                                 onClick={(e) => e.stopPropagation()}
                               />
                               <Button
                                 size="icon"
                                 variant="ghost"
-                                className="h-6 w-6 text-green-600 hover:text-green-700 flex-shrink-0"
+                                class名称="h-6 w-6 text-green-600 hover:text-green-700 flex-shrink-0"
                                 onClick={(e) => {
                                   e.stopPropagation();
-                                  saveEditFolder();
+                                  save编辑Folder();
                                 }}
                               >
-                                <IconCheck className="h-3 w-3" />
+                                <IconCheck class名称="h-3 w-3" />
                               </Button>
                               <Button
                                 size="icon"
                                 variant="ghost"
-                                className="h-6 w-6 text-red-600 hover:text-red-700 flex-shrink-0"
+                                class名称="h-6 w-6 text-red-600 hover:text-red-700 flex-shrink-0"
                                 onClick={(e) => {
                                   e.stopPropagation();
-                                  cancelEditFolder();
+                                  cancel编辑Folder();
                                 }}
                               >
-                                <IconX className="h-3 w-3" />
+                                <IconX class名称="h-3 w-3" />
                               </Button>
                             </div>
                           ) : (
-                            <div className="flex items-center gap-1 flex-1">
+                            <div class名称="flex items-center gap-1 flex-1">
                               <span
-                                className="font-medium text-sm text-foreground/90 truncate max-w-[150px]"
-                                title={displayName}
+                                class名称="font-medium text-sm text-foreground/90 truncate max-w-[150px]"
+                                title={display名称}
                               >
-                                {displayName}
+                                {display名称}
                               </span>
-                              <div className="w-6 flex justify-center flex-shrink-0">
-                                {isHoveringName && !isShareMode && (
+                              <div class名称="w-6 flex justify-center flex-shrink-0">
+                                {isHovering名称 && !is分享Mode && (
                                   <Button
                                     size="icon"
                                     variant="ghost"
-                                    className="h-6 w-6 text-muted-foreground hover:text-foreground hidden sm:block"
+                                    class名称="h-6 w-6 text-muted-foreground hover:text-foreground hidden sm:block"
                                     onClick={(e) => {
                                       e.stopPropagation();
-                                      startEditFolder(folder.id, "name", folder.name);
+                                      start编辑Folder(folder.id, "name", folder.name);
                                     }}
                                   >
-                                    <IconEdit className="h-3 w-3" />
+                                    <Icon编辑 class名称="h-3 w-3" />
                                   </Button>
                                 )}
                               </div>
@@ -581,64 +581,64 @@ export function FilesTable({
                     </div>
                   </TableCell>
                   <TableCell
-                    className="h-12 px-4"
+                    class名称="h-12 px-4"
                     onMouseEnter={() => setHoveredFolderField({ folderId: folder.id, field: "description" })}
                     onMouseLeave={() => setHoveredFolderField(null)}
                   >
-                    <div className="flex items-center gap-1">
-                      {isEditingDescription ? (
-                        <div className="flex items-center gap-1 flex-1">
+                    <div class名称="flex items-center gap-1">
+                      {is编辑ing描述 ? (
+                        <div class名称="flex items-center gap-1 flex-1">
                           <Input
                             ref={inputRef}
                             value={editValue}
-                            onChange={(e) => setEditValue(e.target.value)}
+                            onChange={(e) => set编辑Value(e.target.value)}
                             onKeyDown={handleKeyDown}
-                            className="h-8 text-sm"
+                            class名称="h-8 text-sm"
                             onClick={(e) => e.stopPropagation()}
                           />
                           <Button
                             size="icon"
                             variant="ghost"
-                            className="h-6 w-6 text-green-600 hover:text-green-700 flex-shrink-0"
+                            class名称="h-6 w-6 text-green-600 hover:text-green-700 flex-shrink-0"
                             onClick={(e) => {
                               e.stopPropagation();
-                              saveEditFolder();
+                              save编辑Folder();
                             }}
                           >
-                            <IconCheck className="h-3 w-3" />
+                            <IconCheck class名称="h-3 w-3" />
                           </Button>
                           <Button
                             size="icon"
                             variant="ghost"
-                            className="h-6 w-6 text-red-600 hover:text-red-700 flex-shrink-0"
+                            class名称="h-6 w-6 text-red-600 hover:text-red-700 flex-shrink-0"
                             onClick={(e) => {
                               e.stopPropagation();
-                              cancelEditFolder();
+                              cancel编辑Folder();
                             }}
                           >
-                            <IconX className="h-3 w-3" />
+                            <IconX class名称="h-3 w-3" />
                           </Button>
                         </div>
                       ) : (
-                        <div className="flex items-center gap-1 flex-1 min-w-0">
+                        <div class名称="flex items-center gap-1 flex-1 min-w-0">
                           <span
-                            className="text-muted-foreground truncate max-w-[150px]"
-                            title={displayDescription || "-"}
+                            class名称="text-muted-foreground truncate max-w-[150px]"
+                            title={display描述 || "-"}
                           >
-                            {displayDescription || "-"}
+                            {display描述 || "-"}
                           </span>
-                          <div className="w-6 flex justify-center flex-shrink-0">
-                            {isHoveringDescriptionField && !isShareMode && (
+                          <div class名称="w-6 flex justify-center flex-shrink-0">
+                            {isHovering描述Field && !is分享Mode && (
                               <Button
                                 size="icon"
                                 variant="ghost"
-                                className="h-6 w-6 text-muted-foreground hover:text-foreground hidden sm:block"
+                                class名称="h-6 w-6 text-muted-foreground hover:text-foreground hidden sm:block"
                                 onClick={(e) => {
                                   e.stopPropagation();
-                                  startEditFolder(folder.id, "description", folder.description || "");
+                                  start编辑Folder(folder.id, "description", folder.description || "");
                                 }}
                               >
-                                <IconEdit className="h-3 w-3" />
+                                <Icon编辑 class名称="h-3 w-3" />
                               </Button>
                             )}
                           </div>
@@ -646,66 +646,66 @@ export function FilesTable({
                       )}
                     </div>
                   </TableCell>
-                  <TableCell className="h-12 px-4">
+                  <TableCell class名称="h-12 px-4">
                     {folder.totalSize ? formatFileSize(Number(folder.totalSize)) : "—"}
                   </TableCell>
-                  <TableCell className="h-12 px-4">{formatDateTime(folder.createdAt)}</TableCell>
-                  <TableCell className="h-12 px-4">{formatDateTime(folder.updatedAt)}</TableCell>
-                  <TableCell className="h-12 px-4 text-right">
-                    {isShareMode ? (
-                      onDownloadFolder && (
+                  <TableCell class名称="h-12 px-4">{formatDateTime(folder.createdAt)}</TableCell>
+                  <TableCell class名称="h-12 px-4">{formatDateTime(folder.updatedAt)}</TableCell>
+                  <TableCell class名称="h-12 px-4 text-right">
+                    {is分享Mode ? (
+                      on下载Folder && (
                         <Button
                           size="icon"
                           variant="ghost"
-                          className="h-8 w-8 hover:bg-muted"
-                          onClick={() => onDownloadFolder(folder.id, folder.name)}
+                          class名称="h-8 w-8 hover:bg-muted"
+                          onClick={() => on下载Folder(folder.id, folder.name)}
                         >
-                          <IconDownload className="h-4 w-4" />
-                          <span className="sr-only">{t("filesTable.actions.download")}</span>
+                          <Icon下载 class名称="h-4 w-4" />
+                          <span class名称="sr-only">{t("filesTable.actions.download")}</span>
                         </Button>
                       )
                     ) : (
                       <DropdownMenu>
                         <DropdownMenuTrigger asChild>
-                          <Button variant="ghost" size="icon" className="h-8 w-8 hover:bg-muted cursor-pointer">
-                            <IconDotsVertical className="h-4 w-4" />
-                            <span className="sr-only">Folder actions menu</span>
+                          <Button variant="ghost" size="icon" class名称="h-8 w-8 hover:bg-muted cursor-pointer">
+                            <IconDotsVertical class名称="h-4 w-4" />
+                            <span class名称="sr-only">Folder actions menu</span>
                           </Button>
                         </DropdownMenuTrigger>
-                        <DropdownMenuContent align="end" className="w-[200px]">
+                        <DropdownMenuContent align="end" class名称="w-[200px]">
                           {onRenameFolder && (
-                            <DropdownMenuItem className="cursor-pointer py-2" onClick={() => onRenameFolder(folder)}>
-                              <IconEdit className="h-4 w-4" />
+                            <DropdownMenuItem class名称="cursor-pointer py-2" onClick={() => onRenameFolder(folder)}>
+                              <Icon编辑 class名称="h-4 w-4" />
                               {t("filesTable.actions.edit")}
                             </DropdownMenuItem>
                           )}
                           {onMoveFolder && (
-                            <DropdownMenuItem className="cursor-pointer py-2" onClick={() => onMoveFolder(folder)}>
-                              <IconArrowsMove className="h-4 w-4" />
+                            <DropdownMenuItem class名称="cursor-pointer py-2" onClick={() => onMoveFolder(folder)}>
+                              <IconArrowsMove class名称="h-4 w-4" />
                               Move
                             </DropdownMenuItem>
                           )}
-                          {onDownloadFolder && (
+                          {on下载Folder && (
                             <DropdownMenuItem
-                              className="cursor-pointer py-2"
-                              onClick={() => onDownloadFolder(folder.id, folder.name)}
+                              class名称="cursor-pointer py-2"
+                              onClick={() => on下载Folder(folder.id, folder.name)}
                             >
-                              <IconDownload className="h-4 w-4" />
+                              <Icon下载 class名称="h-4 w-4" />
                               {t("filesTable.actions.download")}
                             </DropdownMenuItem>
                           )}
-                          {onShareFolder && (
-                            <DropdownMenuItem className="cursor-pointer py-2" onClick={() => onShareFolder(folder)}>
-                              <IconShare className="h-4 w-4" />
+                          {on分享Folder && (
+                            <DropdownMenuItem class名称="cursor-pointer py-2" onClick={() => on分享Folder(folder)}>
+                              <Icon分享 class名称="h-4 w-4" />
                               {t("filesTable.actions.share")}
                             </DropdownMenuItem>
                           )}
-                          {onDeleteFolder && (
+                          {on删除Folder && (
                             <DropdownMenuItem
-                              onClick={() => onDeleteFolder(folder)}
-                              className="cursor-pointer py-2 text-destructive focus:text-destructive"
+                              onClick={() => on删除Folder(folder)}
+                              class名称="cursor-pointer py-2 text-destructive focus:text-destructive"
                             >
-                              <IconTrash className="h-4 w-4" />
+                              <IconTrash class名称="h-4 w-4" />
                               {t("filesTable.actions.delete")}
                             </DropdownMenuItem>
                           )}
@@ -718,19 +718,19 @@ export function FilesTable({
             })}
             {files.map((file) => {
               const { icon: FileIcon, color } = getFileIcon(file.name);
-              const isEditingName = editingField?.fileId === file.id && editingField?.field === "name";
-              const isEditingDescription = editingField?.fileId === file.id && editingField?.field === "description";
-              const isHoveringName = hoveredField?.fileId === file.id && hoveredField?.field === "name";
-              const isHoveringDescription = hoveredField?.fileId === file.id && hoveredField?.field === "description";
+              const is编辑ing名称 = editingField?.fileId === file.id && editingField?.field === "name";
+              const is编辑ing描述 = editingField?.fileId === file.id && editingField?.field === "description";
+              const isHovering名称 = hoveredField?.fileId === file.id && hoveredField?.field === "name";
+              const isHovering描述 = hoveredField?.fileId === file.id && hoveredField?.field === "description";
               const isSelected = selectedFiles.has(file.id);
 
-              const displayName = getDisplayValue(file, "name") || file.name;
-              const displayDescription = getDisplayValue(file, "description");
+              const display名称 = getDisplayValue(file, "name") || file.name;
+              const display描述 = getDisplayValue(file, "description");
 
               return (
                 <TableRow
                   key={file.id}
-                  className="group hover:bg-muted/50 transition-colors border-0 cursor-pointer"
+                  class名称="group hover:bg-muted/50 transition-colors border-0 cursor-pointer"
                   onClick={(e) => {
                     if (
                       (e.target as HTMLElement).closest(".checkbox-wrapper") ||
@@ -744,21 +744,21 @@ export function FilesTable({
                     }
                   }}
                 >
-                  {showBulkActions && (
-                    <TableCell className="h-12 px-4 border-0">
-                      <div className="checkbox-wrapper">
+                  {showBulk操作 && (
+                    <TableCell class名称="h-12 px-4 border-0">
+                      <div class名称="checkbox-wrapper">
                         <Checkbox
                           checked={isSelected}
                           onCheckedChange={(checked: boolean) => handleSelectFile(file.id, checked)}
-                          aria-label={t("filesTable.selectFile", { fileName: file.name })}
+                          aria-label={t("filesTable.selectFile", { file名称: file.name })}
                         />
                       </div>
                     </TableCell>
                   )}
-                  <TableCell className="h-12 px-4 border-0">
-                    <div className="flex items-center gap-2">
+                  <TableCell class名称="h-12 px-4 border-0">
+                    <div class名称="flex items-center gap-2">
                       <div
-                        className="flex items-center gap-2 cursor-pointer hover:opacity-80 transition-opacity"
+                        class名称="flex items-center gap-2 cursor-pointer hover:opacity-80 transition-opacity"
                         onClick={(e) => {
                           e.stopPropagation();
                           onPreview?.(file);
@@ -766,58 +766,58 @@ export function FilesTable({
                         onMouseEnter={() => setHoveredField({ fileId: file.id, field: "name" })}
                         onMouseLeave={() => setHoveredField(null)}
                       >
-                        <FileIcon className={`h-5.5 w-5.5 ${color}`} />
-                        <div className="flex items-center gap-1 min-w-0 flex-1">
-                          {isEditingName ? (
-                            <div className="flex items-center gap-1 flex-1">
+                        <FileIcon class名称={`h-5.5 w-5.5 ${color}`} />
+                        <div class名称="flex items-center gap-1 min-w-0 flex-1">
+                          {is编辑ing名称 ? (
+                            <div class名称="flex items-center gap-1 flex-1">
                               <Input
                                 ref={inputRef}
                                 value={editValue}
-                                onChange={(e) => setEditValue(e.target.value)}
+                                onChange={(e) => set编辑Value(e.target.value)}
                                 onKeyDown={handleKeyDown}
-                                className="h-8 text-sm font-medium"
+                                class名称="h-8 text-sm font-medium"
                                 onClick={(e) => e.stopPropagation()}
                               />
                               <Button
                                 size="icon"
                                 variant="ghost"
-                                className="h-6 w-6 text-green-600 hover:text-green-700 flex-shrink-0"
+                                class名称="h-6 w-6 text-green-600 hover:text-green-700 flex-shrink-0"
                                 onClick={(e) => {
                                   e.stopPropagation();
-                                  saveEdit();
+                                  save编辑();
                                 }}
                               >
-                                <IconCheck className="h-3 w-3" />
+                                <IconCheck class名称="h-3 w-3" />
                               </Button>
                               <Button
                                 size="icon"
                                 variant="ghost"
-                                className="h-6 w-6 text-red-600 hover:text-red-700 flex-shrink-0"
+                                class名称="h-6 w-6 text-red-600 hover:text-red-700 flex-shrink-0"
                                 onClick={(e) => {
                                   e.stopPropagation();
-                                  cancelEdit();
+                                  cancel编辑();
                                 }}
                               >
-                                <IconX className="h-3 w-3" />
+                                <IconX class名称="h-3 w-3" />
                               </Button>
                             </div>
                           ) : (
-                            <div className="flex items-center gap-1 flex-1 min-w-0">
-                              <span className="truncate max-w-[200px] font-medium" title={displayName}>
-                                {displayName}
+                            <div class名称="flex items-center gap-1 flex-1 min-w-0">
+                              <span class名称="truncate max-w-[200px] font-medium" title={display名称}>
+                                {display名称}
                               </span>
-                              <div className="w-6 flex justify-center flex-shrink-0">
-                                {isHoveringName && !isShareMode && (
+                              <div class名称="w-6 flex justify-center flex-shrink-0">
+                                {isHovering名称 && !is分享Mode && (
                                   <Button
                                     size="icon"
                                     variant="ghost"
-                                    className="h-6 w-6 text-muted-foreground hover:text-foreground hidden sm:block"
+                                    class名称="h-6 w-6 text-muted-foreground hover:text-foreground hidden sm:block"
                                     onClick={(e) => {
                                       e.stopPropagation();
-                                      startEdit(file.id, "name", displayName);
+                                      start编辑(file.id, "name", display名称);
                                     }}
                                   >
-                                    <IconEdit className="h-3 w-3" />
+                                    <Icon编辑 class名称="h-3 w-3" />
                                   </Button>
                                 )}
                               </div>
@@ -827,66 +827,66 @@ export function FilesTable({
                       </div>
                     </div>
                   </TableCell>
-                  <TableCell className="h-12 px-4">
+                  <TableCell class名称="h-12 px-4">
                     <div
-                      className="flex items-center gap-1"
+                      class名称="flex items-center gap-1"
                       onMouseEnter={() => setHoveredField({ fileId: file.id, field: "description" })}
                       onMouseLeave={() => setHoveredField(null)}
                     >
-                      {isEditingDescription ? (
-                        <div className="flex items-center gap-1 flex-1">
+                      {is编辑ing描述 ? (
+                        <div class名称="flex items-center gap-1 flex-1">
                           <Input
                             ref={inputRef}
                             value={editValue}
-                            onChange={(e) => setEditValue(e.target.value)}
+                            onChange={(e) => set编辑Value(e.target.value)}
                             onKeyDown={handleKeyDown}
-                            placeholder={t("fileActions.addDescriptionPlaceholder")}
-                            className="h-8 text-sm"
+                            placeholder={t("file操作.add描述Placeholder")}
+                            class名称="h-8 text-sm"
                             onClick={(e) => e.stopPropagation()}
                           />
                           <Button
                             size="icon"
                             variant="ghost"
-                            className="h-6 w-6 text-green-600 hover:text-green-700 flex-shrink-0"
+                            class名称="h-6 w-6 text-green-600 hover:text-green-700 flex-shrink-0"
                             onClick={(e) => {
                               e.stopPropagation();
-                              saveEdit();
+                              save编辑();
                             }}
                           >
-                            <IconCheck className="h-3 w-3" />
+                            <IconCheck class名称="h-3 w-3" />
                           </Button>
                           <Button
                             size="icon"
                             variant="ghost"
-                            className="h-6 w-6 text-red-600 hover:text-red-700 flex-shrink-0"
+                            class名称="h-6 w-6 text-red-600 hover:text-red-700 flex-shrink-0"
                             onClick={(e) => {
                               e.stopPropagation();
-                              cancelEdit();
+                              cancel编辑();
                             }}
                           >
-                            <IconX className="h-3 w-3" />
+                            <IconX class名称="h-3 w-3" />
                           </Button>
                         </div>
                       ) : (
-                        <div className="flex items-center gap-1 flex-1 min-w-0">
+                        <div class名称="flex items-center gap-1 flex-1 min-w-0">
                           <span
-                            className="text-muted-foreground truncate max-w-[150px]"
-                            title={displayDescription || "-"}
+                            class名称="text-muted-foreground truncate max-w-[150px]"
+                            title={display描述 || "-"}
                           >
-                            {displayDescription || "-"}
+                            {display描述 || "-"}
                           </span>
-                          <div className="w-6 flex justify-center flex-shrink-0">
-                            {isHoveringDescription && !isShareMode && (
+                          <div class名称="w-6 flex justify-center flex-shrink-0">
+                            {isHovering描述 && !is分享Mode && (
                               <Button
                                 size="icon"
                                 variant="ghost"
-                                className="h-6 w-6 text-muted-foreground hover:text-foreground hidden sm:block"
+                                class名称="h-6 w-6 text-muted-foreground hover:text-foreground hidden sm:block"
                                 onClick={(e) => {
                                   e.stopPropagation();
-                                  startEdit(file.id, "description", displayDescription || "");
+                                  start编辑(file.id, "description", display描述 || "");
                                 }}
                               >
-                                <IconEdit className="h-3 w-3" />
+                                <Icon编辑 class名称="h-3 w-3" />
                               </Button>
                             )}
                           </div>
@@ -894,66 +894,66 @@ export function FilesTable({
                       )}
                     </div>
                   </TableCell>
-                  <TableCell className="h-12 px-4">{formatFileSize(file.size)}</TableCell>
-                  <TableCell className="h-12 px-4">{formatDateTime(file.createdAt)}</TableCell>
-                  <TableCell className="h-12 px-4">{formatDateTime(file.updatedAt || file.createdAt)}</TableCell>
-                  <TableCell className="h-12 px-4 text-right">
-                    {isShareMode ? (
+                  <TableCell class名称="h-12 px-4">{formatFileSize(file.size)}</TableCell>
+                  <TableCell class名称="h-12 px-4">{formatDateTime(file.createdAt)}</TableCell>
+                  <TableCell class名称="h-12 px-4">{formatDateTime(file.updatedAt || file.createdAt)}</TableCell>
+                  <TableCell class名称="h-12 px-4 text-right">
+                    {is分享Mode ? (
                       <Button
                         size="icon"
                         variant="ghost"
-                        className="h-8 w-8 hover:bg-muted"
-                        onClick={() => onDownload(file.objectName, file.name)}
+                        class名称="h-8 w-8 hover:bg-muted"
+                        onClick={() => on下载(file.object名称, file.name)}
                       >
-                        <IconDownload className="h-4 w-4" />
-                        <span className="sr-only">{t("filesTable.actions.download")}</span>
+                        <Icon下载 class名称="h-4 w-4" />
+                        <span class名称="sr-only">{t("filesTable.actions.download")}</span>
                       </Button>
                     ) : (
                       <DropdownMenu>
                         <DropdownMenuTrigger asChild>
-                          <Button variant="ghost" size="icon" className="h-8 w-8 hover:bg-muted cursor-pointer">
-                            <IconDotsVertical className="h-4 w-4" />
-                            <span className="sr-only">{t("filesTable.actions.menu")}</span>
+                          <Button variant="ghost" size="icon" class名称="h-8 w-8 hover:bg-muted cursor-pointer">
+                            <IconDotsVertical class名称="h-4 w-4" />
+                            <span class名称="sr-only">{t("filesTable.actions.menu")}</span>
                           </Button>
                         </DropdownMenuTrigger>
-                        <DropdownMenuContent align="end" className="w-[200px]">
+                        <DropdownMenuContent align="end" class名称="w-[200px]">
                           {onPreview && (
-                            <DropdownMenuItem className="cursor-pointer py-2" onClick={() => onPreview(file)}>
-                              <IconEye className="h-4 w-4" />
+                            <DropdownMenuItem class名称="cursor-pointer py-2" onClick={() => onPreview(file)}>
+                              <IconEye class名称="h-4 w-4" />
                               {t("filesTable.actions.preview")}
                             </DropdownMenuItem>
                           )}
                           {onRename && (
-                            <DropdownMenuItem className="cursor-pointer py-2" onClick={() => onRename(file)}>
-                              <IconEdit className="h-4 w-4" />
+                            <DropdownMenuItem class名称="cursor-pointer py-2" onClick={() => onRename(file)}>
+                              <Icon编辑 class名称="h-4 w-4" />
                               {t("filesTable.actions.edit")}
                             </DropdownMenuItem>
                           )}
                           {onMoveFile && (
-                            <DropdownMenuItem className="cursor-pointer py-2" onClick={() => onMoveFile(file)}>
-                              <IconArrowsMove className="h-4 w-4" />
+                            <DropdownMenuItem class名称="cursor-pointer py-2" onClick={() => onMoveFile(file)}>
+                              <IconArrowsMove class名称="h-4 w-4" />
                               {t("common.move")}
                             </DropdownMenuItem>
                           )}
                           <DropdownMenuItem
-                            className="cursor-pointer py-2"
-                            onClick={() => onDownload(file.objectName, file.name)}
+                            class名称="cursor-pointer py-2"
+                            onClick={() => on下载(file.object名称, file.name)}
                           >
-                            <IconDownload className="h-4 w-4" />
+                            <Icon下载 class名称="h-4 w-4" />
                             {t("filesTable.actions.download")}
                           </DropdownMenuItem>
-                          {onShare && (
-                            <DropdownMenuItem className="cursor-pointer py-2" onClick={() => onShare(file)}>
-                              <IconShare className="h-4 w-4" />
+                          {on分享 && (
+                            <DropdownMenuItem class名称="cursor-pointer py-2" onClick={() => on分享(file)}>
+                              <Icon分享 class名称="h-4 w-4" />
                               {t("filesTable.actions.share")}
                             </DropdownMenuItem>
                           )}
-                          {onDelete && (
+                          {on删除 && (
                             <DropdownMenuItem
-                              onClick={() => onDelete(file)}
-                              className="cursor-pointer py-2 text-destructive focus:text-destructive"
+                              onClick={() => on删除(file)}
+                              class名称="cursor-pointer py-2 text-destructive focus:text-destructive"
                             >
-                              <IconTrash className="h-4 w-4" />
+                              <IconTrash class名称="h-4 w-4" />
                               {t("filesTable.actions.delete")}
                             </DropdownMenuItem>
                           )}

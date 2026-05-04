@@ -4,36 +4,36 @@ import { useTranslations } from "next-intl";
 
 import { Button } from "@/components/ui/button";
 import { Dialog, DialogContent, DialogFooter, DialogHeader } from "@/components/ui/dialog";
-import { UserStatusModalProps } from "../types";
+import { User状态ModalProps } from "../types";
 
-export function UserStatusModal({ isOpen, onClose, user, onConfirm }: UserStatusModalProps) {
+export function User状态Modal({ isOpen, on关闭, user, on确认 }: User状态ModalProps) {
   const t = useTranslations();
 
   return (
-    <Dialog open={isOpen} onOpenChange={onClose}>
+    <Dialog open={isOpen} onOpenChange={on关闭}>
       <DialogContent>
-        <DialogHeader className="flex flex-col gap-1">
-          <DialogTitle className="flex items-center gap-2 font-semibold">
-            <IconUser size={24} className="mr-1" />
+        <DialogHeader class名称="flex flex-col gap-1">
+          <DialogTitle class名称="flex items-center gap-2 font-semibold">
+            <IconUser size={24} class名称="mr-1" />
             {t("users.status.title")}
           </DialogTitle>
         </DialogHeader>
-        <div className="py-4">
+        <div class名称="py-4">
           {user && (
             <p>
               {t("users.status.confirmation", {
                 action: user.isActive ? t("users.status.deactivate") : t("users.status.activate"),
-                firstName: user.firstName,
-                lastName: user.lastName,
+                first名称: user.first名称,
+                last名称: user.last名称,
               })}
             </p>
           )}
         </div>
         <DialogFooter>
-          <Button variant="outline" onClick={onClose}>
+          <Button variant="outline" onClick={on关闭}>
             {t("common.cancel")}
           </Button>
-          <Button variant={user?.isActive ? "destructive" : "default"} onClick={onConfirm}>
+          <Button variant={user?.isActive ? "destructive" : "default"} onClick={on确认}>
             {user?.isActive ? t("users.status.deactivate") : t("users.status.activate")} {t("users.status.user")}
           </Button>
         </DialogFooter>

@@ -19,13 +19,13 @@ export function useAuthProviders() {
   const [providers, setProviders] = useState<AuthProvider[]>([]);
   const [loading, setLoading] = useState(true);
   const [saving, setSaving] = useState<string | null>(null);
-  const [editingProvider, setEditingProvider] = useState<AuthProvider | null>(null);
-  const [editingFormData, setEditingFormData] = useState<Record<string, any>>({});
+  const [editingProvider, set编辑ingProvider] = useState<AuthProvider | null>(null);
+  const [editingFormData, set编辑ingFormData] = useState<Record<string, any>>({});
   const [hideDisabledProviders, setHideDisabledProviders] = useState<boolean>(false);
-  const [providerToDelete, setProviderToDelete] = useState<{
+  const [providerTo删除, setProviderTo删除] = useState<{
     id: string;
     name: string;
-    displayName: string;
+    display名称: string;
   } | null>(null);
   const [isDeleting, setIsDeleting] = useState(false);
 
@@ -84,7 +84,7 @@ export function useAuthProviders() {
       setSaving("new");
       const response = await createProvider({
         name: newProvider.name.toLowerCase().replace(/\s+/g, "-"),
-        displayName: newProvider.displayName,
+        display名称: newProvider.display名称,
         type: newProvider.type,
         icon: newProvider.icon,
         clientId: newProvider.clientId,
@@ -100,7 +100,7 @@ export function useAuthProviders() {
 
       if (data.success) {
         await loadProviders();
-        toast.success(t("authProviders.messages.providerAdded"));
+        toast.success(t("authProviders.messages.provider添加ed"));
       } else {
         toast.error(t("authProviders.messages.addFailed"));
       }
@@ -113,7 +113,7 @@ export function useAuthProviders() {
   };
 
   const editProvider = async (providerData: Partial<AuthProvider>) => {
-    if (!editingProvider || !providerData.name || !providerData.displayName) {
+    if (!editingProvider || !providerData.name || !providerData.display名称) {
       toast.error(t("authProviders.messages.fillRequiredFields"));
       return;
     }
@@ -129,7 +129,7 @@ export function useAuthProviders() {
 
       if (data.success) {
         await loadProviders();
-        setEditingProvider(null);
+        set编辑ingProvider(null);
         toast.success(t("authProviders.messages.providerUpdated"));
       } else {
         toast.error(t("authProviders.messages.updateFailed"));
@@ -150,8 +150,8 @@ export function useAuthProviders() {
 
       if (data.success) {
         setProviders((prev) => prev.filter((p) => p.id !== id));
-        toast.success(t("authProviders.messages.providerDeleted"));
-        setProviderToDelete(null);
+        toast.success(t("authProviders.messages.provider删除d"));
+        setProviderTo删除(null);
       } else {
         toast.error(t("authProviders.messages.deleteFailed"));
       }
@@ -203,25 +203,25 @@ export function useAuthProviders() {
     localStorage.setItem("hideDisabledProviders", JSON.stringify(checked));
   };
 
-  const handleEditProvider = (provider: AuthProvider) => {
+  const handle编辑Provider = (provider: AuthProvider) => {
     if (editingProvider?.id === provider.id) {
-      setEditingProvider(null);
+      set编辑ingProvider(null);
     } else {
-      setEditingProvider(provider);
+      set编辑ingProvider(provider);
     }
   };
 
-  const handleDeleteProvider = (provider: AuthProvider) => {
-    setProviderToDelete({
+  const handle删除Provider = (provider: AuthProvider) => {
+    setProviderTo删除({
       id: provider.id,
       name: provider.name,
-      displayName: provider.displayName,
+      display名称: provider.display名称,
     });
   };
 
-  const handleCancelEdit = () => {
-    setEditingProvider(null);
-    setEditingFormData({});
+  const handle取消编辑 = () => {
+    set编辑ingProvider(null);
+    set编辑ingFormData({});
   };
 
   const enabledCount = providers.filter((p) => p.enabled).length;
@@ -235,14 +235,14 @@ export function useAuthProviders() {
     editingProvider,
     editingFormData,
     hideDisabledProviders,
-    providerToDelete,
+    providerTo删除,
     isDeleting,
 
     // Computed
     enabledCount,
     filteredProviders,
 
-    // Actions
+    // 操作
     loadProviders,
     updateProvider,
     addProvider,
@@ -250,12 +250,12 @@ export function useAuthProviders() {
     deleteProvider,
     handleDragEnd,
     handleHideDisabledProvidersChange,
-    handleEditProvider,
-    handleDeleteProvider,
-    handleCancelEdit,
+    handle编辑Provider,
+    handle删除Provider,
+    handle取消编辑,
 
     // Setters
-    setEditingFormData,
-    setProviderToDelete,
+    set编辑ingFormData,
+    setProviderTo删除,
   };
 }

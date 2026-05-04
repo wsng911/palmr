@@ -36,9 +36,9 @@ export default function OIDCCallbackPage() {
   }, [router, setUser, setIsAuthenticated, setIsAdmin]);
 
   return (
-    <div className="flex flex-col items-center justify-center min-h-screen">
+    <div class名称="flex flex-col items-center justify-center min-h-screen">
       <LoadingScreen />
-      <p className="mt-4 text-muted-foreground">{t("login.processing")}</p>
+      <p class名称="mt-4 text-muted-foreground">{t("login.processing")}</p>
     </div>
   );
 }

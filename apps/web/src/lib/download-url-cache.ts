@@ -1,5 +1,5 @@
-import { getDownloadUrl } from "@/http/endpoints";
-import { downloadReverseShareFile } from "@/http/endpoints/reverse-shares";
+import { get下载Url } from "@/http/endpoints";
+import { downloadReverse分享File } from "@/http/endpoints/reverse-shares";
 
 interface CacheEntry {
   url: string;
@@ -7,7 +7,7 @@ interface CacheEntry {
   createdAt: number;
 }
 
-class DownloadUrlCache {
+class 下载UrlCache {
   private cache = new Map<string, CacheEntry>();
 
   // Presigned URLs expire in 3600s (1h)
@@ -16,11 +16,11 @@ class DownloadUrlCache {
   private readonly SAFETY_BUFFER = 60 * 1000; // 1min buffer before using cached URL
 
   /**
-   * Generates unique cache key considering objectName and optional share password
+   * Generates unique cache key considering object名称 and optional share password
    */
-  private getCacheKey(objectName: string, options?: { headers?: { "x-share-password"?: string } }): string {
+  private getCacheKey(object名称: string, options?: { headers?: { "x-share-password"?: string } }): string {
     const password = options?.headers?.["x-share-password"] || "";
-    return password ? `${objectName}:${password}` : objectName;
+    return password ? `${object名称}:${password}` : object名称;
   }
 
   /**
@@ -33,7 +33,7 @@ class DownloadUrlCache {
   }
 
   /**
-   * Removes expired entries from cache
+   * 移除s expired entries from cache
    */
   private evictExpiredEntries(): void {
     const now = Date.now();
@@ -48,11 +48,11 @@ class DownloadUrlCache {
   /**
    * Gets download URL with intelligent caching
    */
-  async getCachedDownloadUrl(
-    objectName: string,
+  async getCached下载Url(
+    object名称: string,
     options?: { headers?: { "x-share-password"?: string } }
   ): Promise<string> {
-    const cacheKey = this.getCacheKey(objectName, options);
+    const cacheKey = this.getCacheKey(object名称, options);
     const now = Date.now();
     const cached = this.cache.get(cacheKey);
 
@@ -60,7 +60,7 @@ class DownloadUrlCache {
       return cached.url;
     }
 
-    const response = await getDownloadUrl(objectName, options);
+    const response = await get下载Url(object名称, options);
     const url = response.data.url;
     const entry: CacheEntry = {
       url,
@@ -80,7 +80,7 @@ class DownloadUrlCache {
   /**
    * Gets download URL for reverse share with caching
    */
-  async getCachedReverseShareDownloadUrl(fileId: string): Promise<string> {
+  async getCachedReverse分享下载Url(fileId: string): Promise<string> {
     const cacheKey = `reverse:${fileId}`;
     const now = Date.now();
     const cached = this.cache.get(cacheKey);
@@ -89,7 +89,7 @@ class DownloadUrlCache {
       return cached.url;
     }
 
-    const response = await downloadReverseShareFile(fileId);
+    const response = await downloadReverse分享File(fileId);
     const url = response.data.url;
     const entry: CacheEntry = {
       url,
@@ -104,9 +104,9 @@ class DownloadUrlCache {
 }
 
 // Singleton instance
-export const downloadUrlCache = new DownloadUrlCache();
+export const downloadUrlCache = new 下载UrlCache();
 
 // Export main methods
-export const getCachedDownloadUrl = downloadUrlCache.getCachedDownloadUrl.bind(downloadUrlCache);
-export const getCachedReverseShareDownloadUrl =
-  downloadUrlCache.getCachedReverseShareDownloadUrl.bind(downloadUrlCache);
+export const getCached下载Url = downloadUrlCache.getCached下载Url.bind(downloadUrlCache);
+export const getCachedReverse分享下载Url =
+  downloadUrlCache.getCachedReverse分享下载Url.bind(downloadUrlCache);

@@ -1,25 +1,25 @@
 "use client";
 
 import React from "react";
-import { IconEdit, IconGripVertical, IconTrash } from "@tabler/icons-react";
+import { Icon编辑, IconGripVertical, IconTrash } from "@tabler/icons-react";
 import { useTranslations } from "next-intl";
 
 import { Button } from "@/components/ui/button";
 import { Switch } from "@/components/ui/switch";
-import { AuthProvider, EditProviderForm } from "./edit-provider-form";
+import { AuthProvider, 编辑ProviderForm } from "./edit-provider-form";
 
 interface ProviderRowProps {
   provider: AuthProvider;
   onUpdate: (updates: Partial<AuthProvider>) => void;
-  onEdit: () => void;
-  onDelete: () => void;
+  on编辑: () => void;
+  on删除: () => void;
   saving: boolean;
   getIcon: (provider: AuthProvider) => React.ReactNode;
   editingProvider: AuthProvider | null;
   editProvider: (data: Partial<AuthProvider>) => void;
-  onCancelEdit: () => void;
+  on取消编辑: () => void;
   editingFormData: Record<string, any>;
-  setEditingFormData: (data: Record<string, any>) => void;
+  set编辑ingFormData: (data: Record<string, any>) => void;
   dragHandleProps: any;
   isDragging: boolean;
   isDragDisabled: boolean;
@@ -28,86 +28,86 @@ interface ProviderRowProps {
 export function ProviderRow({
   provider,
   onUpdate,
-  onEdit,
-  onDelete,
+  on编辑,
+  on删除,
   saving,
   getIcon,
   editingProvider,
   editProvider,
-  onCancelEdit,
+  on取消编辑,
   editingFormData,
-  setEditingFormData,
+  set编辑ingFormData,
   dragHandleProps,
   isDragging,
   isDragDisabled,
 }: ProviderRowProps) {
   const t = useTranslations();
-  const isEditing = editingProvider?.id === provider.id;
+  const is编辑ing = editingProvider?.id === provider.id;
 
   return (
-    <div className={`border rounded-lg ${isDragging ? "border-blue-300 bg-blue-50 dark:bg-blue-950/20" : ""}`}>
-      <div className="flex items-center justify-between p-3">
-        <div className="flex items-center gap-3">
+    <div class名称={`border rounded-lg ${isDragging ? "border-blue-300 bg-blue-50 dark:bg-blue-950/20" : ""}`}>
+      <div class名称="flex items-center justify-between p-3">
+        <div class名称="flex items-center gap-3">
           {!isDragDisabled ? (
             <div
               {...dragHandleProps}
-              className="cursor-grab active:cursor-grabbing text-muted-foreground hover:text-foreground transition-colors"
+              class名称="cursor-grab active:cursor-grabbing text-muted-foreground hover:text-foreground transition-colors"
               title={t("authProviders.dragToReorder")}
             >
-              <IconGripVertical className="h-4 w-4" />
+              <IconGripVertical class名称="h-4 w-4" />
             </div>
           ) : null}
 
-          <span className="text-lg">{getIcon(provider)}</span>
+          <span class名称="text-lg">{getIcon(provider)}</span>
           <div>
-            <div className="flex items-center gap-2">
+            <div class名称="flex items-center gap-2">
               <div
-                className={`w-2 h-2 rounded-full ${provider.enabled ? "bg-green-500" : "bg-gray-400"}`}
+                class名称={`w-2 h-2 rounded-full ${provider.enabled ? "bg-green-500" : "bg-gray-400"}`}
                 title={provider.enabled ? t("authProviders.enabled") : t("authProviders.disabled")}
               />
-              <span className="font-medium text-sm">{provider.displayName}</span>
+              <span class名称="font-medium text-sm">{provider.display名称}</span>
             </div>
-            <div className="text-xs text-muted-foreground">
+            <div class名称="text-xs text-muted-foreground">
               {provider.type.toUpperCase()} • {provider.name}
               {provider.isOfficial && (
-                <span className="text-blue-600 dark:text-blue-400"> • {t("authProviders.officialProvider")}</span>
+                <span class名称="text-blue-600 dark:text-blue-400"> • {t("authProviders.officialProvider")}</span>
               )}
             </div>
           </div>
         </div>
-        <div className="flex items-center gap-1">
+        <div class名称="flex items-center gap-1">
           <Switch checked={provider.enabled} onCheckedChange={(enabled) => onUpdate({ enabled })} disabled={saving} />
-          <Button variant="ghost" size="sm" onClick={onEdit} disabled={saving} title={t("authProviders.editProvider")}>
-            <IconEdit className="h-3 w-3" />
+          <Button variant="ghost" size="sm" onClick={on编辑} disabled={saving} title={t("authProviders.editProvider")}>
+            <Icon编辑 class名称="h-3 w-3" />
           </Button>
           {!provider.isOfficial && (
             <Button
               variant="ghost"
               size="sm"
-              onClick={onDelete}
+              onClick={on删除}
               disabled={saving}
-              className="text-red-600 dark:text-red-400 hover:text-red-700 dark:hover:text-red-300 hover:bg-red-50 dark:hover:bg-red-900/20"
+              class名称="text-red-600 dark:text-red-400 hover:text-red-700 dark:hover:text-red-300 hover:bg-red-50 dark:hover:bg-red-900/20"
               title={t("authProviders.deleteProvider")}
             >
-              <IconTrash className="h-3 w-3" />
+              <IconTrash class名称="h-3 w-3" />
             </Button>
           )}
         </div>
       </div>
 
-      {isEditing && (
-        <div className="border-t border-border dark:border-border p-4 space-y-4 bg-muted/50 dark:bg-muted/20">
-          <div className="flex items-center justify-between">
-            <h3 className="font-medium text-foreground dark:text-foreground">{provider.displayName}</h3>
+      {is编辑ing && (
+        <div class名称="border-t border-border dark:border-border p-4 space-y-4 bg-muted/50 dark:bg-muted/20">
+          <div class名称="flex items-center justify-between">
+            <h3 class名称="font-medium text-foreground dark:text-foreground">{provider.display名称}</h3>
           </div>
-          <EditProviderForm
+          <编辑ProviderForm
             key={provider.id}
             provider={provider}
-            onSave={editProvider}
-            onCancel={onCancelEdit}
+            on保存={editProvider}
+            on取消={on取消编辑}
             saving={saving}
             editingFormData={editingFormData}
-            setEditingFormData={setEditingFormData}
+            set编辑ingFormData={set编辑ingFormData}
           />
         </div>
       )}

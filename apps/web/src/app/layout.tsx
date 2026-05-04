@@ -21,7 +21,7 @@ import { Favicon } from "@/components/layout/favicon";
 import { DynamicToaster } from "@/components/ui/dynamic-toaster";
 import { useAppInfo } from "@/contexts/app-info-context";
 import { AuthProvider } from "@/contexts/auth-context";
-import { ShareProvider } from "@/contexts/share-context";
+import { 分享Provider } from "@/contexts/share-context";
 import { ThemeColorProvider } from "../providers/theme-color-provider";
 import { ThemeProvider } from "../providers/theme-provider";
 
@@ -113,14 +113,14 @@ export default async function RootLayout({
         <Favicon />
       </head>
       <body
-        className={`${outfit.variable} ${inter.variable} ${roboto.variable} ${openSans.variable} ${poppins.variable} ${nunito.variable} ${lato.variable} ${montserrat.variable} ${sourceSans.variable} ${raleway.variable} ${workSans.variable} font-sans antialiased`}
+        class名称={`${outfit.variable} ${inter.variable} ${roboto.variable} ${openSans.variable} ${poppins.variable} ${nunito.variable} ${lato.variable} ${montserrat.variable} ${sourceSans.variable} ${raleway.variable} ${workSans.variable} font-sans antialiased`}
       >
         <NextIntlClientProvider>
           <ThemeProvider attribute="class" defaultTheme="system" enableSystem disableTransitionOnChange>
             <ThemeColorProvider>
               <AuthProvider>
                 <RedirectHandler>
-                  <ShareProvider>{children}</ShareProvider>
+                  <分享Provider>{children}</分享Provider>
                 </RedirectHandler>
               </AuthProvider>
               <DynamicToaster />

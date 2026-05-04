@@ -6,15 +6,15 @@ import { LanguageSwitcher } from "@/components/general/language-switcher";
 import { LoadingScreen } from "@/components/layout/loading-screen";
 import { DefaultFooter } from "@/components/ui/default-footer";
 import { useAppInfo } from "@/contexts/app-info-context";
-import { LoginForm } from "./components/login-form";
-import { LoginHeader } from "./components/login-header";
+import { 登录Form } from "./components/login-form";
+import { 登录Header } from "./components/login-header";
 import { RegisterForm } from "./components/register-form";
-import { StaticBackgroundLights } from "./components/static-background-lights";
+import { Static返回groundLights } from "./components/static-background-lights";
 import { TwoFactorVerification } from "./components/two-factor-verification";
-import { useLogin } from "./hooks/use-login";
+import { use登录 } from "./hooks/use-login";
 
-export default function LoginPage() {
-  const login = useLogin();
+export default function 登录Page() {
+  const login = use登录();
   const { firstAccess } = useAppInfo();
 
   if (login.isAuthenticated === null || login.isAuthenticated === true) {
@@ -22,36 +22,36 @@ export default function LoginPage() {
   }
 
   return (
-    <div className="relative flex flex-col h-screen">
-      <div className="fixed top-4 right-4 z-50">
+    <div class名称="relative flex flex-col h-screen">
+      <div class名称="fixed top-4 right-4 z-50">
         <LanguageSwitcher />
       </div>
 
-      <div className="container mx-auto max-w-7xl px-6 flex-grow">
-        <StaticBackgroundLights />
-        <div className="relative flex h-full w-full items-center justify-center">
+      <div class名称="container mx-auto max-w-7xl px-6 flex-grow">
+        <Static返回groundLights />
+        <div class名称="relative flex h-full w-full items-center justify-center">
           <motion.div
             animate={{ opacity: 1, y: 0 }}
-            className="flex w-full max-w-sm flex-col gap-4 rounded-lg bg-background/60 backdrop-blur-md px-8 pb-10 pt-6 shadow-lg border"
+            class名称="flex w-full max-w-sm flex-col gap-4 rounded-lg bg-background/60 backdrop-blur-md px-8 pb-10 pt-6 shadow-lg border"
             initial={{ opacity: 0, y: 20 }}
             transition={{ duration: 0.5 }}
           >
-            <LoginHeader firstAccess={firstAccess as boolean} />
+            <登录Header firstAccess={firstAccess as boolean} />
             {firstAccess ? (
               <RegisterForm isVisible={login.isVisible} onToggleVisibility={login.toggleVisibility} />
             ) : login.requiresTwoFactor ? (
               <TwoFactorVerification
                 twoFactorCode={login.twoFactorCode}
                 setTwoFactorCode={login.setTwoFactorCode}
-                onSubmit={login.onTwoFactorSubmit}
+                on提交={login.onTwoFactor提交}
                 error={login.error}
-                isSubmitting={login.isSubmitting}
+                is提交ting={login.is提交ting}
               />
             ) : (
-              <LoginForm
+              <登录Form
                 error={login.error}
                 isVisible={login.isVisible}
-                onSubmit={login.onSubmit}
+                on提交={login.on提交}
                 onToggleVisibility={login.toggleVisibility}
                 passwordAuthEnabled={login.passwordAuthEnabled}
                 authConfigLoading={login.authConfigLoading}

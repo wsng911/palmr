@@ -5,13 +5,13 @@ import {
   IconAlertTriangle,
   IconCalendar,
   IconClock,
-  IconCopy,
+  Icon复制,
   IconDeviceDesktop,
   IconDeviceMobile,
   IconDevices,
-  IconDownload,
+  Icon下载,
   IconEye,
-  IconEyeClosed,
+  IconEye关闭d,
   IconKey,
   IconShield,
   IconShieldCheck,
@@ -21,11 +21,11 @@ import { useTranslations } from "next-intl";
 
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
+import { Card, CardContent, Card描述, CardHeader, CardTitle } from "@/components/ui/card";
 import {
   Dialog,
   DialogContent,
-  DialogDescription,
+  Dialog描述,
   DialogFooter,
   DialogHeader,
   DialogTitle,
@@ -46,41 +46,41 @@ export function TwoFactorForm() {
     setupData,
     backupCodes,
     verificationCode,
-    disablePassword,
+    disable密码,
     isSetupModalOpen,
     isDisableModalOpen,
-    isBackupCodesModalOpen,
+    is返回upCodesModalOpen,
     setVerificationCode,
-    setDisablePassword,
+    setDisable密码,
     setIsSetupModalOpen,
     setIsDisableModalOpen,
-    setIsBackupCodesModalOpen,
+    setIs返回upCodesModalOpen,
     startSetup,
     verifySetup,
     disable2FA,
-    generateNewBackupCodes,
-    downloadBackupCodes,
-    copyBackupCodes,
+    generateNew返回upCodes,
+    download返回upCodes,
+    copy返回upCodes,
   } = useTwoFactor();
 
   const {
     isLoading: devicesLoading,
     devices,
-    isRemoveModalOpen,
-    isRemoveAllModalOpen,
-    deviceToRemove,
+    is移除ModalOpen,
+    is移除AllModalOpen,
+    deviceTo移除,
     isRemoving,
-    setIsRemoveModalOpen,
-    setIsRemoveAllModalOpen,
-    handleRemoveDevice,
-    confirmRemoveDevice,
-    handleRemoveAllDevices,
-    confirmRemoveAllDevices,
-    formatDeviceName,
+    setIs移除ModalOpen,
+    setIs移除AllModalOpen,
+    handle移除Device,
+    confirm移除Device,
+    handle移除AllDevices,
+    confirm移除AllDevices,
+    formatDevice名称,
     formatDate,
   } = useTrustedDevices();
 
-  const [showPassword, setShowPassword] = useState(false);
+  const [show密码, setShow密码] = useState(false);
 
   const getDeviceIcon = (userAgent: string) => {
     if (!userAgent) return IconDevices;
@@ -96,11 +96,11 @@ export function TwoFactorForm() {
     return (
       <Card>
         <CardHeader>
-          <CardTitle className="flex items-center gap-2">
-            <IconShield className="h-5 w-5" />
+          <CardTitle class名称="flex items-center gap-2">
+            <IconShield class名称="h-5 w-5" />
             {t("twoFactor.title")}
           </CardTitle>
-          <CardDescription>{t("common.loadingSimple")}</CardDescription>
+          <Card描述>{t("common.loadingSimple")}</Card描述>
         </CardHeader>
       </Card>
     );
@@ -110,53 +110,53 @@ export function TwoFactorForm() {
     <>
       <Card>
         <CardHeader>
-          <CardTitle className="flex items-center gap-2">
+          <CardTitle class名称="flex items-center gap-2">
             {status.enabled ? (
-              <IconShieldCheck className="h-5 w-5 text-green-600" />
+              <IconShieldCheck class名称="h-5 w-5 text-green-600" />
             ) : (
-              <IconShield className="h-5 w-5" />
+              <IconShield class名称="h-5 w-5" />
             )}
             {t("twoFactor.title")}
           </CardTitle>
-          <CardDescription>{status.enabled ? t("twoFactor.enabled") : t("twoFactor.description")}</CardDescription>
+          <Card描述>{status.enabled ? t("twoFactor.enabled") : t("twoFactor.description")}</Card描述>
         </CardHeader>
-        <CardContent className="space-y-4">
-          <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between sm:gap-0">
+        <CardContent class名称="space-y-4">
+          <div class名称="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between sm:gap-0">
             <div>
-              <p className="font-medium">
+              <p class名称="font-medium">
                 {t("twoFactor.status.label")}{" "}
                 {status.enabled ? t("twoFactor.status.enabled") : t("twoFactor.status.disabled")}
               </p>
               {status.enabled && (
-                <p className="text-sm text-muted-foreground">
-                  {t("twoFactor.backupCodes.available", { count: status.availableBackupCodes })}
+                <p class名称="text-sm text-muted-foreground">
+                  {t("twoFactor.backupCodes.available", { count: status.available返回upCodes })}
                 </p>
               )}
             </div>
-            <div className="flex flex-col sm:flex-row gap-2 w-full sm:w-auto">
+            <div class名称="flex flex-col sm:flex-row gap-2 w-full sm:w-auto">
               {status.enabled ? (
                 <>
                   <Button
                     variant="outline"
-                    onClick={generateNewBackupCodes}
+                    onClick={generateNew返回upCodes}
                     disabled={isLoading}
-                    className="w-full sm:w-auto"
+                    class名称="w-full sm:w-auto"
                   >
-                    <IconKey className="h-4 w-4" />
+                    <IconKey class名称="h-4 w-4" />
                     {t("twoFactor.backupCodes.generateNew")}
                   </Button>
                   <Button
                     variant="destructive"
                     onClick={() => setIsDisableModalOpen(true)}
                     disabled={isLoading}
-                    className="w-full sm:w-auto"
+                    class名称="w-full sm:w-auto"
                   >
                     {t("twoFactor.buttons.disable2FA")}
                   </Button>
                 </>
               ) : (
-                <Button onClick={startSetup} disabled={isLoading} className="w-full sm:w-auto">
-                  <IconShield className="h-4 w-4" />
+                <Button onClick={startSetup} disabled={isLoading} class名称="w-full sm:w-auto">
+                  <IconShield class名称="h-4 w-4" />
                   {t("twoFactor.buttons.enable2FA")}
                 </Button>
               )}
@@ -166,63 +166,63 @@ export function TwoFactorForm() {
           {/* Trusted Devices Section - Only shown when 2FA is enabled */}
           {status.enabled && (
             <>
-              <Separator className="my-6" />
+              <Separator class名称="my-6" />
 
-              <div className="space-y-4">
-                <div className="flex items-center justify-between">
-                  <div className="flex items-center gap-2">
-                    <IconDevices className="h-5 w-5 text-muted-foreground" />
-                    <h3 className="text-lg font-semibold">{t("twoFactor.trustedDevices.title")}</h3>
+              <div class名称="space-y-4">
+                <div class名称="flex items-center justify-between">
+                  <div class名称="flex items-center gap-2">
+                    <IconDevices class名称="h-5 w-5 text-muted-foreground" />
+                    <h3 class名称="text-lg font-semibold">{t("twoFactor.trustedDevices.title")}</h3>
                   </div>
                   {devices.length > 0 && (
                     <Button
                       variant="ghost"
                       size="sm"
-                      onClick={handleRemoveAllDevices}
+                      onClick={handle移除AllDevices}
                       disabled={isRemoving}
-                      className="text-muted-foreground hover:text-destructive"
+                      class名称="text-muted-foreground hover:text-destructive"
                     >
-                      <IconTrash className="h-4 w-4" />
+                      <IconTrash class名称="h-4 w-4" />
                       {t("twoFactor.trustedDevices.removeAll")}
                     </Button>
                   )}
                 </div>
-                <p className="text-sm text-muted-foreground">{t("twoFactor.trustedDevices.description")}</p>
+                <p class名称="text-sm text-muted-foreground">{t("twoFactor.trustedDevices.description")}</p>
 
                 {devicesLoading ? (
-                  <div className="text-center py-8">
-                    <p className="text-muted-foreground">{t("twoFactor.trustedDevices.loading")}</p>
+                  <div class名称="text-center py-8">
+                    <p class名称="text-muted-foreground">{t("twoFactor.trustedDevices.loading")}</p>
                   </div>
                 ) : devices.length === 0 ? (
-                  <div className="text-center py-12">
-                    <IconDevices className="h-12 w-12 mx-auto text-muted-foreground mb-4" />
-                    <p className="text-muted-foreground text-sm">{t("twoFactor.trustedDevices.noDevices")}</p>
-                    <p className="text-xs text-muted-foreground/70 mt-2">
-                      {t("twoFactor.trustedDevices.noDevicesDescription")}
+                  <div class名称="text-center py-12">
+                    <IconDevices class名称="h-12 w-12 mx-auto text-muted-foreground mb-4" />
+                    <p class名称="text-muted-foreground text-sm">{t("twoFactor.trustedDevices.noDevices")}</p>
+                    <p class名称="text-xs text-muted-foreground/70 mt-2">
+                      {t("twoFactor.trustedDevices.noDevices描述")}
                     </p>
                   </div>
                 ) : (
-                  <div className="border rounded-lg overflow-hidden">
+                  <div class名称="border rounded-lg overflow-hidden">
                     <Table>
                       <TableHeader>
-                        <TableRow className="bg-muted/50">
-                          <TableHead className="w-12"></TableHead>
-                          <TableHead className="font-semibold">
+                        <TableRow class名称="bg-muted/50">
+                          <TableHead class名称="w-12"></TableHead>
+                          <TableHead class名称="font-semibold">
                             {t("twoFactor.trustedDevices.tableHeaders.device")}
                           </TableHead>
-                          <TableHead className="font-semibold">
+                          <TableHead class名称="font-semibold">
                             {t("twoFactor.trustedDevices.tableHeaders.added")}
                           </TableHead>
-                          <TableHead className="font-semibold">
+                          <TableHead class名称="font-semibold">
                             {t("twoFactor.trustedDevices.tableHeaders.expires")}
                           </TableHead>
-                          <TableHead className="font-semibold">
+                          <TableHead class名称="font-semibold">
                             {t("twoFactor.trustedDevices.tableHeaders.lastUsed")}
                           </TableHead>
-                          <TableHead className="font-semibold">
-                            {t("twoFactor.trustedDevices.tableHeaders.ipAddress")}
+                          <TableHead class名称="font-semibold">
+                            {t("twoFactor.trustedDevices.tableHeaders.ip添加ress")}
                           </TableHead>
-                          <TableHead className="w-20 text-center font-semibold">
+                          <TableHead class名称="w-20 text-center font-semibold">
                             {t("twoFactor.trustedDevices.tableHeaders.actions")}
                           </TableHead>
                         </TableRow>
@@ -234,59 +234,59 @@ export function TwoFactorForm() {
 
                           return (
                             <TableRow key={device.id}>
-                              <TableCell className="text-center">
-                                <DeviceIcon className="h-4 w-4 text-muted-foreground" />
+                              <TableCell class名称="text-center">
+                                <DeviceIcon class名称="h-4 w-4 text-muted-foreground" />
                               </TableCell>
                               <TableCell>
-                                <div className="flex items-center gap-2">
-                                  <span className={`font-medium ${isExpired ? "text-muted-foreground" : ""}`}>
-                                    {formatDeviceName(device)}
+                                <div class名称="flex items-center gap-2">
+                                  <span class名称={`font-medium ${isExpired ? "text-muted-foreground" : ""}`}>
+                                    {formatDevice名称(device)}
                                   </span>
                                   {isExpired && (
-                                    <Badge variant="secondary" className="text-xs text-destructive">
+                                    <Badge variant="secondary" class名称="text-xs text-destructive">
                                       {t("twoFactor.trustedDevices.status.expired")}
                                     </Badge>
                                   )}
                                 </div>
                               </TableCell>
                               <TableCell>
-                                <div className="flex items-center gap-1 text-sm text-muted-foreground">
-                                  <IconCalendar className="h-3 w-3" />
+                                <div class名称="flex items-center gap-1 text-sm text-muted-foreground">
+                                  <IconCalendar class名称="h-3 w-3" />
                                   <span>{formatDate(device.createdAt)}</span>
                                 </div>
                               </TableCell>
                               <TableCell>
                                 <div
-                                  className={`flex items-center gap-1 text-sm ${isExpired ? "text-destructive" : "text-muted-foreground"}`}
+                                  class名称={`flex items-center gap-1 text-sm ${isExpired ? "text-destructive" : "text-muted-foreground"}`}
                                 >
-                                  <IconClock className="h-3 w-3" />
+                                  <IconClock class名称="h-3 w-3" />
                                   <span>{formatDate(device.expiresAt)}</span>
                                 </div>
                               </TableCell>
                               <TableCell>
                                 {device.lastUsedAt ? (
-                                  <div className="flex items-center gap-1 text-sm text-muted-foreground">
-                                    <IconClock className="h-3 w-3" />
+                                  <div class名称="flex items-center gap-1 text-sm text-muted-foreground">
+                                    <IconClock class名称="h-3 w-3" />
                                     <span>{formatDate(device.lastUsedAt)}</span>
                                   </div>
                                 ) : (
-                                  <span className="text-sm text-muted-foreground">
+                                  <span class名称="text-sm text-muted-foreground">
                                     {t("twoFactor.trustedDevices.status.never")}
                                   </span>
                                 )}
                               </TableCell>
                               <TableCell>
-                                <span className="text-sm text-muted-foreground font-mono">{device.ipAddress}</span>
+                                <span class名称="text-sm text-muted-foreground font-mono">{device.ip添加ress}</span>
                               </TableCell>
-                              <TableCell className="text-center">
+                              <TableCell class名称="text-center">
                                 <Button
                                   variant="ghost"
                                   size="sm"
-                                  onClick={() => handleRemoveDevice(device)}
+                                  onClick={() => handle移除Device(device)}
                                   disabled={isRemoving}
-                                  className="text-muted-foreground hover:text-destructive h-8 w-8 p-0"
+                                  class名称="text-muted-foreground hover:text-destructive h-8 w-8 p-0"
                                 >
-                                  <IconTrash className="h-4 w-4" />
+                                  <IconTrash class名称="h-4 w-4" />
                                 </Button>
                               </TableCell>
                             </TableRow>
@@ -304,40 +304,40 @@ export function TwoFactorForm() {
 
       {/* Setup Modal */}
       <Dialog open={isSetupModalOpen} onOpenChange={setIsSetupModalOpen}>
-        <DialogContent className="max-w-md">
+        <DialogContent class名称="max-w-md">
           <DialogHeader>
             <DialogTitle>{t("twoFactor.setup.title")}</DialogTitle>
-            <DialogDescription>{t("twoFactor.setup.description")}</DialogDescription>
+            <Dialog描述>{t("twoFactor.setup.description")}</Dialog描述>
           </DialogHeader>
 
           {setupData && (
-            <div className="space-y-4">
+            <div class名称="space-y-4">
               {/* QR Code */}
-              <div className="flex justify-center">
-                <img src={setupData.qrCode} alt="2FA QR Code" className="w-48 h-48 border rounded-lg" />
+              <div class名称="flex justify-center">
+                <img src={setupData.qrCode} alt="2FA QR Code" class名称="w-48 h-48 border rounded-lg" />
               </div>
 
               {/* Manual Entry */}
               <div>
-                <Label className="text-sm font-medium">{t("twoFactor.setup.manualEntryKey")}</Label>
-                <div className="flex items-center gap-2 mt-1">
-                  <Input value={setupData.manualEntryKey} readOnly className="font-mono text-xs" />
+                <Label class名称="text-sm font-medium">{t("twoFactor.setup.manualEntryKey")}</Label>
+                <div class名称="flex items-center gap-2 mt-1">
+                  <Input value={setupData.manualEntryKey} readOnly class名称="font-mono text-xs" />
                   <Button
                     size="sm"
                     variant="outline"
                     onClick={() => navigator.clipboard.writeText(setupData.manualEntryKey)}
                   >
-                    <IconCopy className="h-4 w-4" />
+                    <Icon复制 class名称="h-4 w-4" />
                   </Button>
                 </div>
               </div>
 
               {/* Verification Code */}
               <div>
-                <Label htmlFor="verification-code" className="mb-2">
+                <Label htmlFor="verification-code" class名称="mb-2">
                   {t("twoFactor.setup.verificationCode")}
                 </Label>
-                <div className="flex justify-start">
+                <div class名称="flex justify-start">
                   <InputOTP maxLength={6} value={verificationCode} onChange={setVerificationCode}>
                     <InputOTPGroup>
                       <InputOTPSlot index={0} />
@@ -349,8 +349,8 @@ export function TwoFactorForm() {
                     </InputOTPGroup>
                   </InputOTP>
                 </div>
-                <span className="text-sm text-muted-foreground mt-1">
-                  {t("twoFactor.setup.verificationCodeDescription")}
+                <span class名称="text-sm text-muted-foreground mt-1">
+                  {t("twoFactor.setup.verificationCode描述")}
                 </span>
               </div>
             </div>
@@ -369,36 +369,36 @@ export function TwoFactorForm() {
 
       {/* Disable Modal */}
       <Dialog open={isDisableModalOpen} onOpenChange={setIsDisableModalOpen}>
-        <DialogContent className="max-w-md">
+        <DialogContent class名称="max-w-md">
           <DialogHeader>
             <DialogTitle>{t("twoFactor.disable.title")}</DialogTitle>
-            <DialogDescription>{t("twoFactor.disable.description")}</DialogDescription>
+            <Dialog描述>{t("twoFactor.disable.description")}</Dialog描述>
           </DialogHeader>
 
-          <div className="space-y-4">
+          <div class名称="space-y-4">
             <div>
-              <Label htmlFor="disable-password" className="mb-2">
+              <Label htmlFor="disable-password" class名称="mb-2">
                 {t("twoFactor.disable.password")}
               </Label>
-              <div className="relative">
+              <div class名称="relative">
                 <Input
                   id="disable-password"
-                  type={showPassword ? "text" : "password"}
+                  type={show密码 ? "text" : "password"}
                   placeholder={t("twoFactor.disable.passwordPlaceholder")}
-                  value={disablePassword}
-                  onChange={(e) => setDisablePassword(e.target.value)}
+                  value={disable密码}
+                  onChange={(e) => setDisable密码(e.target.value)}
                 />
                 <Button
                   type="button"
                   variant="ghost"
                   size="sm"
-                  className="absolute right-0 top-0 h-full px-3 py-2 hover:bg-transparent"
-                  onClick={() => setShowPassword(!showPassword)}
+                  class名称="absolute right-0 top-0 h-full px-3 py-2 hover:bg-transparent"
+                  onClick={() => setShow密码(!show密码)}
                 >
-                  {showPassword ? (
-                    <IconEye className="h-4 w-4 text-muted-foreground" />
+                  {show密码 ? (
+                    <IconEye class名称="h-4 w-4 text-muted-foreground" />
                   ) : (
-                    <IconEyeClosed className="h-4 w-4 text-muted-foreground" />
+                    <IconEye关闭d class名称="h-4 w-4 text-muted-foreground" />
                   )}
                 </Button>
               </div>
@@ -409,44 +409,44 @@ export function TwoFactorForm() {
             <Button variant="outline" onClick={() => setIsDisableModalOpen(false)} disabled={isLoading}>
               {t("twoFactor.disable.cancel")}
             </Button>
-            <Button variant="destructive" onClick={disable2FA} disabled={isLoading || !disablePassword}>
+            <Button variant="destructive" onClick={disable2FA} disabled={isLoading || !disable密码}>
               {t("twoFactor.disable.confirm")}
             </Button>
           </DialogFooter>
         </DialogContent>
       </Dialog>
 
-      {/* Backup Codes Modal */}
-      <Dialog open={isBackupCodesModalOpen} onOpenChange={setIsBackupCodesModalOpen}>
-        <DialogContent className="max-w-md">
+      {/* 返回up Codes Modal */}
+      <Dialog open={is返回upCodesModalOpen} onOpenChange={setIs返回upCodesModalOpen}>
+        <DialogContent class名称="max-w-md">
           <DialogHeader>
             <DialogTitle>{t("twoFactor.backupCodes.title")}</DialogTitle>
-            <DialogDescription>{t("twoFactor.backupCodes.description")}</DialogDescription>
+            <Dialog描述>{t("twoFactor.backupCodes.description")}</Dialog描述>
           </DialogHeader>
 
-          <div className="space-y-4">
-            <div className="bg-muted p-4 rounded-lg">
-              <div className="grid grid-cols-2 gap-2 font-mono text-sm">
+          <div class名称="space-y-4">
+            <div class名称="bg-muted p-4 rounded-lg">
+              <div class名称="grid grid-cols-2 gap-2 font-mono text-sm">
                 {backupCodes.map((code, index) => (
-                  <div key={index} className="text-center py-1">
+                  <div key={index} class名称="text-center py-1">
                     {code}
                   </div>
                 ))}
               </div>
             </div>
 
-            <div className="flex gap-2">
-              <Button variant="outline" onClick={downloadBackupCodes} className="flex-1">
-                <IconDownload className="h-4 w-4" />
+            <div class名称="flex gap-2">
+              <Button variant="outline" onClick={download返回upCodes} class名称="flex-1">
+                <Icon下载 class名称="h-4 w-4" />
                 {t("twoFactor.backupCodes.download")}
               </Button>
-              <Button variant="outline" onClick={copyBackupCodes} className="flex-1">
-                <IconCopy className="h-4 w-4" />
+              <Button variant="outline" onClick={copy返回upCodes} class名称="flex-1">
+                <Icon复制 class名称="h-4 w-4" />
                 {t("twoFactor.backupCodes.copyToClipboard")}
               </Button>
             </div>
 
-            <div className="text-sm text-muted-foreground">
+            <div class名称="text-sm text-muted-foreground">
               {t.raw("twoFactor.backupCodes.instructions").map((instruction: string, index: number) => (
                 <p key={index}>{instruction}</p>
               ))}
@@ -454,39 +454,39 @@ export function TwoFactorForm() {
           </div>
 
           <DialogFooter>
-            <Button onClick={() => setIsBackupCodesModalOpen(false)}>{t("twoFactor.backupCodes.savedMessage")}</Button>
+            <Button onClick={() => setIs返回upCodesModalOpen(false)}>{t("twoFactor.backupCodes.savedMessage")}</Button>
           </DialogFooter>
         </DialogContent>
       </Dialog>
 
-      {/* Remove Device Modal */}
-      <Dialog open={isRemoveModalOpen} onOpenChange={setIsRemoveModalOpen}>
-        <DialogContent className="max-w-md">
+      {/* 移除 Device Modal */}
+      <Dialog open={is移除ModalOpen} onOpenChange={setIs移除ModalOpen}>
+        <DialogContent class名称="max-w-md">
           <DialogHeader>
-            <DialogTitle className="flex items-center gap-2">
-              <IconAlertTriangle className="h-5 w-5 text-destructive" />
+            <DialogTitle class名称="flex items-center gap-2">
+              <IconAlertTriangle class名称="h-5 w-5 text-destructive" />
               {t("twoFactor.trustedDevices.modals.removeDevice.title")}
             </DialogTitle>
-            <DialogDescription>{t("twoFactor.trustedDevices.confirmRemove")}</DialogDescription>
+            <Dialog描述>{t("twoFactor.trustedDevices.confirm移除")}</Dialog描述>
           </DialogHeader>
 
-          {deviceToRemove && (
-            <div className="p-4 bg-muted rounded-lg">
-              <p className="font-medium">{formatDeviceName(deviceToRemove)}</p>
-              <p className="text-sm text-muted-foreground">
-                {t("twoFactor.trustedDevices.modals.removeDevice.added")} {formatDate(deviceToRemove.createdAt)}
+          {deviceTo移除 && (
+            <div class名称="p-4 bg-muted rounded-lg">
+              <p class名称="font-medium">{formatDevice名称(deviceTo移除)}</p>
+              <p class名称="text-sm text-muted-foreground">
+                {t("twoFactor.trustedDevices.modals.removeDevice.added")} {formatDate(deviceTo移除.createdAt)}
               </p>
-              <p className="text-xs text-muted-foreground">
-                {t("twoFactor.trustedDevices.modals.removeDevice.ip")} {deviceToRemove.ipAddress}
+              <p class名称="text-xs text-muted-foreground">
+                {t("twoFactor.trustedDevices.modals.removeDevice.ip")} {deviceTo移除.ip添加ress}
               </p>
             </div>
           )}
 
           <DialogFooter>
-            <Button variant="outline" onClick={() => setIsRemoveModalOpen(false)} disabled={isRemoving}>
+            <Button variant="outline" onClick={() => setIs移除ModalOpen(false)} disabled={isRemoving}>
               {t("twoFactor.trustedDevices.modals.buttons.cancel")}
             </Button>
-            <Button variant="destructive" onClick={confirmRemoveDevice} disabled={isRemoving}>
+            <Button variant="destructive" onClick={confirm移除Device} disabled={isRemoving}>
               {isRemoving
                 ? t("twoFactor.trustedDevices.modals.buttons.removing")
                 : t("twoFactor.trustedDevices.modals.buttons.removeDevice")}
@@ -495,28 +495,28 @@ export function TwoFactorForm() {
         </DialogContent>
       </Dialog>
 
-      {/* Remove All Devices Modal */}
-      <Dialog open={isRemoveAllModalOpen} onOpenChange={setIsRemoveAllModalOpen}>
-        <DialogContent className="max-w-md">
+      {/* 移除 All Devices Modal */}
+      <Dialog open={is移除AllModalOpen} onOpenChange={setIs移除AllModalOpen}>
+        <DialogContent class名称="max-w-md">
           <DialogHeader>
-            <DialogTitle className="flex items-center gap-2">
-              <IconAlertTriangle className="h-5 w-5 text-destructive" />
+            <DialogTitle class名称="flex items-center gap-2">
+              <IconAlertTriangle class名称="h-5 w-5 text-destructive" />
               {t("twoFactor.trustedDevices.modals.removeAllDevices.title")}
             </DialogTitle>
-            <DialogDescription>{t("twoFactor.trustedDevices.confirmRemoveAll")}</DialogDescription>
+            <Dialog描述>{t("twoFactor.trustedDevices.confirm移除All")}</Dialog描述>
           </DialogHeader>
 
-          <div className="p-4 bg-muted rounded-lg">
-            <p className="text-sm">
+          <div class名称="p-4 bg-muted rounded-lg">
+            <p class名称="text-sm">
               {t("twoFactor.trustedDevices.modals.removeAllDevices.description", { count: devices.length })}
             </p>
           </div>
 
           <DialogFooter>
-            <Button variant="outline" onClick={() => setIsRemoveAllModalOpen(false)} disabled={isRemoving}>
+            <Button variant="outline" onClick={() => setIs移除AllModalOpen(false)} disabled={isRemoving}>
               {t("twoFactor.trustedDevices.modals.buttons.cancel")}
             </Button>
-            <Button variant="destructive" onClick={confirmRemoveAllDevices} disabled={isRemoving}>
+            <Button variant="destructive" onClick={confirm移除AllDevices} disabled={isRemoving}>
               {isRemoving
                 ? t("twoFactor.trustedDevices.modals.buttons.removing")
                 : t("twoFactor.trustedDevices.modals.buttons.removeAllDevices")}

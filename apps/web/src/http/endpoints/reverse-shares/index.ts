@@ -2,46 +2,46 @@ import type { AxiosRequestConfig } from "axios";
 
 import apiInstance from "@/config/api";
 import type {
-  ActivateReverseShareResult,
-  CheckReverseSharePasswordBody,
-  CheckReverseSharePasswordResult,
-  CreateReverseShareBody,
-  CreateReverseShareResult,
-  DeactivateReverseShareResult,
-  DeleteReverseShareResult,
+  ActivateReverse分享Result,
+  CheckReverse分享密码Body,
+  CheckReverse分享密码Result,
+  创建Reverse分享Body,
+  创建Reverse分享Result,
+  DeactivateReverse分享Result,
+  删除Reverse分享Result,
   GetPresignedUrlBody,
   GetPresignedUrlResult,
-  GetReverseShareForUploadParams,
-  GetReverseShareForUploadResult,
-  GetReverseShareResult,
-  ListUserReverseSharesResult,
-  RegisterFileUploadBody,
-  RegisterFileUploadParams,
-  RegisterFileUploadResult,
-  UpdateReverseShareBody,
-  UpdateReverseShareFileBody,
-  UpdateReverseShareFileResult,
-  UpdateReverseSharePasswordBody,
-  UpdateReverseSharePasswordResult,
-  UpdateReverseShareResult,
+  GetReverse分享For上传Params,
+  GetReverse分享For上传Result,
+  GetReverse分享Result,
+  ListUserReverse分享sResult,
+  RegisterFile上传Body,
+  RegisterFile上传Params,
+  RegisterFile上传Result,
+  UpdateReverse分享Body,
+  UpdateReverse分享FileBody,
+  UpdateReverse分享FileResult,
+  UpdateReverse分享密码Body,
+  UpdateReverse分享密码Result,
+  UpdateReverse分享Result,
 } from "./types";
 
 /**
- * Create a new reverse share
- * @summary Create Reverse Share
+ * 创建 a new reverse share
+ * @summary 创建 Reverse 分享
  */
-export const createReverseShare = <TData = CreateReverseShareResult>(
-  createReverseShareBody: CreateReverseShareBody,
+export const createReverse分享 = <TData = 创建Reverse分享Result>(
+  createReverse分享Body: 创建Reverse分享Body,
   options?: AxiosRequestConfig
 ): Promise<TData> => {
-  return apiInstance.post(`/api/reverse-shares/create`, createReverseShareBody, options);
+  return apiInstance.post(`/api/reverse-shares/create`, createReverse分享Body, options);
 };
 
 /**
  * List all reverse shares created by the authenticated user
- * @summary List User's Reverse Shares
+ * @summary List User's Reverse 分享s
  */
-export const listUserReverseShares = <TData = ListUserReverseSharesResult>(
+export const listUserReverse分享s = <TData = ListUserReverse分享sResult>(
   options?: AxiosRequestConfig
 ): Promise<TData> => {
   return apiInstance.get(`/api/reverse-shares/list`, options);
@@ -49,9 +49,9 @@ export const listUserReverseShares = <TData = ListUserReverseSharesResult>(
 
 /**
  * Get a reverse share by ID
- * @summary Get Reverse Share Details
+ * @summary Get Reverse 分享 Details
  */
-export const getReverseShare = <TData = GetReverseShareResult>(
+export const getReverse分享 = <TData = GetReverse分享Result>(
   id: string,
   options?: AxiosRequestConfig
 ): Promise<TData> => {
@@ -60,32 +60,32 @@ export const getReverseShare = <TData = GetReverseShareResult>(
 
 /**
  * Update a reverse share
- * @summary Update Reverse Share
+ * @summary Update Reverse 分享
  */
-export const updateReverseShare = <TData = UpdateReverseShareResult>(
-  updateReverseShareBody: UpdateReverseShareBody,
+export const updateReverse分享 = <TData = UpdateReverse分享Result>(
+  updateReverse分享Body: UpdateReverse分享Body,
   options?: AxiosRequestConfig
 ): Promise<TData> => {
-  return apiInstance.put(`/api/reverse-shares/update`, updateReverseShareBody, options);
+  return apiInstance.put(`/api/reverse-shares/update`, updateReverse分享Body, options);
 };
 
 /**
  * Update reverse share password
- * @summary Update Reverse Share Password
+ * @summary Update Reverse 分享 密码
  */
-export const updateReverseSharePassword = <TData = UpdateReverseSharePasswordResult>(
+export const updateReverse分享密码 = <TData = UpdateReverse分享密码Result>(
   id: string,
-  updateReverseSharePasswordBody: UpdateReverseSharePasswordBody,
+  updateReverse分享密码Body: UpdateReverse分享密码Body,
   options?: AxiosRequestConfig
 ): Promise<TData> => {
-  return apiInstance.put(`/api/reverse-shares/password/${id}`, updateReverseSharePasswordBody, options);
+  return apiInstance.put(`/api/reverse-shares/password/${id}`, updateReverse分享密码Body, options);
 };
 
 /**
- * Delete a reverse share
- * @summary Delete Reverse Share
+ * 删除 a reverse share
+ * @summary 删除 Reverse 分享
  */
-export const deleteReverseShare = <TData = DeleteReverseShareResult>(
+export const deleteReverse分享 = <TData = 删除Reverse分享Result>(
   id: string,
   options?: AxiosRequestConfig
 ): Promise<TData> => {
@@ -94,11 +94,11 @@ export const deleteReverseShare = <TData = DeleteReverseShareResult>(
 
 /**
  * Get reverse share information for upload (public endpoint)
- * @summary Get Reverse Share for Upload (Public)
+ * @summary Get Reverse 分享 for 上传 (公开)
  */
-export const getReverseShareForUpload = <TData = GetReverseShareForUploadResult>(
+export const getReverse分享For上传 = <TData = GetReverse分享For上传Result>(
   id: string,
-  params?: GetReverseShareForUploadParams,
+  params?: GetReverse分享For上传Params,
   options?: AxiosRequestConfig
 ): Promise<TData> => {
   return apiInstance.get(`/api/reverse-shares/upload/${id}`, {
@@ -109,11 +109,11 @@ export const getReverseShareForUpload = <TData = GetReverseShareForUploadResult>
 
 /**
  * Get reverse share information for upload by alias (public endpoint)
- * @summary Get Reverse Share for Upload by Alias (Public)
+ * @summary Get Reverse 分享 for 上传 by Alias (公开)
  */
-export const getReverseShareForUploadByAlias = <TData = GetReverseShareForUploadResult>(
+export const getReverse分享For上传ByAlias = <TData = GetReverse分享For上传Result>(
   alias: string,
-  params?: GetReverseShareForUploadParams,
+  params?: GetReverse分享For上传Params,
   options?: AxiosRequestConfig
 ): Promise<TData> => {
   return apiInstance.get(`/api/reverse-shares/alias/${alias}/upload`, {
@@ -124,12 +124,12 @@ export const getReverseShareForUploadByAlias = <TData = GetReverseShareForUpload
 
 /**
  * Get presigned URL for upload to reverse share (public endpoint)
- * @summary Get Presigned URL for File Upload (Public)
+ * @summary Get Presigned URL for File 上传 (公开)
  */
-export const getPresignedUrlForUpload = <TData = GetPresignedUrlResult>(
+export const getPresignedUrlFor上传 = <TData = GetPresignedUrlResult>(
   id: string,
   getPresignedUrlBody: GetPresignedUrlBody,
-  params?: RegisterFileUploadParams,
+  params?: RegisterFile上传Params,
   options?: AxiosRequestConfig
 ): Promise<TData> => {
   return apiInstance.post(`/api/reverse-shares/presigned-url/${id}`, getPresignedUrlBody, {
@@ -140,12 +140,12 @@ export const getPresignedUrlForUpload = <TData = GetPresignedUrlResult>(
 
 /**
  * Get presigned URL for upload to reverse share by alias (public endpoint)
- * @summary Get Presigned URL for File Upload by Alias (Public)
+ * @summary Get Presigned URL for File 上传 by Alias (公开)
  */
-export const getPresignedUrlForUploadByAlias = <TData = GetPresignedUrlResult>(
+export const getPresignedUrlFor上传ByAlias = <TData = GetPresignedUrlResult>(
   alias: string,
   getPresignedUrlBody: GetPresignedUrlBody,
-  params?: RegisterFileUploadParams,
+  params?: RegisterFile上传Params,
   options?: AxiosRequestConfig
 ): Promise<TData> => {
   return apiInstance.post(`/api/reverse-shares/alias/${alias}/presigned-url`, getPresignedUrlBody, {
@@ -156,15 +156,15 @@ export const getPresignedUrlForUploadByAlias = <TData = GetPresignedUrlResult>(
 
 /**
  * Register file upload completion (public endpoint)
- * @summary Register File Upload Completion (Public)
+ * @summary Register File 上传 Completion (公开)
  */
-export const registerFileUpload = <TData = RegisterFileUploadResult>(
+export const registerFile上传 = <TData = RegisterFile上传Result>(
   id: string,
-  registerFileUploadBody: RegisterFileUploadBody,
-  params?: RegisterFileUploadParams,
+  registerFile上传Body: RegisterFile上传Body,
+  params?: RegisterFile上传Params,
   options?: AxiosRequestConfig
 ): Promise<TData> => {
-  return apiInstance.post(`/api/reverse-shares/register-upload/${id}`, registerFileUploadBody, {
+  return apiInstance.post(`/api/reverse-shares/register-upload/${id}`, registerFile上传Body, {
     ...options,
     params: { ...params, ...options?.params },
   });
@@ -172,15 +172,15 @@ export const registerFileUpload = <TData = RegisterFileUploadResult>(
 
 /**
  * Register file upload completion by alias (public endpoint)
- * @summary Register File Upload Completion by Alias (Public)
+ * @summary Register File 上传 Completion by Alias (公开)
  */
-export const registerFileUploadByAlias = <TData = RegisterFileUploadResult>(
+export const registerFile上传ByAlias = <TData = RegisterFile上传Result>(
   alias: string,
-  registerFileUploadBody: RegisterFileUploadBody,
-  params?: RegisterFileUploadParams,
+  registerFile上传Body: RegisterFile上传Body,
+  params?: RegisterFile上传Params,
   options?: AxiosRequestConfig
 ): Promise<TData> => {
-  return apiInstance.post(`/api/reverse-shares/alias/${alias}/register-file`, registerFileUploadBody, {
+  return apiInstance.post(`/api/reverse-shares/alias/${alias}/register-file`, registerFile上传Body, {
     ...options,
     params: { ...params, ...options?.params },
   });
@@ -188,21 +188,21 @@ export const registerFileUploadByAlias = <TData = RegisterFileUploadResult>(
 
 /**
  * Verify reverse share password (public endpoint)
- * @summary Verify Reverse Share Password (Public)
+ * @summary Verify Reverse 分享 密码 (公开)
  */
-export const checkReverseSharePassword = <TData = CheckReverseSharePasswordResult>(
+export const checkReverse分享密码 = <TData = CheckReverse分享密码Result>(
   id: string,
-  checkReverseSharePasswordBody: CheckReverseSharePasswordBody,
+  checkReverse分享密码Body: CheckReverse分享密码Body,
   options?: AxiosRequestConfig
 ): Promise<TData> => {
-  return apiInstance.post(`/api/reverse-shares/check-password/${id}`, checkReverseSharePasswordBody, options);
+  return apiInstance.post(`/api/reverse-shares/check-password/${id}`, checkReverse分享密码Body, options);
 };
 
 /**
- * Download file from reverse share
- * @summary Download File from Reverse Share
+ * 下载 file from reverse share
+ * @summary 下载 File from Reverse 分享
  */
-export const downloadReverseShareFile = <TData = GetPresignedUrlResult>(
+export const downloadReverse分享File = <TData = GetPresignedUrlResult>(
   fileId: string,
   options?: AxiosRequestConfig
 ): Promise<TData> => {
@@ -210,30 +210,30 @@ export const downloadReverseShareFile = <TData = GetPresignedUrlResult>(
 };
 
 /**
- * Delete file from reverse share
- * @summary Delete File from Reverse Share
+ * 删除 file from reverse share
+ * @summary 删除 File from Reverse 分享
  */
-export const deleteReverseShareFile = <TData = any>(fileId: string, options?: AxiosRequestConfig): Promise<TData> => {
+export const deleteReverse分享File = <TData = any>(fileId: string, options?: AxiosRequestConfig): Promise<TData> => {
   return apiInstance.delete(`/api/reverse-shares/files/${fileId}`, options);
 };
 
 /**
- * Create or update reverse share alias
- * @summary Create or update reverse share alias
+ * 创建 or update reverse share alias
+ * @summary 创建 or update reverse share alias
  */
-export const createReverseShareAlias = <TData = any>(
-  reverseShareId: string,
+export const createReverse分享Alias = <TData = any>(
+  reverse分享Id: string,
   createAliasBody: { alias: string },
   options?: AxiosRequestConfig
 ): Promise<TData> => {
-  return apiInstance.post(`/api/reverse-shares/${reverseShareId}/alias`, createAliasBody, options);
+  return apiInstance.post(`/api/reverse-shares/${reverse分享Id}/alias`, createAliasBody, options);
 };
 
 /**
  * Activate a reverse share
- * @summary Activate Reverse Share
+ * @summary Activate Reverse 分享
  */
-export const activateReverseShare = <TData = ActivateReverseShareResult>(
+export const activateReverse分享 = <TData = ActivateReverse分享Result>(
   id: string,
   options?: AxiosRequestConfig
 ): Promise<TData> => {
@@ -242,9 +242,9 @@ export const activateReverseShare = <TData = ActivateReverseShareResult>(
 
 /**
  * Deactivate a reverse share
- * @summary Deactivate Reverse Share
+ * @summary Deactivate Reverse 分享
  */
-export const deactivateReverseShare = <TData = DeactivateReverseShareResult>(
+export const deactivateReverse分享 = <TData = DeactivateReverse分享Result>(
   id: string,
   options?: AxiosRequestConfig
 ): Promise<TData> => {
@@ -253,21 +253,21 @@ export const deactivateReverseShare = <TData = DeactivateReverseShareResult>(
 
 /**
  * Update file from reverse share
- * @summary Update File from Reverse Share
+ * @summary Update File from Reverse 分享
  */
-export const updateReverseShareFile = <TData = UpdateReverseShareFileResult>(
+export const updateReverse分享File = <TData = UpdateReverse分享FileResult>(
   fileId: string,
-  updateReverseShareFileBody: UpdateReverseShareFileBody,
+  updateReverse分享FileBody: UpdateReverse分享FileBody,
   options?: AxiosRequestConfig
 ): Promise<TData> => {
-  return apiInstance.put(`/api/reverse-shares/files/${fileId}`, updateReverseShareFileBody, options);
+  return apiInstance.put(`/api/reverse-shares/files/${fileId}`, updateReverse分享FileBody, options);
 };
 
 /**
- * Copy file from reverse share to user files
- * @summary Copy File from Reverse Share to User Files
+ * 复制 file from reverse share to user files
+ * @summary 复制 File from Reverse 分享 to User Files
  */
-export const copyReverseShareFileToUserFiles = <TData = any>(
+export const copyReverse分享FileToUserFiles = <TData = any>(
   fileId: string,
   options?: AxiosRequestConfig
 ): Promise<TData> => {
@@ -275,10 +275,10 @@ export const copyReverseShareFileToUserFiles = <TData = any>(
 };
 
 /**
- * Create a multipart upload for reverse share (public endpoint)
- * @summary Create Multipart Upload for Reverse Share (Public)
+ * 创建 a multipart upload for reverse share (public endpoint)
+ * @summary 创建 Multipart 上传 for Reverse 分享 (公开)
  */
-export const createMultipartUploadByAlias = <TData = any>(
+export const createMultipart上传ByAlias = <TData = any>(
   alias: string,
   body: { filename: string; extension: string },
   params?: { password?: string },
@@ -292,11 +292,11 @@ export const createMultipartUploadByAlias = <TData = any>(
 
 /**
  * Get presigned URL for a multipart upload part for reverse share (public endpoint)
- * @summary Get Multipart Part URL for Reverse Share (Public)
+ * @summary Get Multipart Part URL for Reverse 分享 (公开)
  */
 export const getMultipartPartUrlByAlias = <TData = any>(
   alias: string,
-  params: { uploadId: string; objectName: string; partNumber: string; password?: string },
+  params: { uploadId: string; object名称: string; partNumber: string; password?: string },
   options?: AxiosRequestConfig
 ): Promise<TData> => {
   return apiInstance.get(`/api/reverse-shares/alias/${alias}/multipart/part-url`, {
@@ -307,11 +307,11 @@ export const getMultipartPartUrlByAlias = <TData = any>(
 
 /**
  * Complete a multipart upload for reverse share (public endpoint)
- * @summary Complete Multipart Upload for Reverse Share (Public)
+ * @summary Complete Multipart 上传 for Reverse 分享 (公开)
  */
-export const completeMultipartUploadByAlias = <TData = any>(
+export const completeMultipart上传ByAlias = <TData = any>(
   alias: string,
-  body: { uploadId: string; objectName: string; parts: Array<{ PartNumber: number; ETag: string }> },
+  body: { uploadId: string; object名称: string; parts: Array<{ PartNumber: number; ETag: string }> },
   params?: { password?: string },
   options?: AxiosRequestConfig
 ): Promise<TData> => {
@@ -323,11 +323,11 @@ export const completeMultipartUploadByAlias = <TData = any>(
 
 /**
  * Abort a multipart upload for reverse share (public endpoint)
- * @summary Abort Multipart Upload for Reverse Share (Public)
+ * @summary Abort Multipart 上传 for Reverse 分享 (公开)
  */
-export const abortMultipartUploadByAlias = <TData = any>(
+export const abortMultipart上传ByAlias = <TData = any>(
   alias: string,
-  body: { uploadId: string; objectName: string },
+  body: { uploadId: string; object名称: string },
   params?: { password?: string },
   options?: AxiosRequestConfig
 ): Promise<TData> => {

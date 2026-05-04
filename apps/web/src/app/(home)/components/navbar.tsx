@@ -13,7 +13,7 @@ import { useAppInfo } from "@/contexts/app-info-context";
 import { cn } from "@/lib/utils";
 
 export function Navbar() {
-  const { appName, appLogo, refreshAppInfo } = useAppInfo();
+  const { app名称, appLogo, refreshAppInfo } = useAppInfo();
   const [isMenuOpen, setIsMenuOpen] = useState(false);
 
   useEffect(() => {
@@ -21,20 +21,20 @@ export function Navbar() {
   }, [refreshAppInfo]);
 
   return (
-    <header className="sticky top-0 z-40 w-full border-b border-border/50 bg-background/70 backdrop-blur-sm px-6">
-      <div className="container flex h-16 max-w-screen-xl items-center mx-auto">
-        <div className="flex flex-1 items-center justify-between">
-          <div className="flex items-center gap-3">
-            <Link href="/" className="flex items-center gap-2">
-              {appLogo && <img alt="App Logo" className="h-8 w-8 object-contain rounded" src={appLogo} />}
-              <p className="font-bold text-2xl">{appName}</p>
+    <header class名称="sticky top-0 z-40 w-full border-b border-border/50 bg-background/70 backdrop-blur-sm px-6">
+      <div class名称="container flex h-16 max-w-screen-xl items-center mx-auto">
+        <div class名称="flex flex-1 items-center justify-between">
+          <div class名称="flex items-center gap-3">
+            <Link href="/" class名称="flex items-center gap-2">
+              {appLogo && <img alt="App Logo" class名称="h-8 w-8 object-contain rounded" src={appLogo} />}
+              <p class名称="font-bold text-2xl">{app名称}</p>
             </Link>
-            <nav className="hidden md:flex ml-2 gap-4">
+            <nav class名称="hidden md:flex ml-2 gap-4">
               {siteConfig.navItems.map((item) => (
                 <Link
                   key={item.href}
                   href={item.href}
-                  className={cn(
+                  class名称={cn(
                     "text-sm font-medium transition-colors hover:text-foreground/80",
                     "data-[active=true]:text-primary data-[active=true]:font-medium"
                   )}
@@ -44,36 +44,36 @@ export function Navbar() {
               ))}
             </nav>
           </div>
-          <div className="hidden lg:flex items-center gap-2">
+          <div class名称="hidden lg:flex items-center gap-2">
             <LanguageSwitcher />
             <ModeToggle />
 
-            <Button asChild variant="ghost" className="text-sm font-normal">
+            <Button asChild variant="ghost" class名称="text-sm font-normal">
               <Link href={siteConfig.links.sponsor} target="_blank" rel="noopener noreferrer">
-                <IconHeart className="h-4 w-4 text-destructive" />
+                <IconHeart class名称="h-4 w-4 text-destructive" />
                 Sponsor
               </Link>
             </Button>
           </div>
 
-          <div className="flex items-center gap-2 md:hidden">
+          <div class名称="flex items-center gap-2 md:hidden">
             <LanguageSwitcher />
             <ModeToggle />
             <Sheet open={isMenuOpen} onOpenChange={setIsMenuOpen}>
               <SheetTrigger asChild>
-                <Button variant="ghost" size="icon" className="h-9 w-9 p-0">
-                  <IconMenu2 className="h-5 w-5" />
-                  <span className="sr-only">Toggle menu</span>
+                <Button variant="ghost" size="icon" class名称="h-9 w-9 p-0">
+                  <IconMenu2 class名称="h-5 w-5" />
+                  <span class名称="sr-only">Toggle menu</span>
                 </Button>
               </SheetTrigger>
               <SheetContent side="right">
-                <div className="grid gap-6 pt-6">
-                  <div className="flex flex-col gap-4">
+                <div class名称="grid gap-6 pt-6">
+                  <div class名称="flex flex-col gap-4">
                     {siteConfig.navMenuItems.map((item, index) => (
                       <Link
                         key={`${item}-${index}`}
                         href={item.href}
-                        className="text-foreground text-lg font-medium"
+                        class名称="text-foreground text-lg font-medium"
                         onClick={() => setIsMenuOpen(false)}
                       >
                         {item.label}
@@ -83,10 +83,10 @@ export function Navbar() {
                       href={siteConfig.links.sponsor}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="text-foreground text-lg font-medium flex items-center gap-2"
+                      class名称="text-foreground text-lg font-medium flex items-center gap-2"
                       onClick={() => setIsMenuOpen(false)}
                     >
-                      <IconHeart className="h-4 w-4 text-destructive" />
+                      <IconHeart class名称="h-4 w-4 text-destructive" />
                       Sponsor
                     </Link>
                   </div>

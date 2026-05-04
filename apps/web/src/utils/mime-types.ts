@@ -1,6 +1,6 @@
 /**
  * Utility for detecting MIME types based on file extensions
- * Shared between frontend and backend (adapted from server version)
+ * 分享d between frontend and backend (adapted from server version)
  * Fallback to application/octet-stream if extension is unknown
  */
 
